@@ -783,6 +783,26 @@ Quirks of the workstation tools met while building them:
   only the judge calls. This ran ChatGPT's answers on 2026-11-26 (`decoy-pool-generation.md`).
   An answer copied from a chat page carries markdown escapes (`\#`, a `\` at each line end) that have to be undone
   first.
+- **A work folder read while its run goes on shows half a result (2026-11-28).** A `<name>.failed` file in `out/log`
+  is the call that is running: it is renamed to `.jsonl` when its answer is whole. Read as a stopped run, it gave a
+  wrong report. `pgrep -af 'run.sh bundles'` comes before any reading of a run, and while one runs no file of
+  `tools/decoy-pool/` or of the pool gate is edited: the script reads them as it goes.
+- The Serena hook also refuses `cat >> "$DIR/file"` for a scratch file (the variable is read as a path inside the
+  repository); the Write tool writes it (2026-11-28).
+- The whole test suite of `decoy-content-core` takes 8 to 9 minutes (7 min 47 s, 8 min 7 s and 8 min 52 s
+  `[measured 2026-11-28, Gradle]`) and runs in the background; the tests of one package or the pool gate take under
+  2 minutes (`--tests '*bundle*'`).
+- **Coverage of the writer bundles (2026-11-28).** `tools/decoy-pool/Coverage.java` counts, for 20,000 open personas,
+  how many headers of a file fit each by the picker's own conditions, without a model. After a build of the library's
+  test classes, with `B=$S/decoy-content-core/build`:
+
+  ```
+  java -cp "$B/classes/java/main:$B/classes/java/test:$B/resources/main:$B/resources/test" tools/decoy-pool/Coverage.java <file of '#bundle' headers>...
+  ```
+
+  The headers a run would send are the `#bundle` lines under `## Bundles to write` of its briefs
+  (`bundle_briefs.py <lang> <count> <seed> <folder>`). What the picker takes, `BundlePicker.pick`, is copied in the
+  program and has to follow it.
 - Reading sources for ADR-324: the browser pane refused `https://old.reddit.com` (`not allowed due to safety
   restrictions`), which was not worked around; a DANS file download answered 0 bytes without `curl -L`; fetching
   several raw GitHub files from a page's script answered `Failed to fetch`, while single files were read.

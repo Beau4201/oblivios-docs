@@ -2,6 +2,10 @@
   "about": "One line for every publication of the snapshot: the time of the run (UTC) and what changed. Newest first. tools/docs/sync-site.py adds a line at every publication; the first 49 are the snapshot commits of oblivios-docs before it did.",
   "entries": [
     {
+      "t": "2026-11-28T20:30:14Z",
+      "text": "writer bundles of the decoy: lines removed, safety net, volume of 150"
+    },
+    {
       "t": "2026-11-28T19:01:42Z",
       "text": "writer bundles of the decoy"
     },
