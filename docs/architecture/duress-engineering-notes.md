@@ -704,7 +704,17 @@ through series 13, the design of ADR-296 and the automated security review of se
   With `NameData.backgrounds()` and `CallShape.load()` reading their files at each call, `WorldBuilderTest` took
   290 s `[measured 2026-11-27, the JUnit XML]`; with both cached one world took 8.8 ms `[measured 2026-11-27, 400
   worlds in one temporary test]` and the class 122 s. With the world, both test modules took 4 min 41 s, against
-  2 min 40 s before it `[measured 2026-11-27, Gradle]`: run them with `run_in_background`.
+  2 min 40 s before it `[measured 2026-11-27, Gradle]`: run them with `run_in_background`. With the writer bundles in
+  the plan a run of both modules took 10 min 12 s on a loaded workstation `[measured 2026-11-28, Gradle]`; the cause of
+  the difference was not read.
+- **After a build that fails to compile, the XML reports are the previous run's (2026-11-28).** A count over
+  `build/test-results/test/*.xml` printed `tests 537 failed 0` below `BUILD FAILED` with two compile errors. Read the
+  build's exit status and its `error:` lines before any count.
+- **The order of a `Set.copyOf` differs between JVM runs.** Six runs of one line that printed a copy of five strings
+  gave five orders `[measured 2026-11-28, JDK of the workstation]`. A digest or a file made from the `toString` of a
+  record that holds such a set is therefore not reproducible. `Bundle` and `BundleLine` keep their facts in the order
+  of the enum for this. `PoolConversation` still copies `requires` with `Set.copyOf`, and
+  `ContentPlan.dataVersions.pool` is a digest of those records' text `[verified-in-source]`: open.
 - **A changed draw moves test seeds (2026-11-27).** A test that needs a plan with conversations and a reserve holds
   a seed (`ContentPlanValidatorTest.WITH_CONVERSATIONS`). When other contacts leave that seed without a reserve, the
   test fails with `Index 0 out of bounds for length 0`; choose a new seed by counting both over a range of seeds in
@@ -743,6 +753,16 @@ Quirks of the workstation tools met while building them:
   `auth status` read `"loggedIn": false` until the owner signed in with `claude auth login --claudeai` through that
   binary; `run.sh` then takes it as `CLAUDE=<path>`. With `--safe-mode` and `--setting-sources ""` the call still found
   that sign-in (`apiKeySource` `none`). `run.sh` is not executable in git (mode `100644`) and is started with `bash`.
+- **The default sign-in can be the wrong account (2026-11-28).** The default config folder of the workstation was
+  signed in to an account whose subscription was not paid, and the run stopped at its first call with
+  `Claude Code can't use your Claude subscription, usually because a payment is past due`. `auth status` of that folder
+  still read `"subscriptionType": "pro"`, so the status shows the stored sign-in and not whether a call is accepted. A
+  folder of its own leaves the other sign-ins as they are: `CLAUDE_CONFIG_DIR=$HOME/.claude-pool` before
+  `<claude> auth login --claudeai --email <the owner's address>`, `auth status` to read the address, and the same
+  variable before `run.sh`; `generate.py` hands it to each call. The first measurement of the writer bundles ran that
+  way `[measured 2026-11-28]`. A refused call is kept as `out/log/<name>.failed` and asked again by the next start in
+  the same work folder `[verified-in-source: generate.py, _ask]`. The program inside a desktop session answered
+  `"loggedIn": false` too, so the account of a session cannot be read from it.
 - With `--safe-mode` alone the start report of such a call still listed 11 plugins, the user's among them, 21 skills
   and 54 slash commands, with no hook event. With `--disable-slash-commands` and `--setting-sources ""` it listed the 4
   plugins built into the program, no skill and no slash command.

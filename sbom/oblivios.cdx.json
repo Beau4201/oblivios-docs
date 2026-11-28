@@ -29591,7 +29591,7 @@
     }
    ],
    "type": "data",
-   "version": "852094d049007008972a59029bb12cb2ba31e0f0"
+   "version": "1f195ea3f890ad8178452705af2ae8ec35b06609"
   },
   {
    "bom-ref": "data:datamap-logos",
@@ -29758,7 +29758,7 @@
     }
    ],
    "type": "data",
-   "version": "852094d049007008972a59029bb12cb2ba31e0f0"
+   "version": "1f195ea3f890ad8178452705af2ae8ec35b06609"
   },
   {
    "bom-ref": "data:ipmap-anchors",
@@ -29989,7 +29989,7 @@
     }
    ],
    "type": "data",
-   "version": "852094d049007008972a59029bb12cb2ba31e0f0"
+   "version": "1f195ea3f890ad8178452705af2ae8ec35b06609"
   },
   {
    "bom-ref": "manifest:2026071500",
@@ -47485,7 +47485,7 @@
    ],
    "name": "oblivios-services/exit-daemon/third_party/patches/0001-onion-tunnel-drop-the-optional-turn-client-dependency.patch",
    "type": "file",
-   "version": "852094d049007008972a59029bb12cb2ba31e0f0"
+   "version": "1f195ea3f890ad8178452705af2ae8ec35b06609"
   },
   {
    "bom-ref": "patch:services/exit-daemon/third_party/patches/0002-onion-tunnel-answer-servfail-when-the-owner-lookup-fails.patch",
@@ -47503,7 +47503,7 @@
    ],
    "name": "oblivios-services/exit-daemon/third_party/patches/0002-onion-tunnel-answer-servfail-when-the-owner-lookup-fails.patch",
    "type": "file",
-   "version": "852094d049007008972a59029bb12cb2ba31e0f0"
+   "version": "1f195ea3f890ad8178452705af2ae8ec35b06609"
   },
   {
    "bom-ref": "patch:services/exit-daemon/third_party/patches/0003-onion-tunnel-embed-a-constant-instead-of-the-enclosing-git-hash.patch",
@@ -47521,7 +47521,7 @@
    ],
    "name": "oblivios-services/exit-daemon/third_party/patches/0003-onion-tunnel-embed-a-constant-instead-of-the-enclosing-git-hash.patch",
    "type": "file",
-   "version": "852094d049007008972a59029bb12cb2ba31e0f0"
+   "version": "1f195ea3f890ad8178452705af2ae8ec35b06609"
   },
   {
    "bom-ref": "patch:services/exit-daemon/third_party/patches/0004-onion-tunnel-split-dns-by-policy-and-use-private-fake-ranges.patch",
@@ -47539,7 +47539,7 @@
    ],
    "name": "oblivios-services/exit-daemon/third_party/patches/0004-onion-tunnel-split-dns-by-policy-and-use-private-fake-ranges.patch",
    "type": "file",
-   "version": "852094d049007008972a59029bb12cb2ba31e0f0"
+   "version": "1f195ea3f890ad8178452705af2ae8ec35b06609"
   },
   {
    "bom-ref": "patch:services/exit-daemon/third_party/patches/0005-onion-tunnel-admit-a-dns-query-through-one-testable-function.patch",
@@ -47557,7 +47557,7 @@
    ],
    "name": "oblivios-services/exit-daemon/third_party/patches/0005-onion-tunnel-admit-a-dns-query-through-one-testable-function.patch",
    "type": "file",
-   "version": "852094d049007008972a59029bb12cb2ba31e0f0"
+   "version": "1f195ea3f890ad8178452705af2ae8ec35b06609"
   },
   {
    "bom-ref": "patch:services/exit-daemon/third_party/patches/0006-onion-tunnel-count-the-bytes-of-a-flow-per-destination.patch",
@@ -47575,7 +47575,7 @@
    ],
    "name": "oblivios-services/exit-daemon/third_party/patches/0006-onion-tunnel-count-the-bytes-of-a-flow-per-destination.patch",
    "type": "file",
-   "version": "852094d049007008972a59029bb12cb2ba31e0f0"
+   "version": "1f195ea3f890ad8178452705af2ae8ec35b06609"
   },
   {
    "bom-ref": "pkg:airpods",
@@ -48115,7 +48115,7 @@
    "hashes": [
     {
      "alg": "SHA-256",
-     "content": "ccf20ff95329c27549111cc29b49ab76968ca38f919d7bd28b9b077b9d9fbff9"
+     "content": "090a640a3242e5f7bbf66e2e30bb5a8f215fd7f689e9ed6b5f2c1e3e4fb23886"
     }
    ],
    "licenses": [
@@ -48232,7 +48232,7 @@
    "hashes": [
     {
      "alg": "SHA-256",
-     "content": "5c3246b895b110678ae1abab72866383529596bc5ecfd07b33616b901b72d970"
+     "content": "ead1d88dcc0a931fc85f11993c2c6f3a7fda775609bcaf6170516950483582dc"
     }
    ],
    "licenses": [
@@ -48244,19 +48244,19 @@
    "properties": [
     {
      "name": "oblivios:files",
-     "value": "738"
+     "value": "752"
     },
     {
      "name": "oblivios:git-tree",
-     "value": "f2cc03181f51ea20f8a1e65ce27ef650866132b7"
+     "value": "4cd60cfc88f644d1d6de46313241952d21c7df8e"
     }
    ],
-   "purl": "pkg:github/Beau4201/oblivios-services@852094d049007008972a59029bb12cb2ba31e0f0",
+   "purl": "pkg:github/Beau4201/oblivios-services@1f195ea3f890ad8178452705af2ae8ec35b06609",
    "supplier": {
     "name": "Beau ten Berge"
    },
    "type": "application",
-   "version": "852094d049007008972a59029bb12cb2ba31e0f0"
+   "version": "1f195ea3f890ad8178452705af2ae8ec35b06609"
   },
   {
    "bom-ref": "src:adguard-companiesdb",
@@ -61348,7 +61348,7 @@
    },
    {
     "name": "oblivios:files-described",
-    "value": "2250"
+    "value": "2264"
    },
    {
     "name": "oblivios:file-list",
@@ -61360,13 +61360,13 @@
    },
    {
     "name": "oblivios:coverage",
-    "value": "{\"datafile\": 432, \"manifest-copy\": 4, \"own\": 1451, \"patch\": 226, \"prebuilt\": 3, \"site\": 134}"
+    "value": "{\"datafile\": 432, \"manifest-copy\": 4, \"own\": 1465, \"patch\": 226, \"prebuilt\": 3, \"site\": 134}"
    }
   ],
   "supplier": {
    "name": "Beau ten Berge"
   },
-  "timestamp": "2026-11-28T13:54:40Z",
+  "timestamp": "2026-11-28T14:57:08Z",
   "tools": {
    "components": [
     {
@@ -61386,7 +61386,7 @@
    ]
   }
  },
- "serialNumber": "urn:uuid:9519ab65-389d-5268-aa62-93415ae2aa07",
+ "serialNumber": "urn:uuid:ba1b876b-5612-5c10-8fc7-a4c306a7b20e",
  "specVersion": "1.6",
  "version": 1,
  "vulnerabilities": [
