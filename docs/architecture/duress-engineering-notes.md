@@ -763,6 +763,30 @@ Quirks of the workstation tools met while building them:
   way `[measured 2026-11-28]`. A refused call is kept as `out/log/<name>.failed` and asked again by the next start in
   the same work folder `[verified-in-source: generate.py, _ask]`. The program inside a desktop session answered
   `"loggedIn": false` too, so the account of a session cannot be read from it.
+- **A weekly limit stops a pass half way (2026-11-30).** The annotation pass (`run.sh annotate`) ran with
+  `CLAUDE_CONFIG_DIR=$HOME/.claude-pool` after the default sign-in had answered the unpaid-subscription message again. Its
+  tenth call ended with `usage_limit_reached`, "You've hit your weekly limit · resets 1am" (the day is not in the message),
+  and `generate.py` stopped with a traceback of the failed call. `annotate` writes `raw/annotated.pool` only after its last
+  call, so a stopped run leaves no file; `run.sh annotate nl --limit N` with N the number of answered calls reads the log
+  without any call and writes the files of those. The refused call is kept as `out/log/<name>.failed` and asked again by the
+  next start `[verified-in-source: generate.py, _ask]`. The log belongs to the work folder: the first batch of a new folder
+  repeats a batch that another folder answered and is paid again `[measured 2026-11-30]`.
+- **A changed template asks every batch again (2026-11-30).** The name of an answered call is the first 12 characters of
+  `sha256(system + user)`, `system` being `annotate-template.md` and `gate.properties` of the language and `user` the batch
+  `[verified-in-source: generate.py, annotate]`. Of the 9 answered batches of the full Dutch pass, the template of commit
+  `2d6bedc` matched 9 and the template of commit `56fd2b7` and the one of `HEAD` matched none `[measured 2026-11-30]`
+  (a read-only check of the hashes, no call). To go on with the answers already paid, run the pass from a checkout of that
+  commit, which leaves the working tree as it is, with the same work folder and `SERVICES` set (the checkout lies in
+  another folder, so the default `../../../oblivios-services` no longer points at the services checkout):
+
+  ```bash
+  git -C <foundation> worktree add --detach "$HOME/oblivios-annotate-runs/tree-2d6bedc" 2d6bedc
+  CLAUDE_CONFIG_DIR="$HOME/.claude-pool" CLAUDE="$CLAUDE_CODE_EXECPATH" SERVICES=<services> WORK="$HOME/oblivios-annotate-runs/nl-full" bash "$HOME/oblivios-annotate-runs/tree-2d6bedc/tools/decoy-pool/run.sh" annotate nl --limit 39
+  ```
+
+  The conversations that fail the gate are then repaired with the new template in a work folder of their own (ruling 155
+  (d), the owner's choice of 2026-11-30). The run waits for the reset of the weekly limit; the owner could not start it on
+  2026-11-30 because the limit still held.
 - With `--safe-mode` alone the start report of such a call still listed 11 plugins, the user's among them, 21 skills
   and 54 slash commands, with no hook event. With `--disable-slash-commands` and `--setting-sources ""` it listed the 4
   plugins built into the program, no skill and no slash command.

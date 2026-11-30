@@ -1,6 +1,6 @@
 {
  "manifest": "upstream-2026100600.xml",
- "retrieved": "2026-11-25",
+ "retrieved": "2026-11-30",
  "projects": {
   "build/make": {
    "name": "platform_build",
@@ -41,6 +41,8 @@
     "core/java/android/app/ActivityManagerInternal.java": "Apache-2.0",
     "core/java/android/app/ActivityThread.java": "Apache-2.0",
     "core/java/android/app/LoadedApk.java": "Apache-2.0",
+    "core/java/android/content/ContentProvider.java": "Apache-2.0",
+    "core/java/android/content/pm/UserInfo.java": "Apache-2.0",
     "core/java/android/ext/settings/ExtSettings.java": "no header",
     "core/java/android/net/INetdEventCallback.aidl": "Apache-2.0",
     "core/java/android/os/IUserManager.aidl": "Apache-2.0",
@@ -57,7 +59,9 @@
     "core/res/res/values/config.xml": "Apache-2.0",
     "core/res/res/values/config_ext.xml": "no header",
     "core/res/res/values/strings.xml": "Apache-2.0",
+    "data/etc/com.android.launcher3.xml": "Apache-2.0",
     "data/etc/com.android.settings.xml": "Apache-2.0",
+    "data/etc/com.android.systemui.xml": "Apache-2.0",
     "data/etc/privapp-permissions-platform.xml": "Apache-2.0",
     "libs/WindowManager/Shell/shared/src/com/android/wm/shell/shared/handles/RegionSamplingHelper.java": "Apache-2.0",
     "packages/PackageInstaller/src/com/android/packageinstaller/handheld/UninstallAlertDialogFragment.java": "Apache-2.0",
@@ -88,6 +92,7 @@
     "packages/SystemUI/src/com/android/systemui/keyguard/ui/viewmodel/AlternateBouncerToGoneTransitionViewModel.kt": "Apache-2.0",
     "packages/SystemUI/src/com/android/systemui/keyguard/ui/viewmodel/PrimaryBouncerToGoneTransitionViewModel.kt": "Apache-2.0",
     "packages/SystemUI/src/com/android/systemui/qs/tiles/QuickAccessWalletTile.java": "Apache-2.0",
+    "packages/SystemUI/src/com/android/systemui/screenshot/data/repository/ProfileTypeRepositoryImpl.kt": "Apache-2.0",
     "packages/SystemUI/src/com/android/systemui/settings/UserTrackerImpl.kt": "Apache-2.0",
     "packages/SystemUI/src/com/android/systemui/statusbar/NotificationShadeDepthController.kt": "Apache-2.0",
     "packages/SystemUI/src/com/android/systemui/statusbar/phone/KeyguardStatusBarView.java": "Apache-2.0",
@@ -99,12 +104,15 @@
     "packages/SystemUI/tests/src/com/android/systemui/keyguard/KeyguardViewMediatorTest.java": "Apache-2.0",
     "packages/SystemUI/tests/utils/src/com/android/systemui/bouncer/domain/interactor/BouncerMessageInteractorKosmos.kt": "Apache-2.0",
     "services/backup/java/com/android/server/backup/UserBackupManagerService.java": "Apache-2.0",
+    "services/companion/java/com/android/server/companion/association/AssociationRequestsProcessor.java": "Apache-2.0",
     "services/core/java/com/android/server/EventLogTags.logtags": "no header",
     "services/core/java/com/android/server/StorageManagerService.java": "Apache-2.0",
     "services/core/java/com/android/server/TelephonyRegistry.java": "Apache-2.0",
     "services/core/java/com/android/server/am/ActivityManagerService.java": "Apache-2.0",
     "services/core/java/com/android/server/am/AppExitInfoTracker.java": "Apache-2.0",
     "services/core/java/com/android/server/am/AppStartInfoTracker.java": "Apache-2.0",
+    "services/core/java/com/android/server/am/BroadcastController.java": "Apache-2.0",
+    "services/core/java/com/android/server/am/ContentProviderHelper.java": "Apache-2.0",
     "services/core/java/com/android/server/am/UserController.java": "Apache-2.0",
     "services/core/java/com/android/server/am/UserState.java": "Apache-2.0",
     "services/core/java/com/android/server/biometrics/sensors/AuthenticationClient.java": "Apache-2.0",
@@ -114,6 +122,7 @@
     "services/core/java/com/android/server/clipboard/ClipboardService.java": "Apache-2.0",
     "services/core/java/com/android/server/connectivity/NetdEventListenerService.java": "Apache-2.0",
     "services/core/java/com/android/server/inputmethod/AdditionalSubtypeUtils.java": "Apache-2.0",
+    "services/core/java/com/android/server/location/geofence/GeofenceManager.java": "Apache-2.0",
     "services/core/java/com/android/server/location/gnss/GnssListenerMultiplexer.java": "Apache-2.0",
     "services/core/java/com/android/server/location/gnss/GnssManagerService.java": "Apache-2.0",
     "services/core/java/com/android/server/location/provider/LocationProviderManager.java": "Apache-2.0",
@@ -128,7 +137,9 @@
     "services/core/java/com/android/server/notification/ZenModeHelper.java": "Apache-2.0",
     "services/core/java/com/android/server/om/OverlayManagerService.java": "Apache-2.0",
     "services/core/java/com/android/server/om/OverlayManagerSettings.java": "Apache-2.0",
+    "services/core/java/com/android/server/pm/ComputerEngine.java": "Apache-2.0",
     "services/core/java/com/android/server/pm/UserManagerService.java": "Apache-2.0",
+    "services/core/java/com/android/server/pm/UserSystemPackageInstaller.java": "Apache-2.0",
     "services/core/java/com/android/server/pm/UserTypeFactory.java": "Apache-2.0",
     "services/core/java/com/android/server/policy/LegacyGlobalActions.java": "Apache-2.0",
     "services/core/java/com/android/server/policy/keyguard/KeyguardServiceDelegate.java": "no header",
@@ -149,6 +160,8 @@
     "services/tests/servicestests/src/com/android/server/locksettings/LockSettingsShellCommandTest.java": "Apache-2.0",
     "services/tests/servicestests/src/com/android/server/locksettings/SoftwareRateLimiterTest.java": "Apache-2.0",
     "services/tests/servicestests/src/com/android/server/pm/UserManagerServiceTest.java": "Apache-2.0",
+    "services/tests/servicestests/src/com/android/server/pm/UserManagerServiceUserTypeTest.java": "Apache-2.0",
+    "services/tests/servicestests/src/com/android/server/pm/UserSystemPackageInstallerTest.java": "Apache-2.0",
     "telephony/java/android/telephony/NetworkRegistrationInfo.java": "Apache-2.0",
     "telephony/java/android/telephony/ServiceState.java": "Apache-2.0",
     "telephony/java/android/telephony/TelephonyManager.java": "Apache-2.0"
@@ -366,7 +379,34 @@
    },
    "modified_file_headers": {
     "Android.bp": "Apache-2.0",
-    "res_cache.cpp": "no header"
+    "res_cache.cpp": "no header",
+    "res_send.cpp": "no header"
+   }
+  },
+  "packages/modules/Permission": {
+   "name": "platform_packages_modules_Permission",
+   "revision": "4d6005dbabf3f2bf96e5215c5c2801809b051bf3",
+   "remote": "https://github.com/GrapheneOS/",
+   "files": {},
+   "modified_file_headers": {
+    "PermissionController/role-controller/java/com/android/role/controller/behavior/SmsRoleBehavior.java": "Apache-2.0",
+    "PermissionController/role-controller/java/com/android/role/controller/util/UserUtils.java": "Apache-2.0",
+    "PermissionController/src/com/android/permissioncontroller/permission/utils/KotlinUtils.kt": "Apache-2.0"
+   }
+  },
+  "packages/modules/Uwb": {
+   "name": "platform_packages_modules_Uwb",
+   "revision": "4f012a602df3fe587476b15cdd56094a779bf158",
+   "remote": "https://github.com/GrapheneOS/",
+   "files": {
+    "NOTICE": {
+     "sha256": "bd4990da994f3be0ee455a69d7d28b5aea6430f33acf75bbba4e7e9aef07b29b",
+     "size": 1061,
+     "kind": "other"
+    }
+   },
+   "modified_file_headers": {
+    "service/java/com/android/server/uwb/UwbServiceImpl.java": "Apache-2.0"
    }
   },
   "packages/modules/Wifi": {
@@ -381,12 +421,27 @@
     "service/java/com/android/server/wifi/util/WifiPermissionsUtil.java": "Apache-2.0"
    }
   },
+  "packages/providers/ContactsProvider": {
+   "name": "platform_packages_providers_ContactsProvider",
+   "revision": "7b2672db7d5e4e1f0e446f44ad3438cf900bd1d6",
+   "remote": "https://github.com/GrapheneOS/",
+   "files": {},
+   "modified_file_headers": {
+    "src/com/android/providers/contacts/ContactScopesUiHelper.java": "no header",
+    "src/com/android/providers/contacts/ContactsProvider2.java": "Apache-2.0",
+    "src/com/android/providers/contacts/ScopedContactsProvider.java": "no header",
+    "tests/ContactScopesTests/app/src/app/grapheneos/goscompat/contactscopes/ContactScopesDeviceTest.java": "no header"
+   }
+  },
   "packages/providers/MediaProvider": {
    "name": "platform_packages_providers_MediaProvider",
    "revision": "db0779586e2b1b4044d46a848b0f60a93a601ca5",
    "remote": "https://github.com/GrapheneOS/",
    "files": {},
    "modified_file_headers": {
+    "jni/FuseUtils.cpp": "Apache-2.0",
+    "jni/FuseUtilsTest.cpp": "Apache-2.0",
+    "jni/include/libfuse_jni/FuseUtils.h": "Apache-2.0",
     "src/com/android/providers/media/MediaProvider.java": "Apache-2.0"
    }
   },
@@ -454,6 +509,16 @@
     "private/system_app.te": "no header",
     "private/system_server.te": "no header",
     "private/traceur_app.te": "no header"
+   }
+  },
+  "system/vold": {
+   "name": "platform_system_vold",
+   "revision": "a47ab7c0d4be9e89459a268eab314cd3c758ec77",
+   "remote": "https://github.com/GrapheneOS/",
+   "files": {},
+   "modified_file_headers": {
+    "model/EmulatedVolume.cpp": "Apache-2.0",
+    "model/EmulatedVolume.h": "Apache-2.0"
    }
   },
   "vendor/adevtool": {
