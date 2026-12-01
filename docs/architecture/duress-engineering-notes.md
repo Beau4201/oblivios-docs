@@ -784,7 +784,8 @@ Quirks of the workstation tools met while building them:
   continue` at 0 tokens: the session hands no sign-in to a child command, and its config folder holds no sign-in file.
   `tools/decoy-pool/run.sh` is started from a signed-in terminal, which worked on 2026-11-25. The workstation's
   terminal has no `claude` on its `PATH`; the only one is the desktop app's, at
-  `<home>/.config/Claude/claude-code/<version>/<hash>/claude`, a path that changes with an update of the app. Its
+  `<home>/.config/Claude/claude-code/<version>/<hash>/claude`, a path that changes with an update of the app (under
+  `<home>/.config/Claude-2/` for the second desktop profile, whose binary ran the pool on 2026-12-01). Its
   `auth status` read `"loggedIn": false` until the owner signed in with `claude auth login --claudeai` through that
   binary; `run.sh` then takes it as `CLAUDE=<path>`. With `--safe-mode` and `--setting-sources ""` the call still found
   that sign-in (`apiKeySource` `none`). `run.sh` is not executable in git (mode `100644`) and is started with `bash`.
@@ -816,12 +817,34 @@ Quirks of the workstation tools met while building them:
 
   ```bash
   git -C <foundation> worktree add --detach "$HOME/oblivios-annotate-runs/tree-2d6bedc" 2d6bedc
-  CLAUDE_CONFIG_DIR="$HOME/.claude-pool" CLAUDE="$CLAUDE_CODE_EXECPATH" SERVICES=<services> WORK="$HOME/oblivios-annotate-runs/nl-full" bash "$HOME/oblivios-annotate-runs/tree-2d6bedc/tools/decoy-pool/run.sh" annotate nl --limit 39
+  CLAUDE_CONFIG_DIR="$HOME/.claude-pool" CLAUDE=<claude> SERVICES=<services> WORK="$HOME/oblivios-annotate-runs/nl-full" bash "$HOME/oblivios-annotate-runs/tree-2d6bedc/tools/decoy-pool/run.sh" annotate nl --limit 39
   ```
 
-  The conversations that fail the gate are then repaired with the new template in a work folder of their own (ruling 155
-  (d), the owner's choice of 2026-11-30). The run waits for the reset of the weekly limit; the owner could not start it on
-  2026-11-30 because the limit still held.
+  `<claude>` is the full path of the app's binary (first point of this list): `$CLAUDE_CODE_EXECPATH`, which a desktop
+  session sets, is expected to be empty in a terminal of the owner `[assumption]`. Both commands are the owner's: an agent
+  adds no linked worktree (`AGENTS.md`). When the pass has ended, the checkout goes with
+  `git -C <foundation> worktree remove "$HOME/oblivios-annotate-runs/tree-2d6bedc"`. The conversations that fail the gate
+  are then repaired with the new template in a work folder of their own (ruling 155 (d), the owner's choice of
+  2026-11-30). The owner resumed the pass this way on 2026-12-01 `[measured: the process list]`. A pass that the five-hour limit stops
+(2026-12-01, 34 of 39 calls) ends without `out/raw` or the gate: run the same command again after the reset
+(`decoy-pool-generation.md`, "The annotation pass"), and read `out/log` for how far it got, never `out/skipped.txt`.
+- **Reading a pass while it runs (2026-12-01).** `annotate` writes `skipped.txt` and `raw/annotated.pool` after its last
+  call, and the gate runs after that `[verified-in-source: generate.py, annotate; run.sh]`, so in a resumed work folder
+  `out/skipped.txt`, `out/gated.pool` and its report are those of the earlier read until the run prints `DONE:`. The
+  state of a running pass is read from `out/log` and `out/usage.tsv` without a call and without a write: import
+  `generate.py` of the checkout that runs (`python3 -B`, so that no cache file is written), and hold the `result` of each
+  `<name>.jsonl` against the pool with `text_lines`, `annotated` and `unreadable_note`. This gives what `annotate` will
+  keep, not what the gate will keep.
+- **A run of `run.sh` without a model (2026-12-01).** A stand-in for `claude` runs the whole script, the real pool gate
+  included, at no cost: an executable script that reads the prompt from stdin and prints two JSON lines, the start
+  (`{"type": "system", "subtype": "init", "tools": [], "mcp_servers": [], "apiKeySource": "none"}`) and the answer
+  (`{"type": "result", "subtype": "success", "is_error": false, "result": "<text>", "usage": {}}`), started as
+  `CLAUDE=<script> POOL_LANG=nl SEED=99 LIMIT=1 bash tools/decoy-pool/run.sh <scratch folder>`. It found what 101 unit
+  tests had not: the phone's capital changed a message and not the time phrase that a note quotes from it, because the
+  fixture's note already had the capital. When the gate keeps no conversation, the run ends with status 1 at the judge
+  (`one language per judged file, found []`) `[measured 2026-12-01]`.
+- A test of a missing-file message that asserts the file name alone also passes without the check, since Python's own
+  traceback names the file: it asserts the words of the message (a deliberate break escaped, 2026-12-01).
 - With `--safe-mode` alone the start report of such a call still listed 11 plugins, the user's among them, 21 skills
   and 54 slash commands, with no hook event. With `--disable-slash-commands` and `--setting-sources ""` it listed the 4
   plugins built into the program, no skill and no slash command.
