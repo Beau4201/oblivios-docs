@@ -706,7 +706,9 @@ through series 13, the design of ADR-296 and the automated security review of se
   worlds in one temporary test]` and the class 122 s. With the world, both test modules took 4 min 41 s, against
   2 min 40 s before it `[measured 2026-11-27, Gradle]`: run them with `run_in_background`. With the writer bundles in
   the plan a run of both modules took 10 min 12 s on a loaded workstation `[measured 2026-11-28, Gradle]`; the cause of
-  the difference was not read.
+  the difference was not read. After the placer joined the planner (plan Task 26) `:decoy-content-core:test` alone took
+  7 min 46 s for 647 tests, and one `--tests '*ContentPlannerPlacementTest'` run 44 to 45 s with its compile `[measured
+  2026-12-01, Gradle]`: a slice runs its own test class, the module runs once at the end, in the background.
 - **After a build that fails to compile, the XML reports are the previous run's (2026-11-28).** A count over
   `build/test-results/test/*.xml` printed `tests 537 failed 0` below `BUILD FAILED` with two compile errors. Read the
   build's exit status and its `error:` lines before any count.
