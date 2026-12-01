@@ -741,6 +741,39 @@ through series 13, the design of ADR-296 and the automated security review of se
   reference). The automated security review of the commits found that the owner's strip marks never reached the
   media plan, and that an operator's customer number changed between messages of one thread; both are fixed
   with a test each.
+- **Tests beside another session's unfinished work (2026-12-01).** When the working tree of `oblivios-services` holds test
+  files of a session that did not finish, `:decoy-content-core:test` stops at `compileTestJava` (100 errors, none in the
+  files of the task) and says nothing about the task's own code. Check it in a clean worktree at the head: `git worktree add
+  --detach <scratchpad>/services-wt HEAD`, copy only the task's own files in (check with `git diff` that no foreign hunk comes
+  along; a glob on `NL.properties` once also took the file of `spreads/`), and run there; the full suite takes about 12
+  minutes. `BundleReaderTest.kindsEqualTheBriefTable` fails in such a worktree because it reads
+  `../../oblivios-foundation/tools/decoy-pool/bundle-kinds.tsv`, a path that exists only when the checkout sits beside
+  `oblivios-foundation`; a symlink `<scratchpad>/oblivios-foundation` to the real checkout, beside the worktree, makes
+  it pass. `--offline --continue` runs both modules in one call. `gradlew` stops after the first failed module, so run `:decoy-pool-gate:test` on its own after a
+  failure in the core. The worktree cannot be removed without `--force` once the build has run in it: hand that command to
+  the owner.
+- **No `git rm` or `git mv` in a checkout that another session uses (2026-12-01).** Both stage at once in the index that
+  the sessions share, so the other session's commit takes the removal in: the Task 20 commit of `oblivios-services` held
+  Task 13's removal of `PhotoKind.java` without its users and did not compile alone (5 errors of `compileJava` in a clean
+  checkout). Delete the file with Serena or `rm` of the one file and stage it only in the own commit; look at
+  `git diff --cached --name-status` before every commit. A second Gradle run in the same checkout also removes the first
+  one's `build/test-results` (`NoSuchFileException: in-progress-results-generic.bin`, and the XML left there is old).
+- **`QuestionEffectTest` shows one false row at a time (2026-12-01).** `everyQuestionDrivesItsViews` walks a
+  `Map.ofEntries`, whose order differs from one JVM to the next, and stops at the first row that fails: after a change of
+  `DRIVES` or of a view, rows that were not reached are unproven until the test passes as a whole.
+- **Committing own hunks from a shared file (2026-12-01).** In a file that another session also edits, stage only the own
+  hunks: `git diff -U0 -- <file>`, keep the hunks by their old line number, and `git apply --cached --unidiff-zero <patch>`;
+  stage whole files with `git add <path>` only when `git diff` shows nothing foreign. A foreign session's commit can also
+  sweep an uncommitted edit of this one into its own commit (the sources record went into `eb3dd30`); read `git log -3 --stat
+  -- <file>` before assuming an edit is still uncommitted.
+- **Overpass at capacity (2026-12-01).** `overpass-api.de` answered `502 Gateway Timeout` ("all query workers are busy") to a
+  count and to the hotel query; the same query succeeded on a retry of the loop `0, 30, 60, 120, 240` seconds, and the mirrors
+  `overpass.kumi.systems` and `overpass.private.coffee` answered with nothing. The CSV output form
+  `[out:csv(::lat,::lon,name;true;"\t")]` with `out center;` gives the columns `@lat`, `@lon` and `name` that
+  `tools/decoy-content/venues_osm.py` reads; a status call to `/api/status` answers `406` to a plain `curl`.
+- **WiGLE needs a verified email (2026-12-01).** A signed-in account whose email is not verified gets "search failed: Email is
+  not verified for account" on every search, and `/api/v2/network/search` answers `404` to a page `fetch`. The owner refused
+  the verification (ADR-378), so no WiGLE read is open.
 
 ## The decoy pool tools (2026-11-25, ADR-324, ADR-325)
 
