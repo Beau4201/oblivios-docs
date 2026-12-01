@@ -1,14 +1,14 @@
 {
  "SPDXID": "SPDXRef-DOCUMENT",
  "creationInfo": {
-  "created": "2026-12-01T01:00:08Z",
+  "created": "2026-12-01T14:01:02Z",
   "creators": [
    "Tool: build-sbom.py",
    "Organization: Beau ten Berge"
   ]
  },
  "dataLicense": "CC0-1.0",
- "documentNamespace": "https://spdx.org/spdxdocs/oblivios-source-stage-9059b3ef-3aa7-52ab-b240-094fad1980d1",
+ "documentNamespace": "https://spdx.org/spdxdocs/oblivios-source-stage-d1cc6b60-97b6-5f05-8927-e4b9d8c2306a",
  "name": "ObliviOS source-only publication",
  "packages": [
   {
@@ -14117,7 +14117,7 @@
    "licenseDeclared": "MIT",
    "name": "Common-password list of vault-core",
    "supplier": "NOASSERTION",
-   "versionInfo": "344d834595edeac89337d9e80d251420179de7fd"
+   "versionInfo": "3986895d3decb3c5db8b6aedee3b2b8b75e2e663"
   },
   {
    "SPDXID": "SPDXRef-data-datamap-logos",
@@ -14202,7 +14202,7 @@
    "licenseDeclared": "Apache-2.0",
    "name": "Gradle wrapper files",
    "supplier": "NOASSERTION",
-   "versionInfo": "344d834595edeac89337d9e80d251420179de7fd"
+   "versionInfo": "3986895d3decb3c5db8b6aedee3b2b8b75e2e663"
   },
   {
    "SPDXID": "SPDXRef-data-ipmap-anchors",
@@ -14321,7 +14321,7 @@
    "licenseDeclared": "MIT OR Apache-2.0",
    "name": "Vendored Onionmasq crates",
    "supplier": "NOASSERTION",
-   "versionInfo": "344d834595edeac89337d9e80d251420179de7fd"
+   "versionInfo": "3986895d3decb3c5db8b6aedee3b2b8b75e2e663"
   },
   {
    "SPDXID": "SPDXRef-manifest-2026071500",
@@ -28003,7 +28003,7 @@
    "licenseDeclared": "MIT OR Apache-2.0",
    "name": "oblivios-services/exit-daemon/third_party/patches/0001-onion-tunnel-drop-the-optional-turn-client-dependency.patch",
    "supplier": "NOASSERTION",
-   "versionInfo": "344d834595edeac89337d9e80d251420179de7fd"
+   "versionInfo": "3986895d3decb3c5db8b6aedee3b2b8b75e2e663"
   },
   {
    "SPDXID": "SPDXRef-patch-services-exit-daemon-third-party-patches-0002-onion-tunnel-answer-servfail-when-the-owner-lookup-fails.patch",
@@ -28020,7 +28020,7 @@
    "licenseDeclared": "MIT OR Apache-2.0",
    "name": "oblivios-services/exit-daemon/third_party/patches/0002-onion-tunnel-answer-servfail-when-the-owner-lookup-fails.patch",
    "supplier": "NOASSERTION",
-   "versionInfo": "344d834595edeac89337d9e80d251420179de7fd"
+   "versionInfo": "3986895d3decb3c5db8b6aedee3b2b8b75e2e663"
   },
   {
    "SPDXID": "SPDXRef-patch-services-exit-daemon-third-party-patches-0003-onion-tunnel-embed-a-constant-instead-of-the-enclosing-git-hash.patch",
@@ -28037,7 +28037,7 @@
    "licenseDeclared": "MIT OR Apache-2.0",
    "name": "oblivios-services/exit-daemon/third_party/patches/0003-onion-tunnel-embed-a-constant-instead-of-the-enclosing-git-hash.patch",
    "supplier": "NOASSERTION",
-   "versionInfo": "344d834595edeac89337d9e80d251420179de7fd"
+   "versionInfo": "3986895d3decb3c5db8b6aedee3b2b8b75e2e663"
   },
   {
    "SPDXID": "SPDXRef-patch-services-exit-daemon-third-party-patches-0004-onion-tunnel-split-dns-by-policy-and-use-private-fake-ranges.patch",
@@ -28054,7 +28054,7 @@
    "licenseDeclared": "MIT OR Apache-2.0",
    "name": "oblivios-services/exit-daemon/third_party/patches/0004-onion-tunnel-split-dns-by-policy-and-use-private-fake-ranges.patch",
    "supplier": "NOASSERTION",
-   "versionInfo": "344d834595edeac89337d9e80d251420179de7fd"
+   "versionInfo": "3986895d3decb3c5db8b6aedee3b2b8b75e2e663"
   },
   {
    "SPDXID": "SPDXRef-patch-services-exit-daemon-third-party-patches-0005-onion-tunnel-admit-a-dns-query-through-one-testable-function.patch",
@@ -28071,7 +28071,7 @@
    "licenseDeclared": "MIT OR Apache-2.0",
    "name": "oblivios-services/exit-daemon/third_party/patches/0005-onion-tunnel-admit-a-dns-query-through-one-testable-function.patch",
    "supplier": "NOASSERTION",
-   "versionInfo": "344d834595edeac89337d9e80d251420179de7fd"
+   "versionInfo": "3986895d3decb3c5db8b6aedee3b2b8b75e2e663"
   },
   {
    "SPDXID": "SPDXRef-patch-services-exit-daemon-third-party-patches-0006-onion-tunnel-count-the-bytes-of-a-flow-per-destination.patch",
@@ -28088,7 +28088,7 @@
    "licenseDeclared": "MIT OR Apache-2.0",
    "name": "oblivios-services/exit-daemon/third_party/patches/0006-onion-tunnel-count-the-bytes-of-a-flow-per-destination.patch",
    "supplier": "NOASSERTION",
-   "versionInfo": "344d834595edeac89337d9e80d251420179de7fd"
+   "versionInfo": "3986895d3decb3c5db8b6aedee3b2b8b75e2e663"
   },
   {
    "SPDXID": "SPDXRef-patch-services-exit-daemon-third-party-patches-0007-onion-tunnel-key-circuits-by-exit-country-and-reset-unmapped-fake-addresses.patch",
@@ -28105,7 +28105,7 @@
    "licenseDeclared": "MIT OR Apache-2.0",
    "name": "oblivios-services/exit-daemon/third_party/patches/0007-onion-tunnel-key-circuits-by-exit-country-and-reset-unmapped-fake-addresses.patch",
    "supplier": "NOASSERTION",
-   "versionInfo": "344d834595edeac89337d9e80d251420179de7fd"
+   "versionInfo": "3986895d3decb3c5db8b6aedee3b2b8b75e2e663"
   },
   {
    "SPDXID": "SPDXRef-pkg-airpods",
@@ -28537,7 +28537,7 @@
    "checksums": [
     {
      "algorithm": "SHA256",
-     "checksumValue": "18e30e9b7d89c22a5ab653c25d693ec90bfa1eaa4eb5d7dd8b39b8d6f6bfb246"
+     "checksumValue": "5d616310f611d1a07491e4004c079100720f0d626b5f2cddb714e575dbb5839e"
     }
    ],
    "copyrightText": "NOASSERTION",
@@ -28602,7 +28602,7 @@
    "checksums": [
     {
      "algorithm": "SHA256",
-     "checksumValue": "141b173835245f8dc134659706b9a8c1d50e185121b2480452bff3b16f2f40ed"
+     "checksumValue": "65115b8d0fa9aa45fd50f17fc467392ee8c5d6d358594744a8d46bad2efc3509"
     }
    ],
    "copyrightText": "NOASSERTION",
@@ -28610,7 +28610,7 @@
    "externalRefs": [
     {
      "referenceCategory": "PACKAGE-MANAGER",
-     "referenceLocator": "pkg:github/Beau4201/oblivios-services@344d834595edeac89337d9e80d251420179de7fd",
+     "referenceLocator": "pkg:github/Beau4201/oblivios-services@3986895d3decb3c5db8b6aedee3b2b8b75e2e663",
      "referenceType": "purl"
     }
    ],
@@ -28619,7 +28619,7 @@
    "licenseDeclared": "Apache-2.0",
    "name": "oblivios-services",
    "supplier": "Organization: Beau ten Berge",
-   "versionInfo": "344d834595edeac89337d9e80d251420179de7fd"
+   "versionInfo": "3986895d3decb3c5db8b6aedee3b2b8b75e2e663"
   },
   {
    "SPDXID": "SPDXRef-src-adguard-companiesdb",
