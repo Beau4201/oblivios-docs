@@ -15,7 +15,7 @@ what they were built, and which third-party packages and data the code and the d
 
 - `oblivios-manifest` `ee38b0c0aa76e0e6d810f934e8cc88b6fa844aac`
 - `oblivios-platform` `66bd36cd8eeb41398fb1fb4dd7a7aeed29d83ba4`
-- `oblivios-services` `7616f91e952b483b9ebd0d3ca90650beb1507165`
+- `oblivios-services` `d0cbfe30ba85491d2d903b7a2a0be76dcac67f6e`
 - `oblivios-docs` is a snapshot without history; its files are in `files.sha256` (this directory is left out).
 - Upstream baseline: manifest `2026100600`.
 
