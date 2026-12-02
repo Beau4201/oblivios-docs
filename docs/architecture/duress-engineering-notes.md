@@ -715,8 +715,11 @@ through series 13, the design of ADR-296 and the automated security review of se
 - **The order of a `Set.copyOf` differs between JVM runs.** Six runs of one line that printed a copy of five strings
   gave five orders `[measured 2026-11-28, JDK of the workstation]`. A digest or a file made from the `toString` of a
   record that holds such a set is therefore not reproducible. `Bundle` and `BundleLine` keep their facts in the order
-  of the enum for this. `PoolConversation` still copies `requires` with `Set.copyOf`, and
-  `ContentPlan.dataVersions.pool` is a digest of those records' text `[verified-in-source]`: open.
+  of the enum for this. `ContentPlan.dataVersions.pool` is a digest of the text of the pool's records `[verified-in-source: ContentPlanner.digest]`,
+  so `PoolConversation.requires`, `DayNote` (kinds, weekdays, months) and `EventNote.leaves` are copied through
+  `EnumSets.copy`, which reads them in the order of the enum; `PoolDigestOrderTest` gives each a hash set of every enum
+  value and requires that order back (3 of its 4 tests failed on `Set.copyOf`, all 4 pass; `[measured 2026-12-02]`). A set of
+  another type in a pool record needs a sorted copy: `EnumSets` does not cover it.
 - **A changed draw moves test seeds (2026-11-27).** A test that needs a plan with conversations and a reserve holds
   a seed (`ContentPlanValidatorTest.WITH_CONVERSATIONS`). When other contacts leave that seed without a reserve, the
   test fails with `Index 0 out of bounds for length 0`; choose a new seed by counting both over a range of seeds in
@@ -856,6 +859,15 @@ Quirks of the workstation tools met while building them:
   has fewer than `--min` conversations, so a partial run passes `--min 0`.
 - Gradle of `oblivios-services` runs from another folder as `"$S/gradlew" -p "$S" <task>`. A pipe into `tail` hides its
   exit code without `set -o pipefail`, and an `UP-TO-DATE` test task ran no test: `--rerun` runs it.
+- **Annotating again only the conversations a pass did not keep (2026-12-02).** `run.sh annotate` reads `POOL` (default
+  `pool/<lang>.pool`) and `WORK`. Make a format 1 file of the ids that `out/skipped.txt` and the `dropped` lines of
+  `out/gated.pool.report.txt` name, outside the repository, and run it from the current checkout in a new work folder, so the
+  current template is used and no answer of the first pass is read: `POOL=<that file> WORK=<new folder>` with the variables
+  of the first command and `run.sh annotate <lang> --limit <the number of conversations divided by 10, rounded up>`
+  `[measured 2026-12-02: 34 conversations, 4 calls, 81,199 output tokens, 21 kept]`. A conversation that the entity scan
+  refused (a given name, or a word that is also a name) fails again, because the template does not touch the scan. Two gated
+  outputs are joined by putting their blocks in the order of the format 1 file and gating the result again: it keeps all and
+  differs from the joined file only by the blank line between blocks, so the gate's output is the pool.
 - The Serena hook refuses a Bash redirect into a path held in a shell variable, because it reads it as a repository
   file; a scratch file is written with the Write tool. It also refuses `grep -c . <file>` run from the repository,
   because it reads the pattern `.` as a path there; `wc -l` counts the lines instead (2026-11-26).

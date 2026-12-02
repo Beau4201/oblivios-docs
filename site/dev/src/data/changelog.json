@@ -2,6 +2,10 @@
   "about": "One line for every publication of the snapshot: the time of the run (UTC) and what changed. Newest first. tools/docs/sync-site.py adds a line at every publication; the first 49 are the snapshot commits of oblivios-docs before it did.",
   "entries": [
     {
+      "t": "2026-12-02T03:56:38Z",
+      "text": "ADR-384, Task 26 Step 5 closed over the real pool"
+    },
+    {
       "t": "2026-12-01T22:54:11Z",
       "text": "decoy generator: Task 22 and Task 29, search index budget 3000 KB"
     },
