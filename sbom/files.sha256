@@ -1559,7 +1559,7 @@ a2dc0b51496d42b4e0b526ec053aff96ddcfb530ec6c83066dbff72ad39b2389  oblivios-servi
 23dcfa6b2b3f7f5ef55dc6d895d15af69ec869f475ce1b2dcc7c022dfb325894  oblivios-services/decoy-content-core/src/main/java/org/oblivios/decoy/content/persona/TripAnswer.java
 4330aab7b93f73ae98ddaa4b28c1c4f49cdc7a0d8ae032284d26388d56f3cf96  oblivios-services/decoy-content-core/src/main/java/org/oblivios/decoy/content/persona/WorkPattern.java
 397feb5080eff2679a6245369751dcca4ef4106594577cdb9bf2486c0ef3b1de  oblivios-services/decoy-content-core/src/main/java/org/oblivios/decoy/content/plan/ContentPlan.java
-014932be44ee33dbb11979953053366fb89c5d833a0631bdd4ec4c1d008397e9  oblivios-services/decoy-content-core/src/main/java/org/oblivios/decoy/content/plan/ContentPlanner.java
+a41def1a4bbdd6db98bacac33f8d6176fa0db395c20930b97e38a1f281fe831e  oblivios-services/decoy-content-core/src/main/java/org/oblivios/decoy/content/plan/ContentPlanner.java
 d911b1f353cc8f9389fd8263bf21335816bed4865d9641c5e23498ad3a297a03  oblivios-services/decoy-content-core/src/main/java/org/oblivios/decoy/content/pool/AgeBand.java
 de27df89fa1a35fc1911388da95bf68b9399468fadf0f703b0cf5b0178a5053f  oblivios-services/decoy-content-core/src/main/java/org/oblivios/decoy/content/pool/Annotation.java
 fa6fc6e053f15a89e021312b5c2165af9aac1aa7e968aef4b74dec96f3d6b9dd  oblivios-services/decoy-content-core/src/main/java/org/oblivios/decoy/content/pool/AnnotationGate.java
@@ -1590,10 +1590,10 @@ d057d294a0eb0eb34732006787c63d05ff194867ad8c0119cf8d9502ba450c91  oblivios-servi
 914bac7de07ee8084db62e0b1fa20ce9445ddeb83bdd07d8f6b0319790b17d0f  oblivios-services/decoy-content-core/src/main/java/org/oblivios/decoy/content/pool/Slot.java
 f2efa6eec24351eed8589a568ea16f303ae1bf14e939be7da81aca5579e1aef7  oblivios-services/decoy-content-core/src/main/java/org/oblivios/decoy/content/pool/Supply.java
 4ad92adc3ae422dbb0ef2fd47d3959a5f2ba52a5f5d61370a9e624682d1e6160  oblivios-services/decoy-content-core/src/main/java/org/oblivios/decoy/content/pool/TimeNote.java
-a5fc700ce7f00db67e6e5c6b3119bb580f613eb45516de2557d266355b3cf258  oblivios-services/decoy-content-core/src/main/java/org/oblivios/decoy/content/review/Pins.java
+cb952ecba8e859f7aa32c9190e41102a9edd2b19202a614ca066b0c073cddc9f  oblivios-services/decoy-content-core/src/main/java/org/oblivios/decoy/content/review/Pins.java
 b4791f435a9feff9fde03704be195db42a90b807ec53d03f5836f62464ddcf0a  oblivios-services/decoy-content-core/src/main/java/org/oblivios/decoy/content/review/ReviewEdits.java
-f0904c5035eacd39fcf8758aa1378932ad256c3f6cd69e843cf34fdaa99de0d3  oblivios-services/decoy-content-core/src/main/java/org/oblivios/decoy/content/review/ReviewItems.java
-a0b49e33e574f571f3b2f2417edd94ca711a734e014c10922ba9b3823fc1ae98  oblivios-services/decoy-content-core/src/main/java/org/oblivios/decoy/content/review/ReviewPages.java
+29701a51f6a95d390def123a102f122e94971d86d232e24157ffdc83466c217b  oblivios-services/decoy-content-core/src/main/java/org/oblivios/decoy/content/review/ReviewItems.java
+3da9ff2529a4b709f5bbef8e9375943615ea996aa99f83c58cd103e76005a8fb  oblivios-services/decoy-content-core/src/main/java/org/oblivios/decoy/content/review/ReviewPages.java
 ccea352802a6845e20092a9b0153351305667b323b8096a8e986bb08da481932  oblivios-services/decoy-content-core/src/main/java/org/oblivios/decoy/content/review/ReviewRefusal.java
 cd079e594a075c7e049a9bce577d1651a8083db3f2647bc8ddee84909537a9f8  oblivios-services/decoy-content-core/src/main/java/org/oblivios/decoy/content/story/MonthCount.java
 3f86fb1127c274db0e57c350acc00829012729456fcb72aa4580998f59df6ad5  oblivios-services/decoy-content-core/src/main/java/org/oblivios/decoy/content/story/PlaceKind.java
@@ -1634,7 +1634,7 @@ c000f9b483d3e233dc8fdbf28e4f8891167709dcbfbbbf1f8fb0c9203e874977  oblivios-servi
 b09a95b606b98a9ba3b39e30f793b8f3c03dc076bea4f9f23d803759caf3e3ad  oblivios-services/decoy-content-core/src/main/java/org/oblivios/decoy/content/surface/MediaItem.java
 ddfc4ccf4894089cf76626b93ee1f9a730b943a0fcbed48107b3eb04cba7525c  oblivios-services/decoy-content-core/src/main/java/org/oblivios/decoy/content/surface/MediaKind.java
 e5acf0b5dae8ab7500f08843eedc3452681fe2dddf274e01387bcfa21d4861e9  oblivios-services/decoy-content-core/src/main/java/org/oblivios/decoy/content/surface/MediaPlan.java
-5dbd812714492c2b0e64e19f8cf9a868ed4e661240132b25a8914a18be7a97df  oblivios-services/decoy-content-core/src/main/java/org/oblivios/decoy/content/surface/MediaSurface.java
+97ee154f1a1588c85e408537ed6cca294ce96a042a7c00c4eae0429a105169b9  oblivios-services/decoy-content-core/src/main/java/org/oblivios/decoy/content/surface/MediaSurface.java
 fc8d5dcc73ce6b1114987d15b9154703e2593fbfeb7b5a8897750a58cd6664a5  oblivios-services/decoy-content-core/src/main/java/org/oblivios/decoy/content/surface/NetworkPlan.java
 a269d94e7395fb3a8aa2dc74a8021d40608e7f6062de393b7abfcaabafc5d063  oblivios-services/decoy-content-core/src/main/java/org/oblivios/decoy/content/surface/NetworkSurface.java
 6c252d0f56282bcfbe36b32a8f875b8d732566815a6dd9980dd4205a8edfe0e1  oblivios-services/decoy-content-core/src/main/java/org/oblivios/decoy/content/surface/Note.java
@@ -2001,7 +2001,7 @@ dd914feea86d35157f07758a0b00c2b65ff0c2433195da43b55e56570aa8a448  oblivios-servi
 898632887cef484ce08c79f12b2a8780283ec71cdc966d92be6fbd1f978da510  oblivios-services/decoy-content-core/src/test/java/org/oblivios/decoy/content/harness/HarnessTest.java
 906509a8ba338fed66ebb0c03f0495923c4d6a4ddc1a20ff88f5ca2873826da4  oblivios-services/decoy-content-core/src/test/java/org/oblivios/decoy/content/harness/PersonaClass.java
 dc4c4260bba0102a720014c49af34d9e20f71ae36ae66b0dc36bff686ffd9b30  oblivios-services/decoy-content-core/src/test/java/org/oblivios/decoy/content/harness/PhoneRenderer.java
-620230fbb2b7cfe0d06ed2c8fc0aa00b22d2ab67fa5515a783c5b851bcd5ef38  oblivios-services/decoy-content-core/src/test/java/org/oblivios/decoy/content/harness/PlanHarness.java
+378c176b24a7333bd2effe045571d776fc52bf848745bf6292aa14626f3457c8  oblivios-services/decoy-content-core/src/test/java/org/oblivios/decoy/content/harness/PlanHarness.java
 5a0605ced51d447e9d1b940be88c89924a3bf0f4728a5b1171ddc5ac6497e382  oblivios-services/decoy-content-core/src/test/java/org/oblivios/decoy/content/harness/PoolDemand.java
 33e3e451d49377895fba5e2fb6d5cbb7af09023c5435b9c86d33b782c6d943ab  oblivios-services/decoy-content-core/src/test/java/org/oblivios/decoy/content/lang/CodeHoldsNoTextTest.java
 3daf210ae8d7c0d47a3e662664b05dd3c0598c5c148b9d114e210ead23785178  oblivios-services/decoy-content-core/src/test/java/org/oblivios/decoy/content/lang/LanguagePackTest.java
@@ -2019,8 +2019,8 @@ c3851f9e8eca93746502f81c1690dc283bf654842df76159ecec881b8dcba5af  oblivios-servi
 d4fde17b2b2ab1f44b9edcc56117d042d5c7017d70b690a1387474d65f181d82  oblivios-services/decoy-content-core/src/test/java/org/oblivios/decoy/content/pool/PoolReaderTest.java
 79fc4b03f3cf454830bf81f15e9f5672de0429faedc971c37094cab914450afe  oblivios-services/decoy-content-core/src/test/java/org/oblivios/decoy/content/pool/TestPool.java
 d37af3b7994eb591022fc683131174a42efa0a6eb8e6bc38eee3df4d77ff7993  oblivios-services/decoy-content-core/src/test/java/org/oblivios/decoy/content/pool/TestPoolTest.java
-74d0cd02950f772fa21ded1da077aeb450294dd29a0185e2e7bf3035d89a4682  oblivios-services/decoy-content-core/src/test/java/org/oblivios/decoy/content/review/ReviewPagesTest.java
-ef2f9f64c810abb5bf3c9389a54e770013e232d4ece600e6da728773501ae5d4  oblivios-services/decoy-content-core/src/test/java/org/oblivios/decoy/content/review/ReviewTest.java
+0ca8e43061fcd74441c2982b1ee8a69af50bc642c91c84333a7ec05adf85a70b  oblivios-services/decoy-content-core/src/test/java/org/oblivios/decoy/content/review/ReviewPagesTest.java
+723d36626d80c4d922a682a65f8b01cb7b3a5e3e92a4ea9bceaeea5d9827519f  oblivios-services/decoy-content-core/src/test/java/org/oblivios/decoy/content/review/ReviewTest.java
 8801378fc76300a52b7cbf4a668981a6123b206349de0dfdec367346a43befd5  oblivios-services/decoy-content-core/src/test/java/org/oblivios/decoy/content/story/VolumeAndFrameTest.java
 db3c761bf73afb2ee1023b0ebdaf29ddb336e96e9b54cea47c49cc407351ffdc  oblivios-services/decoy-content-core/src/test/java/org/oblivios/decoy/content/style/StylesTest.java
 794666ec924f7f4a7deb722e91be2be09275f421d4ba4cf006a8fd7c3947eb6c  oblivios-services/decoy-content-core/src/test/java/org/oblivios/decoy/content/style/TyposTest.java
@@ -2245,7 +2245,7 @@ e277b801a406fa99ab450405da208f2950a665e771a5099b44420c8a855c879f  oblivios-docs/
 e53235c7ade089cd7e6fb177db77f2719efe8cd9b6910a338b47e5a9308b67a3  oblivios-docs/site/dev/src/components/Flow.astro
 3013dcef073bdbdc0ba3d58e6a9cb556d69dffc23c45d4826ff8a7db22351393  oblivios-docs/site/dev/src/components/Ph.astro
 7759595d7426968020616070c458a012462412fa7dc0553f71ade04e16d71972  oblivios-docs/site/dev/src/components/SubNav.astro
-c155369edcfd4bb5ce63d5b9e9c41eeae35204693c5ae931595f9527d7fa93a0  oblivios-docs/site/dev/src/data/changelog.json
+4455dcf2b9fdea18dc57ab365ec47903a911dce7ae602d129e9cb2657dec888a  oblivios-docs/site/dev/src/data/changelog.json
 4fe0a1453b45b241e564358f9df08f0b618fc8bed5caef7712b34a82758022c0  oblivios-docs/site/dev/src/layouts/DocPage.astro
 e4c199f140b6427ab90b36c20d9eaf3576a12e405c4bd42441248c8d390a4846  oblivios-docs/site/dev/src/layouts/Page.astro
 cc0a7c267c15a8804e24e936d40705a9671804dcfb0afdd162fc39a8984efe2e  oblivios-docs/site/dev/src/lib/atom.mjs
