@@ -885,7 +885,10 @@ Quirks of the workstation tools met while building them:
   repository); the Write tool writes it (2026-11-28).
 - The whole test suite of `decoy-content-core` takes 8 to 9 minutes (7 min 47 s, 8 min 7 s and 8 min 52 s
   `[measured 2026-11-28, Gradle]`) and runs in the background; the tests of one package or the pool gate take under
-  2 minutes (`--tests '*bundle*'`).
+  2 minutes (`--tests '*bundle*'`). Under load it is far slower: with other sessions testing and the workstation in swap,
+  `CalendarTest` alone (18 tests) took 2 min 14 s, and a whole run with `maxParallelForks = 4` set on the test task had
+  not ended after 14 minutes and was stopped `[measured 2026-12-03]`; `tasks.test` sets no forks, and what forks save on
+  an idle workstation is not measured.
 - **Coverage of the writer bundles (2026-11-28).** `tools/decoy-pool/Coverage.java` counts, for 20,000 open personas,
   how many headers of a file fit each by the picker's own conditions, without a model. After a build of the library's
   test classes, with `B=$S/decoy-content-core/build`:
