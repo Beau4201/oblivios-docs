@@ -17,7 +17,7 @@ home, and a changed fact is changed in every record that states it.
 | A device incident or audit | `docs/devices/<device>-<topic>-<incident\|audit>.md`: summary, cause, fix, evidence |
 | A build or release record | `build-log.md` |
 | Product intent and requirements | `oblivios-product-compass.md`, `requirements.md` |
-| How agents work with the owner: rules and preferences, with the date of the correction | `owner-working-rules.md` |
+| How agents work with the owner: rules and preferences, with the date of the correction | `owner-working-rules.md`; design, logo and site rules in `owner-design-rules.md` |
 
 ## Not allowed
 
