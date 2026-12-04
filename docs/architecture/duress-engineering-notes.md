@@ -903,3 +903,26 @@ Quirks of the workstation tools met while building them:
 - Reading sources for ADR-324: the browser pane refused `https://old.reddit.com` (`not allowed due to safety
   restrictions`), which was not worked around; a DANS file download answered 0 bytes without `curl -L`; fetching
   several raw GitHub files from a page's script answered `Failed to fetch`, while single files were read.
+
+## Decoy seeding in Settings, working notes (2026-12-04)
+
+The state and the open items are in the content plan,
+Tasks 15 and 15c. Platform reads and the cause of the interrupted set-up defect are there as well.
+
+- **Fetch files read-only [measured].** `ssh <host> 'tar -C <tree> -cf - <files>' | tar -x -C <scratch repo>`.
+  `check-cause-card.py` refuses `git archive` on the tree, and it refuses one command that holds both a local git
+  subcommand and the tree's path: run them as two commands. Fetch every file that will be modified and commit it as
+  the base **before** editing: `strings_oblivios.xml` was committed without a base, which made a patch that adds the
+  whole file; the repair was a new branch (`screen-2`), the old commit left alone.
+- **Dry run without touching the tree [measured].** Copy the files to a temporary directory on the build server
+  (`cp --parents`) and pipe the patches into `patch -p1 -F0`.
+- **JVM tests without an Android SDK [measured].** `javac` and `org.junit.runner.JUnitCore` with the JUnit and
+  Hamcrest jars of the Gradle cache and `decoy-content-core/build/libs/decoy-content-core-*.jar` (classes and data
+  resources). A class that names `android.content.Context` compiles against a one-line stub of it outside the
+  repository. Activities cannot be checked this way.
+- **Module build [measured].** `lunch lynx-cur-userdebug` with `OUT_DIR=out-lynx`, `BUILD_DATETIME` and
+  `BUILD_NUMBER` of the last build, `m -j6 Settings`: 26:10 after a new repository under `vendor/` (Soong analysis
+  runs again, with `memory stall` messages), against about 12 minutes for the module build before it.
+- **Optimiser [measured].** Settings is shrunk: classes that nothing calls are absent from the APK, those of a
+  linked prebuilt jar and of `Settings-core` alike, while the java resources of the jar stay. To see that a class
+  compiled, list the jars under `soong/.intermediates`; the APK shows it only once there is a caller.
