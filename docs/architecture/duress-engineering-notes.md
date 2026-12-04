@@ -907,7 +907,7 @@ Quirks of the workstation tools met while building them:
 ## Decoy seeding in Settings, working notes (2026-12-04)
 
 The state and the open items are in the content plan,
-Tasks 15 and 15c. Platform reads and the cause of the interrupted set-up defect are there as well.
+Tasks 15, 15c and 15d. Platform reads and the cause of the interrupted set-up defect are there as well.
 
 - **Fetch files read-only [measured].** `ssh <host> 'tar -C <tree> -cf - <files>' | tar -x -C <scratch repo>`.
   `check-cause-card.py` refuses `git archive` on the tree, and it refuses one command that holds both a local git
@@ -928,6 +928,13 @@ Tasks 15 and 15c. Platform reads and the cause of the interrupted set-up defect 
 - **Module build [measured].** `lunch lynx-cur-userdebug` with `OUT_DIR=out-lynx`, `BUILD_DATETIME` and
   `BUILD_NUMBER` of the last build, `m -j6 Settings`: 26:10 after a new repository under `vendor/` (Soong analysis
   runs again, with `memory stall` messages), against about 12 minutes for the module build before it.
+- **Serena in the disposable repository [measured].** After the active project was switched away and back, the symbol
+  tools of `.worktrees/decoy-seeder` failed with `The language server manager is not initialized`; the text tools read
+  and edited as before.
+- **Planner pitfalls [measured].** A chosen photo without a `DeviceCameraProfile` ends in a `NullPointerException` in
+  `MediaSurface`. A pinned person label must follow the persona's habit of saving names (`ReviewRefusal` `N-LABEL`). The
+  chronicle holds events before the phone's start (birthdays): moving one is refused as outside the story, even to its
+  own start.
 - **Optimiser [measured].** Settings is shrunk: classes that nothing calls are absent from the APK, those of a
   linked prebuilt jar and of `Settings-core` alike, while the java resources of the jar stay. To see that a class
   compiled, list the jars under `soong/.intermediates`; the APK shows it only once there is a caller.
