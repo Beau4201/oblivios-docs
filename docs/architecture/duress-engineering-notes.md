@@ -920,6 +920,11 @@ Tasks 15 and 15c. Platform reads and the cause of the interrupted set-up defect 
   Hamcrest jars of the Gradle cache and `decoy-content-core/build/libs/decoy-content-core-*.jar` (classes and data
   resources). A class that names `android.content.Context` compiles against a one-line stub of it outside the
   repository. Activities cannot be checked this way.
+- **Back in a Settings screen of the set-up [verified-in-source, 2026-12-04].** `DuressPasswordActivity`
+  extends `android.app.Activity`, and the `<application>` of the Settings manifest sets
+  `enableOnBackInvokedCallback="true"`. A screen with pages of its own therefore registers on
+  `getOnBackInvokedDispatcher()`; `onBackPressed` is not expected to be called `[assumption]`. The stock
+  footer buttons are the `FooterBarMixin` pattern of `password/ChooseLockPattern.java`.
 - **Module build [measured].** `lunch lynx-cur-userdebug` with `OUT_DIR=out-lynx`, `BUILD_DATETIME` and
   `BUILD_NUMBER` of the last build, `m -j6 Settings`: 26:10 after a new repository under `vendor/` (Soong analysis
   runs again, with `memory stall` messages), against about 12 minutes for the module build before it.
