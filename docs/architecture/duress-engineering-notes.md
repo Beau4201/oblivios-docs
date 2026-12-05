@@ -691,11 +691,11 @@ through series 13, the design of ADR-296 and the automated security review of se
 
 ## The real SIM in a decoy session (2026-11-25, plan Task 2 of the decoy content)
 
-- **Measured** (rows `DUR-122` to `DUR-126`, emulator `emu64x` `2026112300`, wiped data, decoy user 10 current and unlocked, owner and decoy PIN from the shell as in "A decoy from the shell"): an SMS from `adb emu sms send` reaches the owner's store and the owner's Messages database; the decoy's Messages app refuses to open (`This app isn't allowed by the device owner.`) because the decoy user type carries `no_sms` and `no_outgoing_calls`; a call that rings in a decoy session is `RINGING` for `UserHandle{0}`, shows no call screen in the decoy and ends as a missed call in the owner's log only; no notification of the dialer or Messages app was posted.
+- **Measured** (rows `DUR-122` to `DUR-126`, emulator `emu64x` `2026112300`, wiped data, decoy user 10 current and unlocked, owner and decoy PIN from the shell as in "A decoy from the shell"): an SMS from `adb emu sms send` reaches the owner's store and the owner's Messages database; the decoy's Messages app refuses to open (`This app isn't allowed by the device owner.`) because the decoy user type carries `no_sms` and `no_outgoing_calls`; a call that rings in a decoy session is `RINGING`, shows no call screen in the decoy and ends as a missed call in the owner's log only (the `UserHandle{0}` in `dumpsys telecom` is the user of the phone account's handle, not of the call: read 2026-12-05, content plan, Task 18c; the owner-only log comes from the decoy's `no_outgoing_calls`); no notification of the dialer or Messages app was posted.
 - **One leak** (`DUR-124`, `FAIL`): the shell reads the owner's SMS through the decoy user, `content query --user 10 --uri content://sms` as uid 2000. The SMS provider is a singleton (`android:singleUser="true"`), its filter by subscription lets a full user without an association see every unassociated subscription, and the emulator's one subscription is unassociated (`mUserIdToAvailableSubs={-10000=[1]}`). The fix is task 18a of the plan (design ADR-423); its cause card is in the row.
 - **Saved networks and the decoy's screens (plan Task 3, rows `DUR-127`, `DUR-128`).** The saved list is the shared store, not a store of the decoy: the network the phone is on is in the decoy's list (`DUR-127`), and so is every network the owner saves (`DUR-128`, `FAIL`, cause card in the row; the fix has to keep the current network usable, ADR-295). Read in the decoy with `uiautomator dump`, no expected value recorded yet, so no row: the Users page lists `You (Decoy)` and `Owner` (the names given in this emulator set-up; the Settings set-up names are not read); the storage page reads `6.0 GB used`, `16 GB total`, `Apps 202 MB`, `Images 0 B`, `Videos 0 B` while the decoy's own volume is 218 MB used (`df`), so the used figure is not the decoy's alone `[assumption]`: whether it is volume-wide is not measured; the battery page shows the device's percentage and the app usage entry; the accounts page reads `Accounts for Decoy` with `Add account`. The owner decides which of these is a tell.
 - **SMS for the decoy (owner, 2026-11-25: the decoy must have SMS; rows `DUR-129`, `DUR-130`).** The restriction can be lifted from the owner side (`pm set-user-restriction --user 10 no_sms 0`, read back `false`). Lifted alone it makes things worse: the decoy's Messages app synced the owner's real message within 15 s (`DUR-129`, `FAIL`), and with the owner still locked after a boot the provider cannot open its database in `/data/user/0` at all (`DUR-130`, `FAIL`). The decoy needs a message store of its own first (task 18a of the plan, ADR-423). A switch from a decoy session by `am switch-user 0` is refused (`UserSwitchabilityResult=4`); the return is the owner's PIN at the lock screen, and `adb shell uiautomator dump` must write to `/data/local/tmp` because `/sdcard` is the current user's.
-- **For the content design:** a decoy that refuses outgoing calls is still a visible difference from an ordinary phone. Decided on 2026-11-25 (ADR-318): `no_outgoing_calls` of the decoy type is lifted in the same landing as the route for calls (task 18c of the decoy content plan), and not before, because lifting it alone leaves a call that rings nowhere and an empty log, which are tells of their own (`DUR-125`: today an incoming call rings for user 0 and shows nothing in the decoy).
+- **For the content design:** a decoy that refuses outgoing calls is still a visible difference from an ordinary phone. Decided on 2026-11-25 (ADR-318): `no_outgoing_calls` of the decoy type is lifted in the same landing as the route for calls (task 18c of the decoy content plan), and not before, because lifting it alone leaves a call that rings nowhere and an empty log, which are tells of their own (`DUR-125`: today an incoming call shows nothing in the decoy).
 - **State of the emulator after this round.** The owner and decoy PINs of the round were generated into a scratchpad file that is not kept, so the user data of that emulator cannot be unlocked again: start the next run with `bash tools/emulator/run-emulator.sh -wipe-data` and set up the decoy from the shell as above. `pm install-existing --user <decoy id> <pkg>` made a system package available to the decoy with the owner's code path and its own data (`DUR-131`, `DUR-132`); `adb shell content query --user <id>` runs as the shell uid after `adb unroot`, which is the view of a logical examiner.
 
 ## The decoy's message store (2026-12-05, plan Task 18a, ADR-423)
@@ -961,3 +961,28 @@ Tasks 15, 15c and 15d. Platform reads and the cause of the interrupted set-up de
 - **Optimiser [measured].** Settings is shrunk: classes that nothing calls are absent from the APK, those of a
   linked prebuilt jar and of `Settings-core` alike, while the java resources of the jar stay. To see that a class
   compiled, list the jars under `soong/.intermediates`; the APK shows it only once there is a caller.
+
+## Reads and tools of the decoy's platform patches (2026-12-05)
+
+- **Which telecom code ships [measured].** The image's telecom service is `service-telecom.jar` in the
+  `com.android.telephonycore` APEX, compiled from `packages/services/Telecomm/src/com` (the filegroup
+  `service-telecom-internal-srcs`, built by `packages/modules/Telephony/telecom/service`). `priv-app` holds only
+  `TelecomShim`. `src/com/android/server/telecom/util/*.java` is also built alone as `telecom-util-lib`, which the
+  call log backup agent (`packages/providers/CallLogProvider`) links: a class there cannot call one outside `util`.
+  The `call_log` provider itself is in `ContactsProvider`.
+- **Class path of a module for a type-check [measured].** Take the `classpath = -classpath` and
+  `bootClasspath = --system=` lines that follow the module's `javac` jar in `out-lynx/soong/build.lynx.*.ninja`, drop
+  the jars that were never built and put the module's own jar first. For the Wi-Fi service the line of
+  `FrameworksWifiTests` holds every jar; a first guess failed with `./classpath.rsp: No such file` and then 1688
+  errors in the base files.
+- **Planted error [measured].** An error placed after the `package` line is a parse error: `javac` reports up to its
+  limit of errors and shows nothing about type attribution. Append a small class with a wrong initialiser at the end of
+  each file instead (`test-decoy-calls.sh`).
+- **Work directories.** The Duress test scripts of the decoy leave `tc-decoy-calls`, `tc-decoy-wifi` and
+  `tc-decoy-writers` on the build server.
+- **Serena on a new disposable repository [measured].** Activating it while it holds no source file gives
+  `ValueError: No language servers available in the manager` on every later edit; activate it once the files exist, or
+  activate the subfolder that holds them.
+- **`scp` [measured].** A brace list in the remote path fails (SFTP mode): name each file as its own argument.
+- **The Serena guard and copies [measured].** The hook refuses a shell `cp` of a repository file. Where one patch
+  has to sit on top of another, add its commit in the disposable repository that already holds the file.
