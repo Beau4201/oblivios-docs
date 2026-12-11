@@ -659,6 +659,26 @@ through series 13, the design of ADR-296 and the automated security review of se
   `Outgoing transactions from this process must be FLAG_ONEWAY` with a stack: a blocking provider query from
   `system_server`, a warning, not a crash; not changed. A refused duress finger no longer reports a success on the emulator tree, but
   it still leaves the sensor deaf until the re-arm of the close-out section is built (`DUR-104`).
+### The decoy set-up with content on the emulator (2026-12-10)
+
+`[measured]` on the emulator image of the whole tree, started as
+`tools/emulator/run-emulator.sh -data <out-emulator product dir>/userdata-phase-c.img -wipe-data` (a data disk of its own,
+so that the `userdata-qemu.img` of earlier rounds stays). A phone attached by USB shows up beside it: every command names
+`-s emulator-5554`.
+
+1. `adb root`; `locksettings set-pin <test PIN>`; `adb shell am start -n com.android.settings/.security.DuressUnlockMainActivity`
+   (not exported, so as root); confirm the PIN, tap "Set up Duress Unlock".
+2. The emulator's SIM reads `us` with locale `en-US`, so `DecoySetupAnswers.hasContent` is false: the page holds only
+   "Next" and the decoy is empty (ADR-413). `adb shell setprop gsm.sim.operator.iso-country nl`, `am force-stop
+   com.android.settings` and starting the page again shows the questions.
+3. The set-up pages are secure windows: `screencap` is black, the status bar too. Read them with `uiautomator dump` and
+   tap the bounds it gives.
+4. Pages in order: who may look, the person, home, week, people, money, extras, review. Required on the person page:
+   "Given name", "Family name" and "Place of residence"; the last is below the fold (`input swipe 540 1300 540 300 600`).
+   Each opens a dialog with "OK".
+
+The run stopped at the "Place of residence" dialog; the pages after the person page were not read.
+
 ## Close-out of the forensic round (2026-11-24, ADR-309 and ADR-310)
 
 - **Where the work is [measured].** The emulator tree (`<home>/aosp/platform-primary`, branch `oblivios-adr304-emulator`) holds the ADR-304 patch, the three fixes of ADR-309 (`DUR-097`, `DUR-098`, the first link of `DUR-104`; built into the image) and, landed with `git am` after the cause cards and not built, the fixes of ADR-310: five commits in `frameworks/base` (the re-arm of the sensor, the failure counter at every success, the fewer traces of a switch, the stop of the decoy after a refused route, the stage copy of the wallpaper), one in `packages/modules/Wifi` (`DUR-111`) and one in `packages/services/Telecomm` (`DUR-112`). The image in `out-emulator` was rebuilt with them on 2026-11-24 (`SWAP_LIMIT_MB=44500 GOGC=40 bash tools/emulator/build-emulator.sh` as a background command, ninja `Build Succeeded: 1838 steps` in 40:58, after the run that the session close had stopped at 1300 of 3330 steps) and booted in 23 s: `framework.jar`, `services.jar`, `SystemUI.apk`, `com.android.wifi.apex` and `com.android.telephonycore.apex` on the emulator equal the built files by md5, and every changed source file is older than its artifact. The two new source files (`UnchangedWrite`, `BatteryStatsHiddenUsers`) and their tests change the globs, so Soong analyses the whole tree again: two runs stopped at the swap guard (40064 and 40268 MB; `GOGC=40` changed nothing) because 11.7 GB of old swap was in use before the build started, and the third, with `SWAP_LIMIT_MB=44500`, passed the analysis in about 22 minutes. The disposable repositories under `oblivios-platform/.worktrees/` (ignored by git) are `duress-adr304` (branch `master`: the base files fetched from the build server, each equal to the emulator tree by `sha1sum`, then one commit per fix), `duress-adr309-wifi` and `duress-adr309-telecom` (one base and one fix commit each) and `duress-dur116` (the base files of ADR-312, then one commit per fix, `df0837b..009843c`; type-checked with javac against the jars of `out-emulator`, because the script of the build server covers neither `graphics/java` nor `apex/jobscheduler`; the patches come from `git format-patch` and `patch -p1 --dry-run` in `frameworks/base` of the emulator tree is the preflight). The landing patches are made against the emulator tree's own file contents: a scratch repository with one baseline commit of the tree's files and one commit per fix, then `git format-patch`; `patch -p1 --dry-run` in the tree is the preflight, because a `git apply --check` counts as a landing for the cause-card hook. On 2026-11-25 the nine patches were landed on the build server and exported to `oblivios-platform` (section "Close-out continued" below).
