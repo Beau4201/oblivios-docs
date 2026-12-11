@@ -24,7 +24,7 @@ bf661d7f8c2d15702fdc13d84990b36f7fb0939f932967a5167066b298a772cc  oblivios-platf
 a3e8a04d65f75a49f49fd80873d43adba6638632be78db2c65f9b879c25cb484  oblivios-platform/CODE_OF_CONDUCT.md
 3f1b94c11eb7370ec0865577be7befbac370cd69c372089e34eb432f1eefb7f9  oblivios-platform/CONTRIBUTING.md
 cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30  oblivios-platform/LICENSE
-2d70ddf4a0584b908df7fa4f90f02d45b9d25146b9d20c382722c7821ed55107  oblivios-platform/NOTICE
+c99f7d9a571d65ff678e2e1868dfb27b8e47b095fbb1e1fe06266952fbb27ee5  oblivios-platform/NOTICE
 272be2106b2d42a0da00d8a8d531cbafacaab9765a993c9a3d246ea87b8bafed  oblivios-platform/README.md
 b90288c12b8181253026301f05c273a066c383f3e8fdbcef872aab607f7ca116  oblivios-platform/SECURITY.md
 4591474e9d8c86b21f94c14a24665c11b3983fa71f546eee4333a5dd65995d63  oblivios-platform/airpods/README.md
@@ -206,7 +206,7 @@ ab0e9004300f364a2f103fdcb345f092e13854cc9cb3a2152140aca44f3e051f  oblivios-platf
 afcfa5b79211fefa97a0c34d4aa65644c6cebf5822f9248b2b3afb0737dd6380  oblivios-platform/branding/boot/tools/make_sources.py
 8fd962d13759ff3da0cd08e566e96b7c74474d0fb58aec808eed39f1b75490c1  oblivios-platform/credential/duress-unlock-decoy/HISTORY.md
 0b3a6d56977aa55417bd099a735acfd8a1cdd7983683818cff4923bb90b54df5  oblivios-platform/credential/duress-unlock-decoy/README.md
-9a640fee3122fd9454ee2bfbdd187225e672b609fec068d605ce1c8229f0ce8c  oblivios-platform/credential/duress-unlock-decoy/SOURCE.md
+fe9eb5c9df137fc14dc8859a5c57114b3db3385f988dfe544473994ed4dd80b8  oblivios-platform/credential/duress-unlock-decoy/SOURCE.md
 2b57614126e729bb3820d684223aa73959bf4b1a88f8f1dad6c3baa95df69565  oblivios-platform/credential/duress-unlock-decoy/patches/build-release/0001-oblivios-squash-credential_capture-enable-relocate-pe.patch
 68eb9199fcc5347b2c3e59e34b3afc4bc22becf33625b58839785db1df005e3c  oblivios-platform/credential/duress-unlock-decoy/patches/frameworks-base/0001-oblivios-the-duress-decoy-user-type-its-routing-the-.patch
 7392b8c99e957494c7a842d5a04269cc5bf26cd2bda51da4b249db02401470f7  oblivios-platform/credential/duress-unlock-decoy/patches/frameworks-base/0002-oblivios-the-duress-finger-link-the-decoy-administra.patch
@@ -279,6 +279,8 @@ abf07cf7c2e9f041680fa9e24e6539d77d9f9246018cb51ab52c91a6aae6d8c0  oblivios-platf
 d18d06e1cd9e902873444f0cb9773f8b53b25ac1eae698c594e18719afab8320  oblivios-platform/credential/duress-unlock-decoy/patches/frameworks-base/0069-oblivios-name-the-usage-hook-of-an-earlier-boot-as-a.patch
 56956cae7abd7f2861a7c18274c9163259557a17fbd6b82e8975332f3f6ffacc  oblivios-platform/credential/duress-unlock-decoy/patches/frameworks-base/0070-oblivios-the-decoy-s-past-use-answers-with-the-floor.patch
 6565d6babd4cf216c8695dda0eef9beed209e1935784ade76dcbc13238c90f37  oblivios-platform/credential/duress-unlock-decoy/patches/frameworks-base/0071-oblivios-name-the-decoy-hooks-and-test-headers-of-th.patch
+ea13f819d491a108c3a3eafe2568b0b1ff0b45a63e04a971288768fe6295578e  oblivios-platform/credential/duress-unlock-decoy/patches/frameworks-opt-telephony/0001-oblivios-keep-the-owner-s-messages-and-SIM-from-a-de.patch
+e75486b5c8e59dc2a4ba3ee2077a551434fb2ce83c07d6a4915f735febaa2ac3  oblivios-platform/credential/duress-unlock-decoy/patches/frameworks-opt-telephony/0002-oblivios-a-user-that-cannot-be-read-is-read-as-a-dec.patch
 8d467d7d3cbb285bd0d5d647d58c01e030d22cd779c000d349c0c3f8fad6cc7b  oblivios-platform/credential/duress-unlock-decoy/patches/packages-apps-deskclock/0001-oblivios-let-the-system-write-the-clock-s-alarms.patch
 efae3cbd6ebdd7199f61c55b8eaf09691f8ae129ddc143107c604fac019a003c  oblivios-platform/credential/duress-unlock-decoy/patches/packages-apps-deskclock/0002-oblivios-the-clock-provider-stays-unexported-the-sys.patch
 0c4fe29fbc69ed7520db5bce88dfe930e1e57a1d35a30ccef3c7c6f1e20e0ab5  oblivios-platform/credential/duress-unlock-decoy/patches/packages-apps-multiuser/0001-oblivios-hide-real-user-identity-from-the-Multius.patch
@@ -352,8 +354,6 @@ b6f08c7f47851608a157d8d8e2ac56e195f3659d045d9baba095df2a85f919e9  oblivios-platf
 afce61767a5c03632d1159328294a3392d384b5a238867810587b01d52262cb1  oblivios-platform/credential/duress-unlock-decoy/patches/packages-services-telecomm/0004-oblivios-name-the-Duress-decoy-hooks-of-telecom-as-A.patch
 5f06502a06177523f524aaaf71ad6586e5bb1bc65ad14bf3ad61417d3a9f4a5b  oblivios-platform/credential/duress-unlock-decoy/patches/packages-services-telecomm/0005-oblivios-ask-the-build-type-where-telecom-has-no-deb.patch
 a784c53b53580f3da5086ff91eef35b4c08f0f362a57da44f94f22aa0b78c254  oblivios-platform/credential/duress-unlock-decoy/patches/packages-services-telephony/0001-oblivios-send-no-USSD-request-for-a-Duress-decoy.patch
-ea13f819d491a108c3a3eafe2568b0b1ff0b45a63e04a971288768fe6295578e  oblivios-platform/credential/duress-unlock-decoy/patches/packages-services-telephony/0002-oblivios-keep-the-owner-s-messages-and-SIM-from-a-de.patch
-e75486b5c8e59dc2a4ba3ee2077a551434fb2ce83c07d6a4915f735febaa2ac3  oblivios-platform/credential/duress-unlock-decoy/patches/packages-services-telephony/0003-oblivios-a-user-that-cannot-be-read-is-read-as-a-dec.patch
 12d667cb414ab2bf2a7af7281055ac146219b3881db8adee2145060049d3addc  oblivios-platform/credential/duress-unlock-decoy/patches/packages-services-telephony/0004-oblivios-name-the-Duress-decoy-USSD-hook-as-an-ADR-3.patch
 8a6b05ef6735b0941c74be128fa3f67be87a9241e7a352f11f361494b64308de  oblivios-platform/credential/duress-unlock-dummy/README.md
 61ebea0e94662158583856ff37db160cbc00405a3c8f92d95f17fe92e5c32cc7  oblivios-platform/credential/duress-unlock-dummy/SOURCE.md
@@ -1539,7 +1539,7 @@ c0d1073739d6f8fdbc24a425bae34a8632b3ecbf3a357eb21e685daa232c4a98  oblivios-servi
 62ad3fbb88e4f3563dd09ee3057d65febf69a1bf4fd3ff4c843408d691a25006  oblivios-services/decoy-content-core/src/main/java/org/oblivios/decoy/content/check/PlanStory.java
 23a2563d41391af1611d2e87ae2632844c1773d4a5e9429b84869b12f3813b5f  oblivios-services/decoy-content-core/src/main/java/org/oblivios/decoy/content/check/PopulationRule.java
 bfb7b11fd88e1c0b8a69b2fc7cba060e535671ffe7d5495e761322bc59813481  oblivios-services/decoy-content-core/src/main/java/org/oblivios/decoy/content/check/Violation.java
-2fa546db0f9102e8a3f928e8eeddbe6ce08c1085be7df07d071ae383c099d971  oblivios-services/decoy-content-core/src/main/java/org/oblivios/decoy/content/check/rules/BAddress.java
+9e75fe5969023a60e5c92db8195585ef00dadf3a2c462ccd93e5f32a651f740c  oblivios-services/decoy-content-core/src/main/java/org/oblivios/decoy/content/check/rules/BAddress.java
 0f712462add127ede4b8264250ae36b29bd181e1083798e7c64f3191b0a2e9e6  oblivios-services/decoy-content-core/src/main/java/org/oblivios/decoy/content/check/rules/CCalls.java
 3a7928d56342c9108ecafaebfe974d2e82a8f2dc4b320471ec260b0debc9b43c  oblivios-services/decoy-content-core/src/main/java/org/oblivios/decoy/content/check/rules/CCloseness.java
 fe94c4e6825c98f33dc9d081c33fc7e5ea875dcdb8e26dce59a5553840bce52c  oblivios-services/decoy-content-core/src/main/java/org/oblivios/decoy/content/check/rules/CVolume.java
@@ -1627,7 +1627,7 @@ d07c761ad6fc96f075df36892973d3c6aa677f42870b118ca992e7e718f93584  oblivios-servi
 3c419ee094d5b625bdf86d7cafb6a7c33102227209791596a9d1086a3e4e00f5  oblivios-services/decoy-content-core/src/main/java/org/oblivios/decoy/content/data/InterestData.java
 1a3c94a57206ba6c7148aaa138bc0a79debc1205b1bd7d70e54b6a44027ab632  oblivios-services/decoy-content-core/src/main/java/org/oblivios/decoy/content/data/MailTexts.java
 bce82187fdd26d9ba0b74389081f9983a58dafe1b29fc7697e92262738fb634d  oblivios-services/decoy-content-core/src/main/java/org/oblivios/decoy/content/data/NameData.java
-fb2b29946c31876dde88c1bc70638416882dd251f367a14bdcd8595c698e00e6  oblivios-services/decoy-content-core/src/main/java/org/oblivios/decoy/content/data/NetworkData.java
+8d92199acbc4acbdc4dfc6c7d6c66b2e59fe23cea3dc9f5fc49e8427a026d4a2  oblivios-services/decoy-content-core/src/main/java/org/oblivios/decoy/content/data/NetworkData.java
 e1e7b12aa29ce189e748afb2497336eca1da4865084200e49a9dc4780b7f241f  oblivios-services/decoy-content-core/src/main/java/org/oblivios/decoy/content/data/PatternDraw.java
 2ff0306641b0c678c6497b00d7fcb4509d30bdd0141c808e841a2b368510924d  oblivios-services/decoy-content-core/src/main/java/org/oblivios/decoy/content/data/PhoneNumbers.java
 57c20a3cbac6c0e8776aec972e8254ba1083df914f45982ae685e64d96d65e3e  oblivios-services/decoy-content-core/src/main/java/org/oblivios/decoy/content/data/PlaceData.java
@@ -1636,11 +1636,11 @@ e1e7b12aa29ce189e748afb2497336eca1da4865084200e49a9dc4780b7f241f  oblivios-servi
 534a7451ec644bcf13d5ca4f7b2f99b30b9d5bcb617b2f2ee40745a471758eb8  oblivios-services/decoy-content-core/src/main/java/org/oblivios/decoy/content/data/SchoolHoliday.java
 d34fed1bd1b76d1dc195f55506e34cf48ab4163292b5b96d71c88572f844789c  oblivios-services/decoy-content-core/src/main/java/org/oblivios/decoy/content/data/ServiceTexts.java
 0d05a9e07ed598d868528ad829e737304aa645d988118ec2c000f8a0bb3fa380  oblivios-services/decoy-content-core/src/main/java/org/oblivios/decoy/content/data/ShippedContent.java
-640c21b401bd5aace9b0cdde8060bd5a1e8c4c4dc806796627b094b471d0060a  oblivios-services/decoy-content-core/src/main/java/org/oblivios/decoy/content/data/SiteData.java
+9952cf78561a20692feba13ffe7cb7f4d17ba751bd7fb682ebc7a245966fbc04  oblivios-services/decoy-content-core/src/main/java/org/oblivios/decoy/content/data/SiteData.java
 2bbea2671bf3847a22203936342373bf780f449008d74293d903ff3e6dbf2ca4  oblivios-services/decoy-content-core/src/main/java/org/oblivios/decoy/content/data/Spreads.java
 dd467146f7ecc51d238b5b9148587993cf5010fb539e6f36ba0b524d159b1c89  oblivios-services/decoy-content-core/src/main/java/org/oblivios/decoy/content/data/Tables.java
 d8bc507bd8747901b208a5e7b33cf9e52faf7cf35e556df241be493d6f7b108c  oblivios-services/decoy-content-core/src/main/java/org/oblivios/decoy/content/data/Venue.java
-771c95b6e6481d6334c7f8b557713eaa1ad3faad983b814b466ec47b77e622df  oblivios-services/decoy-content-core/src/main/java/org/oblivios/decoy/content/lang/LanguagePack.java
+ea4384dd9e4ad22ae5e8194215c6d9f1070703c4fe60e05d09e393de4ea36e15  oblivios-services/decoy-content-core/src/main/java/org/oblivios/decoy/content/lang/LanguagePack.java
 57c1a981e0b23289378747ab7ec0e0b2186a43d3adb87581350c9797160a5d64  oblivios-services/decoy-content-core/src/main/java/org/oblivios/decoy/content/origin/Origin.java
 e490f6cc8a6e250791e05545688c5e78b48f466943c1880b6a1a7f182dcfec0c  oblivios-services/decoy-content-core/src/main/java/org/oblivios/decoy/content/origin/Sourced.java
 9ce7585744d6af9326b5f30bfabdd7ab762cf9425e00dfee459d0d063c425aa5  oblivios-services/decoy-content-core/src/main/java/org/oblivios/decoy/content/persona/ActivityAnswer.java
@@ -1657,10 +1657,10 @@ d4b9d49fb838fa517c744dcc19e9c66434be211fd90a2d18d4020d5012defe44  oblivios-servi
 378ffa750a20430f3ab5ca59f14309b3868917cbbd8686bb295a6134396660e7  oblivios-services/decoy-content-core/src/main/java/org/oblivios/decoy/content/plan/ContentPlanner.java
 d911b1f353cc8f9389fd8263bf21335816bed4865d9641c5e23498ad3a297a03  oblivios-services/decoy-content-core/src/main/java/org/oblivios/decoy/content/pool/AgeBand.java
 9dc9c825a6b57393e584d86b0069db18956e3cd048fde386758561c9cd5c0c8a  oblivios-services/decoy-content-core/src/main/java/org/oblivios/decoy/content/pool/Annotation.java
-47d55f9da5a19db164fd224882bcf3ed101a54e0c8b5be09a2c41a708f70a763  oblivios-services/decoy-content-core/src/main/java/org/oblivios/decoy/content/pool/AnnotationGate.java
+7be8a16ffa386f1f3e606f3923eb9347c2a52bb2dd99e51d058af0002be1d42c  oblivios-services/decoy-content-core/src/main/java/org/oblivios/decoy/content/pool/AnnotationGate.java
 3fbd38d54888a641600e8b1940f191bb4670de27b276ec6f2221c4f16410461e  oblivios-services/decoy-content-core/src/main/java/org/oblivios/decoy/content/pool/AnnotationLines.java
 764f0461e1853852193bc6de0e0b91a4240a90d4ca680d6311015aebfa97f451  oblivios-services/decoy-content-core/src/main/java/org/oblivios/decoy/content/pool/ChangeNote.java
-9e56a97ff195263e2f6ab9008b289720cbbb7613d21e0b34dda7c9e45d94c0c6  oblivios-services/decoy-content-core/src/main/java/org/oblivios/decoy/content/pool/ConversationPlacer.java
+7f3889a807c1a59e4070cadf7ea5e8df0b7a3f8d846f1802348160f37e12432a  oblivios-services/decoy-content-core/src/main/java/org/oblivios/decoy/content/pool/ConversationPlacer.java
 306462e2bb7dcce25fa3fec42d555b8eedceb76ebe9f3a858113bdd242e29f17  oblivios-services/decoy-content-core/src/main/java/org/oblivios/decoy/content/pool/DayNote.java
 b80d57b1971a8cbf0030389aef82be105b123640e54321adaa05e29c1814b050  oblivios-services/decoy-content-core/src/main/java/org/oblivios/decoy/content/pool/Demand.java
 8bd4ad9e7a67e4916d8f459d29decf88d51011851791191c6ba61d5427c387fe  oblivios-services/decoy-content-core/src/main/java/org/oblivios/decoy/content/pool/EnumSets.java
@@ -1677,7 +1677,7 @@ a9ff8ea4225ab6a6c3d26605337d23f9f92f4635797b1651623981f60e598368  oblivios-servi
 1b664c174e1f9f72097d10edc79863222f0730a2a025fce286fc4701e2164ca4  oblivios-services/decoy-content-core/src/main/java/org/oblivios/decoy/content/pool/PoolMessage.java
 901636a44ce65bddedfa2e292456f9e0e1f998419070073742af98cf721d1c49  oblivios-services/decoy-content-core/src/main/java/org/oblivios/decoy/content/pool/PoolRead.java
 2b7d1ff6adfea3dad97d28c43a6806b5dd35267f4c1f46afa6205dd44462bbc6  oblivios-services/decoy-content-core/src/main/java/org/oblivios/decoy/content/pool/PoolReader.java
-8ab52aca5b73b664ce958f752df9f596e8ac9500e56b5d7a86bc17a9b7cdfc08  oblivios-services/decoy-content-core/src/main/java/org/oblivios/decoy/content/pool/PoolSchema.java
+3b55f61536a923836da860af9f7688aa396c9b23057ddb64126d15ad0961e141  oblivios-services/decoy-content-core/src/main/java/org/oblivios/decoy/content/pool/PoolSchema.java
 ff67deb4c64a82da7c437429de46c1f5343e97a53f645ed20eecdfcb17fb674a  oblivios-services/decoy-content-core/src/main/java/org/oblivios/decoy/content/pool/PoolSide.java
 b755766db0f8bf3c9046bc0e88461f106cac240cdbca3b91bc0b0b934e3b933f  oblivios-services/decoy-content-core/src/main/java/org/oblivios/decoy/content/pool/PresenceNote.java
 c5e9f213a1add0c39073edf19edc680b2d2d5cd989f839129d0aac7e73b10d84  oblivios-services/decoy-content-core/src/main/java/org/oblivios/decoy/content/pool/Rewriter.java
@@ -1713,7 +1713,7 @@ bb8e13555a209b1f88ea796e5007b8920a3bc2537a97439ada669119595e29e2  oblivios-servi
 4c0a3546d1ce21ef3787ea25005d302f183bb395119c2b352da3e34740df880e  oblivios-services/decoy-content-core/src/main/java/org/oblivios/decoy/content/surface/BrowserSurface.java
 8816ebb62aeaf0738a28040a1907d7ffcd83a67e725d21801389766308c0b028  oblivios-services/decoy-content-core/src/main/java/org/oblivios/decoy/content/surface/CalEvent.java
 5e0284bbe5277c0e8127790d3dd033922ba15ded66cd157f9ccad5977f156ae6  oblivios-services/decoy-content-core/src/main/java/org/oblivios/decoy/content/surface/CalendarPlan.java
-db313c43858342f273e04b7f91b1e13482c3ae2b65b71d03fbca0686ad8f34fa  oblivios-services/decoy-content-core/src/main/java/org/oblivios/decoy/content/surface/CalendarSurface.java
+5ce70a4ed6003aa5d628865a3826858da166374be010f7e57aa914230b5b1f8a  oblivios-services/decoy-content-core/src/main/java/org/oblivios/decoy/content/surface/CalendarSurface.java
 5d205147f645658180dcd9789d479d7f884e85e1bdc69a6e67cab89d50e0e078  oblivios-services/decoy-content-core/src/main/java/org/oblivios/decoy/content/surface/Call.java
 78b1a98004c8360ad56bce0ace2daf4f34c1a80c694510eb41a032a8083e1d53  oblivios-services/decoy-content-core/src/main/java/org/oblivios/decoy/content/surface/CallLog.java
 e7d7fe760edba060c94af6bda0ebd2f2e5ae39c2d1b68bb4fcd6cd89d38e2ed1  oblivios-services/decoy-content-core/src/main/java/org/oblivios/decoy/content/surface/CallType.java
@@ -2070,6 +2070,7 @@ bbd90a1169de8981b90bd8fbd33ecd6b3e537eeb3a08b960b93582f2a55d76cd  oblivios-servi
 a76c20e4da3b959011f276f6495af3bdba1763cf0957e47951f2604961f84e0d  oblivios-services/decoy-content-core/src/main/resources/org/oblivios/decoy/content/data/text/nl/weekdays.properties
 e96bb5aca931a8eccf56fcf8fa0a8bda17c4250bc7f024b1d23f7187f71a8c72  oblivios-services/decoy-content-core/src/test/java/org/oblivios/decoy/content/CodeHoldsNoLanguageTest.java
 b9fb4e224c3631598075c512bf9b875353bed21ed2b7e43e2b45d1ca06d05c0e  oblivios-services/decoy-content-core/src/test/java/org/oblivios/decoy/content/DrawsTest.java
+44a338828c87231702b5e9e5ff5db131c18f3d53cb64bf692394efac22e54c2f  oblivios-services/decoy-content-core/src/test/java/org/oblivios/decoy/content/IcuRegexTest.java
 5299af4884d20b7627b2d55af5d58ed26c028ff7cdac95be3c293d8384e5381e  oblivios-services/decoy-content-core/src/test/java/org/oblivios/decoy/content/SeedTest.java
 b80c14a5458d3b9eaa455bc17fe0ee7f0151fd2254f9574f89bd604520ef6e0b  oblivios-services/decoy-content-core/src/test/java/org/oblivios/decoy/content/TestSetup.java
 9cf324ae7c4eeb4ff45c798f207238a56c0ae56b934904862a6d725e519a725b  oblivios-services/decoy-content-core/src/test/java/org/oblivios/decoy/content/bundle/BundleGateTest.java
@@ -2329,14 +2330,14 @@ b90288c12b8181253026301f05c273a066c383f3e8fdbcef872aab607f7ca116  oblivios-docs/
 2e37174c0c5ead6e0ae527f32dc88b6b91d23a4abb864f74a7d9e4a33edb583c  oblivios-docs/docs/architecture/app-drawer-engineering-notes.md
 be0c23072089e4de74a7d6148b2efe48fea09855798189c3b9dfb4b1de0e5d10  oblivios-docs/docs/architecture/boot-engineering-notes.md
 180f410e13612d57172f5b7fb6a93390e8f9ebb557e1dab279dc91531154fae0  oblivios-docs/docs/architecture/datamap-engineering-notes.md
-3649e4a9a4b274dd5ccfc54d566e1a675babaeeb09ae7f662daf61c04cb49a5d  oblivios-docs/docs/architecture/duress-engineering-notes.md
+cb6e97f79028ba54cf15540dcc6b9f3bd0e7b1804483f938e5a882791680343c  oblivios-docs/docs/architecture/duress-engineering-notes.md
 743d8016d24cb1eb3a8ff256d7a4a7b087571f6d06fe36ead610876179ce4c87  oblivios-docs/docs/architecture/duress-picture-engineering-notes.md
 31ddbfd1150f7d2441d2c54031c8ef368ea6a881086a30659690e6043debc4e8  oblivios-docs/docs/architecture/grab-detection-engineering-notes.md
 01a9202714e9cae15d28e72ebe072e7fc67e16deed2d6f145f5371ad3be241db  oblivios-docs/docs/architecture/keyboard-engineering-notes.md
-f4ac9da642b7026e61b411afac033941ea269905fd91cc8e45fec10e8b9eba8e  oblivios-docs/docs/architecture/site-engineering-notes.md
+7b4b8767bcaa265dfdf16098d72b762318d6a2c6f163bdb2007078fd15598483  oblivios-docs/docs/architecture/site-engineering-notes.md
 7ccc6231768485ade77ace0b0e0c9c1ce5bad74e12815710fb556ad2f3a0f325  oblivios-docs/docs/devices/support-policy.md
 26ce6fab6d5899b83ed291d902f8eca40920b972f8140417c07c8e9721912d75  oblivios-docs/docs/documentation-standard.md
-fa82f5c8b1cf9c392e6d35403686cb1f0d17c6a1b284184d84d1ff28f55e101b  oblivios-docs/docs/governance/decision-log.md
+a765b8ea0048d7ad9d9cde4a83394517efc9c16cbad35c55630286d9e9242e8a  oblivios-docs/docs/governance/decision-log.md
 d9e5d17e2006365c90e702ca2c79d2e87c7a04607c4ff8fcfdf12b5d68a40a31  oblivios-docs/docs/guides/ai-questions.md
 6e6c4b5e24d3d8be44635b659c0d29a0575d86bbd53ef0e482f24c9392c693b4  oblivios-docs/docs/guides/ai.md
 9f1be4c27b2f7a22cf013d784580930ecdef00fafbef281faa3d67ac2e06d571  oblivios-docs/docs/guides/build.md
@@ -2355,7 +2356,7 @@ b0aaba90603bcc3bf72a57fdc6a3175a0a4104b6c716b519d7910744455ebb2b  oblivios-docs/
 a8b357aff193623facedf666e8d175efdb3badf045ebd186edd41ce9470d53ab  oblivios-docs/site/NOTICE
 da2758672831bc77c7aa9e4bd0236399d3b71de17c5631678ab1450e6e1be33b  oblivios-docs/site/README.md
 7de56b395554127c31fa92ee4b9b39af607c6b6bfef68ab5c308b123fd0c9596  oblivios-docs/site/dev/astro.config.mjs
-d908fbb3b1c2dd5cff62d536023a9f10ae13fd7e879fe7effed1d596dac2eb55  oblivios-docs/site/dev/budget.json
+aeb63a3e5a4627a3f6012decb627ce72582e5a2e9967776835c3ed5c89ebc019  oblivios-docs/site/dev/budget.json
 5ebe2b7d3d7ccf8296ea42472aaf99820e508a013d73237e72e48ae5dffb7d14  oblivios-docs/site/dev/package.json
 71e7377039c43e06dd83c4cbe930b7d3ee7511ebdea5f59ffa5d6e9d37c225cb  oblivios-docs/site/dev/scripts/agent-files.mjs
 db2bc8c55f913b5fc7fa0f7b69b7414307f050a111702c2c1b63df44271910d9  oblivios-docs/site/dev/scripts/check-build.mjs
@@ -2370,7 +2371,7 @@ e277b801a406fa99ab450405da208f2950a665e771a5099b44420c8a855c879f  oblivios-docs/
 e53235c7ade089cd7e6fb177db77f2719efe8cd9b6910a338b47e5a9308b67a3  oblivios-docs/site/dev/src/components/Flow.astro
 3013dcef073bdbdc0ba3d58e6a9cb556d69dffc23c45d4826ff8a7db22351393  oblivios-docs/site/dev/src/components/Ph.astro
 7759595d7426968020616070c458a012462412fa7dc0553f71ade04e16d71972  oblivios-docs/site/dev/src/components/SubNav.astro
-85171fcf31c124e03616a42ccbb4cbb37d0d874839dad66a788cfbf9ebab9a26  oblivios-docs/site/dev/src/data/changelog.json
+afc2f51e6e0865fb551e2621c1ed591b7423608929c47ae8330126907575c97b  oblivios-docs/site/dev/src/data/changelog.json
 4fe0a1453b45b241e564358f9df08f0b618fc8bed5caef7712b34a82758022c0  oblivios-docs/site/dev/src/layouts/DocPage.astro
 e4c199f140b6427ab90b36c20d9eaf3576a12e405c4bd42441248c8d390a4846  oblivios-docs/site/dev/src/layouts/Page.astro
 cc0a7c267c15a8804e24e936d40705a9671804dcfb0afdd162fc39a8984efe2e  oblivios-docs/site/dev/src/lib/atom.mjs

@@ -672,12 +672,67 @@ so that the `userdata-qemu.img` of earlier rounds stays). A phone attached by US
    "Next" and the decoy is empty (ADR-413). `adb shell setprop gsm.sim.operator.iso-country nl`, `am force-stop
    com.android.settings` and starting the page again shows the questions.
 3. The set-up pages are secure windows: `screencap` is black, the status bar too. Read them with `uiautomator dump` and
-   tap the bounds it gives.
+   tap the bounds it gives; the host-side screenshot of the emulator shows them (`adb -s emulator-5554 emu screenrecord
+   screenshot <file>`, `[measured 2026-12-11]`). A drop-down list is a window of its own that the dump does not hold:
+   `dumpsys window windows` names it.
 4. Pages in order: who may look, the person, home, week, people, money, extras, review. Required on the person page:
    "Given name", "Family name" and "Place of residence"; the last is below the fold (`input swipe 540 1300 540 300 600`).
    Each opens a dialog with "OK".
 
-The run stopped at the "Place of residence" dialog; the pages after the person page were not read.
+On 2026-12-11 the pages were read to the end: "Next" on "Apps, photos and mail" stops Settings at the review (`DUR-160`),
+and the screens hold the defects `DUR-161` to `DUR-170`. Before an `adb shell sqlite3` read of
+`/data/system/appops/app_op_history_long_interval.db`, check that the file exists: `sqlite3` makes an empty file owned by
+`root` where the platform has not written one yet (`HistoricalRegistry` creates it at its first long-interval write), and
+`system_server` cannot open that file.
+
+`[measured 2026-12-11]` How the `DUR-160` cause was read on the device: a probe class compiled on the workstation (`javac
+--release 11` against two stubs of `dalvik.system`, then `out-emulator/host/linux-x86/bin/d8 --min-api 30`) runs as `adb shell
+"CLASSPATH=/data/local/tmp/probe.dex app_process /system/bin <class> <args>"`. One loaded every class of
+`org.oblivios.decoy.content` from `/system_ext/priv-app/Settings/Settings.apk` with `Class.forName(name, true, loader)`
+(`ok=1146 failed=5`, each failure a static pattern); one compiled each regex literal of the module on ICU and on the host JVM.
+The host tests of the library cannot see this: the JVM takes a bare `}` as a literal.
+
+`[verified-in-source]` The look of the set-up dialogs (`DUR-161`): a view made with the activity's context takes its GLIF
+theme, whose `SudEditText` is a filled box with padding of its own (`external/setupdesign/main/res/values-v21/styles.xml:94`);
+the dialog theme `SudAlertDialogTheme.Light` (`values-v31/styles.xml:299`, parent `Theme.DeviceDefault.Light.Dialog.Alert`)
+sets no `editTextStyle`, so a field made with `AlertDialog.Builder.getContext()` is the plain underlined field. The dialog
+title is inset by `?android:attr/dialogPreferredPadding` (24 dp, `alert_dialog_title_material.xml:32`): x 147 at 480 dpi.
+
+`[measured 2026-12-11]` An empty decoy runs the rows that need a decoy made by this image and no content. With the SIM
+country left at `us` after a boot (the `setprop` of step 2 does not survive one), the set-up page holds only "Next", then
+the owner PIN and the two fields of the second PIN, and makes the decoy (`dumpsys user`: `org.oblivios.usertype.full.DECOY`,
+`Restrictions: none`). The rows of the SMS store, calls, the Wi-Fi view and the refusals of the history methods ran on it
+(`DUR-128`, `DUR-133` to `DUR-142`, `DUR-152` to `DUR-155`). What the emulator answers differently from a phone:
+
+- `locksettings` without `--user` acts on the current user, so with the decoy in front it checks the decoy's credential.
+- `adb emu gsm list` prints nothing, also while a call rings; the radio log (`adb logcat -d -b radio`, `> DIAL`,
+  `> EMERGENCY_DIAL`, `> HANGUP`) shows what reached the modem.
+- An MMI code in a `CALL` intent from the shell is dropped by stock Telecom for every user
+  (`NewOutgoingCallIntentBroadcaster: Potentially dangerous MMI code ... can only be sent if caller is the system or
+  default dialer`); the code is dialled with a `DIAL` intent and the dial button of the user's own Dialer.
+- An emergency call ends only with the End call button of the in-call screen; `KEYCODE_ENDCALL` turns the screen off and
+  `adb emu gsm cancel 112` leaves the call active.
+- The emulated SIM has no SMS file: a write through `ISms.copyMessageToIccEfForSubscriber` answers true and logs
+  `WRITE_SMS_TO_SIM {1}`, and every read of EF 0x6f3c fails with `sw1:0x6a sw2:0x82 ... file not found`. SIM messages are a
+  `lynx` row (`DUR-134`). The probe that wrote it is a dex run with `app_process` as root, by reflection only:
+  `ServiceManager.getService("isms")`, `ISms$Stub.asInterface`, and the PDU from
+  `com.android.internal.telephony.gsm.SmsMessage.getSubmitPdu` (the `android.telephony.SmsMessage` one needs the telephony
+  service, which `app_process` lacks, and throws a `NullPointerException`).
+- A query of `content://mms` without full access reads the view `pdu_restricted`
+  (`WHERE (msg_box=1 OR msg_box=2) AND (m_type!=130)`), which drops a row whose `m_type` is NULL: a probe row is inserted
+  with `--bind m_type:i:132`.
+- The reply of a `service call` is decoded from the words of its `Parcel` dump: the first is the status (`ffffffff` a
+  security exception, `fffffffb` an illegal state), the second the length, then the message in UTF-16. The messages
+  confirm the codes of the image: `usagestats 40` is `restoreDecoyUsage`, `usagestats 41` the sessions and `appops 63`
+  the accesses.
+- The round on this image has no `image` line in `tools/docs/round-areas.tsv`, so `round-gate.py 2026112300` prints a
+  preview. Every emulator build reports `ro.build.version.incremental` `2026112300`, also the image of 2026-11-24, so a
+  line for this one makes the gate count the November results as results of this image: the emulator needs a number of
+  its own per build before the gate can judge it.
+
+Since 2026-12-11 the data disk `userdata-phase-c.img` holds that empty decoy (user 10) and the owner PIN of the day
+before; Auto-confirm unlock is on for the owner and is not used by a 4 digit PIN. A set-up with content needs the decoy
+removed first ("Remove Duress Unlock") or a fresh disk.
 
 ## Close-out of the forensic round (2026-11-24, ADR-309 and ADR-310)
 
@@ -713,9 +768,9 @@ The run stopped at the "Place of residence" dialog; the pages after the person p
 
 - **Measured** (rows `DUR-122` to `DUR-126`, emulator `emu64x` `2026112300`, wiped data, decoy user 10 current and unlocked, owner and decoy PIN from the shell as in "A decoy from the shell"): an SMS from `adb emu sms send` reaches the owner's store and the owner's Messages database; the decoy's Messages app refuses to open (`This app isn't allowed by the device owner.`) because the decoy user type carries `no_sms` and `no_outgoing_calls`; a call that rings in a decoy session is `RINGING`, shows no call screen in the decoy and ends as a missed call in the owner's log only (the `UserHandle{0}` in `dumpsys telecom` is the user of the phone account's handle, not of the call: read 2026-12-05, content plan, Task 18c; the owner-only log comes from the decoy's `no_outgoing_calls`); no notification of the dialer or Messages app was posted.
 - **One leak** (`DUR-124`, `FAIL`): the shell reads the owner's SMS through the decoy user, `content query --user 10 --uri content://sms` as uid 2000. The SMS provider is a singleton (`android:singleUser="true"`), its filter by subscription lets a full user without an association see every unassociated subscription, and the emulator's one subscription is unassociated (`mUserIdToAvailableSubs={-10000=[1]}`). The fix is task 18a of the plan (design ADR-423); its cause card is in the row.
-- **Saved networks and the decoy's screens (plan Task 3, rows `DUR-127`, `DUR-128`).** The saved list is the shared store, not a store of the decoy: the network the phone is on is in the decoy's list (`DUR-127`), and so is every network the owner saves (`DUR-128`, `FAIL`, cause card in the row; the fix has to keep the current network usable, ADR-295). Read in the decoy with `uiautomator dump`, no expected value recorded yet, so no row: the Users page lists `You (Decoy)` and `Owner` (the names given in this emulator set-up; the Settings set-up names are not read); the storage page reads `6.0 GB used`, `16 GB total`, `Apps 202 MB`, `Images 0 B`, `Videos 0 B` while the decoy's own volume is 218 MB used (`df`), so the used figure is not the decoy's alone `[assumption]`: whether it is volume-wide is not measured; the battery page shows the device's percentage and the app usage entry; the accounts page reads `Accounts for Decoy` with `Add account`. The owner decides which of these is a tell.
+- **Saved networks and the decoy's screens (plan Task 3, rows `DUR-127`, `DUR-128`).** The saved list is the shared store, not a store of the decoy: the network the phone is on is in the decoy's list (`DUR-127`), and so was every network the owner saves, until the filter of ADR-424, which keeps the current network usable (ADR-295); with it the decoy lists only the network the phone is on (`DUR-128`). Read in the decoy with `uiautomator dump`, no expected value recorded yet, so no row: the Users page lists `You (Decoy)` and `Owner` (the names given in this emulator set-up; the Settings set-up names are not read); the storage page reads `6.0 GB used`, `16 GB total`, `Apps 202 MB`, `Images 0 B`, `Videos 0 B` while the decoy's own volume is 218 MB used (`df`), so the used figure is not the decoy's alone `[assumption]`: whether it is volume-wide is not measured; the battery page shows the device's percentage and the app usage entry; the accounts page reads `Accounts for Decoy` with `Add account`. The owner decides which of these is a tell.
 - **SMS for the decoy (owner, 2026-11-25: the decoy must have SMS; rows `DUR-129`, `DUR-130`).** The restriction can be lifted from the owner side (`pm set-user-restriction --user 10 no_sms 0`, read back `false`). Lifted alone it makes things worse: the decoy's Messages app synced the owner's real message within 15 s (`DUR-129`, `FAIL`), and with the owner still locked after a boot the provider cannot open its database in `/data/user/0` at all (`DUR-130`, `FAIL`). The decoy needs a message store of its own first (task 18a of the plan, ADR-423). A switch from a decoy session by `am switch-user 0` is refused (`UserSwitchabilityResult=4`); the return is the owner's PIN at the lock screen, and `adb shell uiautomator dump` must write to `/data/local/tmp` because `/sdcard` is the current user's.
-- **For the content design:** a decoy that refuses outgoing calls is still a visible difference from an ordinary phone. Decided on 2026-11-25 (ADR-318): `no_outgoing_calls` of the decoy type is lifted in the same landing as the route for calls (task 18c of the decoy content plan), and not before, because lifting it alone leaves a call that rings nowhere and an empty log, which are tells of their own (`DUR-125`: today an incoming call shows nothing in the decoy).
+- **For the content design:** a decoy that refuses outgoing calls is still a visible difference from an ordinary phone. Decided on 2026-11-25 (ADR-318): `no_outgoing_calls` of the decoy type is lifted in the same landing as the route for calls (task 18c of the decoy content plan), and not before, because lifting it alone leaves a call that rings nowhere and an empty log, which are tells of their own. Since that landing an incoming call shows its heads-up in the decoy and a missed one stays in the decoy's log (`DUR-137`, `DUR-138`).
 - **State of the emulator after this round.** The owner and decoy PINs of the round were generated into a scratchpad file that is not kept, so the user data of that emulator cannot be unlocked again: start the next run with `bash tools/emulator/run-emulator.sh -wipe-data` and set up the decoy from the shell as above. `pm install-existing --user <decoy id> <pkg>` made a system package available to the decoy with the owner's code path and its own data (`DUR-131`, `DUR-132`); `adb shell content query --user <id>` runs as the shell uid after `adb unroot`, which is the view of a logical examiner.
 
 ## The decoy's message store (2026-12-05, plan Task 18a, ADR-423)

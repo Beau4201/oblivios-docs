@@ -1,6 +1,6 @@
 {
  "manifest": "upstream-2026100600.xml",
- "retrieved": "2026-11-30",
+ "retrieved": "2026-12-11",
  "projects": {
   "build/make": {
    "name": "platform_build",
@@ -9,7 +9,8 @@
    "files": {},
    "modified_file_headers": {
     "target/product/base_product.mk": "Apache-2.0",
-    "target/product/generic/Android.bp": "no header"
+    "target/product/generic/Android.bp": "no header",
+    "target/product/media_system.mk": "Apache-2.0"
    }
   },
   "build/release": {
@@ -40,7 +41,10 @@
     "core/api/system-current.txt": "no header",
     "core/java/android/app/ActivityManagerInternal.java": "Apache-2.0",
     "core/java/android/app/ActivityThread.java": "Apache-2.0",
+    "core/java/android/app/AppOpsManager.java": "Apache-2.0",
     "core/java/android/app/LoadedApk.java": "Apache-2.0",
+    "core/java/android/app/usage/IUsageStatsManager.aidl": "Apache-2.0",
+    "core/java/android/app/usage/UsageStatsManager.java": "Apache-2.0",
     "core/java/android/content/ContentProvider.java": "Apache-2.0",
     "core/java/android/content/pm/UserInfo.java": "Apache-2.0",
     "core/java/android/ext/settings/ExtSettings.java": "no header",
@@ -49,7 +53,9 @@
     "core/java/android/os/SystemProperties.java": "Apache-2.0",
     "core/java/android/os/UserManager.java": "Apache-2.0",
     "core/java/android/os/VibratorInfo.java": "Apache-2.0",
+    "core/java/android/provider/CallLog.java": "Apache-2.0",
     "core/java/android/provider/Settings.java": "Apache-2.0",
+    "core/java/com/android/internal/app/IAppOpsService.aidl": "Apache-2.0",
     "core/java/com/android/internal/os/BatteryStatsHistory.java": "Apache-2.0",
     "core/java/com/android/internal/widget/ILockSettings.aidl": "Apache-2.0",
     "core/java/com/android/internal/widget/LockPatternUtils.java": "Apache-2.0",
@@ -106,6 +112,7 @@
     "services/backup/java/com/android/server/backup/UserBackupManagerService.java": "Apache-2.0",
     "services/companion/java/com/android/server/companion/association/AssociationRequestsProcessor.java": "Apache-2.0",
     "services/core/java/com/android/server/EventLogTags.logtags": "no header",
+    "services/core/java/com/android/server/MmsServiceBroker.java": "Apache-2.0",
     "services/core/java/com/android/server/StorageManagerService.java": "Apache-2.0",
     "services/core/java/com/android/server/TelephonyRegistry.java": "Apache-2.0",
     "services/core/java/com/android/server/am/ActivityManagerService.java": "Apache-2.0",
@@ -113,8 +120,10 @@
     "services/core/java/com/android/server/am/AppStartInfoTracker.java": "Apache-2.0",
     "services/core/java/com/android/server/am/BroadcastController.java": "Apache-2.0",
     "services/core/java/com/android/server/am/ContentProviderHelper.java": "Apache-2.0",
+    "services/core/java/com/android/server/am/ProviderMap.java": "Apache-2.0",
     "services/core/java/com/android/server/am/UserController.java": "Apache-2.0",
     "services/core/java/com/android/server/am/UserState.java": "Apache-2.0",
+    "services/core/java/com/android/server/appop/AppOpsService.java": "Apache-2.0",
     "services/core/java/com/android/server/biometrics/sensors/AuthenticationClient.java": "Apache-2.0",
     "services/core/java/com/android/server/biometrics/sensors/fingerprint/FingerprintUtils.java": "Apache-2.0",
     "services/core/java/com/android/server/biometrics/sensors/fingerprint/aidl/FingerprintAuthenticationClient.java": "Apache-2.0",
@@ -162,6 +171,10 @@
     "services/tests/servicestests/src/com/android/server/pm/UserManagerServiceTest.java": "Apache-2.0",
     "services/tests/servicestests/src/com/android/server/pm/UserManagerServiceUserTypeTest.java": "Apache-2.0",
     "services/tests/servicestests/src/com/android/server/pm/UserSystemPackageInstallerTest.java": "Apache-2.0",
+    "services/usage/java/com/android/server/usage/UsageStatsDatabase.java": "Apache-2.0",
+    "services/usage/java/com/android/server/usage/UsageStatsIdleService.java": "Apache-2.0",
+    "services/usage/java/com/android/server/usage/UsageStatsService.java": "Apache-2.0",
+    "services/usage/java/com/android/server/usage/UserUsageStatsService.java": "Apache-2.0",
     "telephony/java/android/telephony/NetworkRegistrationInfo.java": "Apache-2.0",
     "telephony/java/android/telephony/ServiceState.java": "Apache-2.0",
     "telephony/java/android/telephony/TelephonyManager.java": "Apache-2.0"
@@ -186,6 +199,37 @@
    "modified_file_headers": {
     "services/sensorservice/SensorDirectConnection.cpp": "Apache-2.0",
     "services/sensorservice/SensorEventConnection.cpp": "Apache-2.0"
+   }
+  },
+  "frameworks/opt/telephony": {
+   "name": "platform_frameworks_opt_telephony",
+   "revision": "02e1bf0ea9fe5d2cdb3cf954cc1353a935821ebc",
+   "remote": "https://github.com/GrapheneOS/",
+   "files": {},
+   "modified_file_headers": {
+    "src/java/com/android/internal/telephony/IccSmsInterfaceManager.java": "Apache-2.0",
+    "src/java/com/android/internal/telephony/InboundSmsHandler.java": "Apache-2.0",
+    "src/java/com/android/internal/telephony/SMSDispatcher.java": "Apache-2.0"
+   }
+  },
+  "packages/apps/DeskClock": {
+   "name": "platform_packages_apps_DeskClock",
+   "revision": "7e04cd4bec8c1d9e1579eaa5b3089fe6042a0cb8",
+   "remote": "https://github.com/GrapheneOS/",
+   "files": {
+    "NOTICE": {
+     "sha256": "38751245389e1e23f73e6f5384b5cbe7fa972cc4410c5adc9c04b082a0b9561a",
+     "size": 10695,
+     "kind": "Apache License 2.0 text"
+    },
+    "MODULE_LICENSE_APACHE2": {
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "size": 0,
+     "kind": "empty marker file"
+    }
+   },
+   "modified_file_headers": {
+    "AndroidManifest.xml": "Apache-2.0"
    }
   },
   "packages/apps/Launcher3": {
@@ -232,6 +276,7 @@
     }
    },
    "modified_file_headers": {
+    "Android.bp": "Apache-2.0",
     "AndroidManifest.xml": "no header",
     "res/values/strings.xml": "Apache-2.0",
     "res/values/strings_ext.xml": "no header",
@@ -416,6 +461,8 @@
    "files": {},
    "modified_file_headers": {
     "service/java/com/android/server/wifi/ClientModeImpl.java": "Apache-2.0",
+    "service/java/com/android/server/wifi/ConfigurationMap.java": "Apache-2.0",
+    "service/java/com/android/server/wifi/WifiConfigManager.java": "Apache-2.0",
     "service/java/com/android/server/wifi/WifiConfigStore.java": "Apache-2.0",
     "service/java/com/android/server/wifi/WifiServiceImpl.java": "Apache-2.0",
     "service/java/com/android/server/wifi/util/WifiPermissionsUtil.java": "Apache-2.0"
@@ -445,13 +492,28 @@
     "src/com/android/providers/media/MediaProvider.java": "Apache-2.0"
    }
   },
+  "packages/services/Mms": {
+   "name": "platform_packages_services_Mms",
+   "revision": "883efe1fe25b836704c52859cbb5a2e5f3763e23",
+   "remote": "https://github.com/GrapheneOS/",
+   "files": {},
+   "modified_file_headers": {
+    "src/com/android/mms/service/DownloadRequest.java": "Apache-2.0",
+    "src/com/android/mms/service/SendRequest.java": "Apache-2.0"
+   }
+  },
   "packages/services/Telecomm": {
    "name": "platform_packages_services_Telecomm",
    "revision": "21585d350141ccae06e0a85703290f1e06730831",
    "remote": "https://github.com/GrapheneOS/",
    "files": {},
    "modified_file_headers": {
-    "src/com/android/server/telecom/PhoneAccountRegistrar.java": "Apache-2.0"
+    "src/com/android/server/telecom/Call.java": "Apache-2.0",
+    "src/com/android/server/telecom/CallLogManager.java": "Apache-2.0",
+    "src/com/android/server/telecom/PhoneAccountRegistrar.java": "Apache-2.0",
+    "src/com/android/server/telecom/TelecomServiceImpl.java": "Apache-2.0",
+    "src/com/android/server/telecom/UserUtil.java": "Apache-2.0",
+    "src/com/android/server/telecom/util/CallLogUtils.java": "Apache-2.0"
    }
   },
   "packages/services/Telephony": {
