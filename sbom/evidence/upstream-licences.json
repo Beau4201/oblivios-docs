@@ -82,6 +82,7 @@
     "packages/SettingsLib/src/com/android/settingslib/deviceinfo/StorageMeasurement.java": "Apache-2.0",
     "packages/SettingsLib/tests/robotests/src/com/android/settingslib/bluetooth/devicesettings/data/repository/DeviceSettingRepositoryTest.kt": "Apache-2.0",
     "packages/SettingsProvider/src/com/android/providers/settings/SettingsProvider.java": "Apache-2.0",
+    "packages/SystemUI/AndroidManifest.xml": "Apache-2.0",
     "packages/SystemUI/application/src/com/android/systemui/dagger/ReferenceGlobalRootComponent.kt": "Apache-2.0",
     "packages/SystemUI/multivalentTests/src/com/android/keyguard/KeyguardSecurityContainerControllerTest.kt": "Apache-2.0",
     "packages/SystemUI/multivalentTests/src/com/android/systemui/keyguard/ui/viewmodel/AlternateBouncerToGoneTransitionViewModelTest.kt": "Apache-2.0",
@@ -120,9 +121,12 @@
     "services/core/java/com/android/server/am/AppStartInfoTracker.java": "Apache-2.0",
     "services/core/java/com/android/server/am/BroadcastController.java": "Apache-2.0",
     "services/core/java/com/android/server/am/ContentProviderHelper.java": "Apache-2.0",
+    "services/core/java/com/android/server/am/ProcessRecord.java": "Apache-2.0",
     "services/core/java/com/android/server/am/ProviderMap.java": "Apache-2.0",
     "services/core/java/com/android/server/am/UserController.java": "Apache-2.0",
     "services/core/java/com/android/server/am/UserState.java": "Apache-2.0",
+    "services/core/java/com/android/server/am/psc/OomAdjuster.java": "Apache-2.0",
+    "services/core/java/com/android/server/am/psc/ProcessRecordInternal.java": "Apache-2.0",
     "services/core/java/com/android/server/appop/AppOpsService.java": "Apache-2.0",
     "services/core/java/com/android/server/biometrics/sensors/AuthenticationClient.java": "Apache-2.0",
     "services/core/java/com/android/server/biometrics/sensors/fingerprint/FingerprintUtils.java": "Apache-2.0",
@@ -130,6 +134,7 @@
     "services/core/java/com/android/server/clipboard/ClipboardAccess.java": "no header",
     "services/core/java/com/android/server/clipboard/ClipboardService.java": "Apache-2.0",
     "services/core/java/com/android/server/connectivity/NetdEventListenerService.java": "Apache-2.0",
+    "services/core/java/com/android/server/display/DisplayManagerService.java": "Apache-2.0",
     "services/core/java/com/android/server/inputmethod/AdditionalSubtypeUtils.java": "Apache-2.0",
     "services/core/java/com/android/server/location/geofence/GeofenceManager.java": "Apache-2.0",
     "services/core/java/com/android/server/location/gnss/GnssListenerMultiplexer.java": "Apache-2.0",
@@ -292,6 +297,8 @@
     "src/com/android/settings/deviceinfo/storage/NonCurrentUserController.java": "Apache-2.0",
     "src/com/android/settings/deviceinfo/storage/StorageAsyncLoader.java": "Apache-2.0",
     "src/com/android/settings/deviceinfo/storage/UserIconLoader.java": "Apache-2.0",
+    "src/com/android/settings/password/ChooseLockPassword.java": "Apache-2.0",
+    "src/com/android/settings/security/screenlock/AutoPinConfirmPreferenceController.java": "Apache-2.0",
     "src/com/android/settings/spa/app/appinfo/AppInfoSettings.kt": "Apache-2.0",
     "src/com/android/settings/users/UserSettings.java": "Apache-2.0",
     "src/com/android/settings/wifi/WifiConfigController2.java": "Apache-2.0",
@@ -356,6 +363,22 @@
     "java/src/com/android/inputmethod/latin/LatinIME.java": "Apache-2.0",
     "java/src/com/android/inputmethod/latin/suggestions/SuggestionStripPasteController.java": "no header",
     "java/src/com/android/inputmethod/latin/suggestions/SuggestionStripView.java": "Apache-2.0"
+   }
+  },
+  "packages/modules/AppSearch": {
+   "name": "platform_packages_modules_AppSearch",
+   "revision": "4a8ffaab447b4917a935765725b41fb0ef16b409",
+   "remote": "https://github.com/GrapheneOS/",
+   "files": {
+    "NOTICE": {
+     "sha256": "cf14d0774dd1e5f5ae0416edbc5c0de706c474e9402e3fe367e9103cd13891f7",
+     "size": 10695,
+     "kind": "Apache License 2.0 text"
+    }
+   },
+   "modified_file_headers": {
+    "service/java/com/android/server/appsearch/AppSearchMaintenanceService.java": "Apache-2.0",
+    "service/java/com/android/server/appsearch/indexer/FrameworkIndexerMaintenanceService.java": "Apache-2.0"
    }
   },
   "packages/modules/Bluetooth": {
