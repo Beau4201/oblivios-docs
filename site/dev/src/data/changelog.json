@@ -2,6 +2,10 @@
   "about": "One line for every publication of the snapshot: the time of the run (UTC) and what changed. Newest first. tools/docs/sync-site.py adds a line at every publication; the first 49 are the snapshot commits of oblivios-docs before it did.",
   "entries": [
     {
+      "t": "2026-12-11T14:53:16Z",
+      "text": "Phase C emulator round: Duress gate rows, five new defects"
+    },
+    {
       "t": "2026-12-11T13:56:32Z",
       "text": "ADR-438, ADR-439, the empty-decoy rows of the Phase C emulator round, DUR-050, NOTICE of Phase C"
     },

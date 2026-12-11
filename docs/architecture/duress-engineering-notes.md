@@ -730,9 +730,36 @@ the owner PIN and the two fields of the second PIN, and makes the decoy (`dumpsy
   line for this one makes the gate count the November results as results of this image: the emulator needs a number of
   its own per build before the gate can judge it.
 
-Since 2026-12-11 the data disk `userdata-phase-c.img` holds that empty decoy (user 10) and the owner PIN of the day
-before; Auto-confirm unlock is on for the owner and is not used by a 4 digit PIN. A set-up with content needs the decoy
-removed first ("Remove Duress Unlock") or a fresh disk.
+The data disk `userdata-phase-c.img` holds an empty decoy (user 10) with an owner PIN whose value was not recorded. The
+round of 2026-12-11 (the older Duress rows of the gate) ran on a fresh disk, `userdata-round-1211.img` beside it
+(`run-emulator.sh -data <product dir>/userdata-round-1211.img -wipe-data`); its test credentials were not recorded either,
+so a next round starts on a fresh disk again. `[measured 2026-12-11]` What that round found about the emulator:
+
+- A lock type is set and read back with `locksettings set-pin|set-password|set-pattern|clear --old <credential>`,
+  `locksettings get-disabled` and `locksettings verify --old <credential>`; Auto-confirm unlock is the switch on the
+  Screen lock page of Settings (Security, Device unlock, Screen lock, after the credential) and reads back as
+  `lockscreen.auto_pin_confirm` in `/data/system/locksettings.db`. A pattern is drawn with `input motionevent DOWN`,
+  `MOVE` and `UP` on the bounds of `lockPattern`.
+- At the PIN bouncer the digits are tapped on the bounds of `key0` to `key9` (and `key_enter` without Auto confirm) from a
+  fresh `uiautomator dump`; a password is `input text` and `KEYCODE_ENTER`. The bouncer goes dark after a few seconds, so
+  wake, swipe and type in one step, and wait for `isKeyguardShowing=false` in `dumpsys window`, not only for
+  `am get-current-user` (the current user is already 0 at the owner's own lock screen).
+- A field error of a Settings dialog (`setError`) is a popup that `uiautomator dump` does not hold: tap the field and take
+  the host screenshot (`adb emu screenrecord screenshot`).
+- The fingerprint HAL (`device/generic/goldfish/hals/fingerprint/storage.cpp:206-246`) clears its failure count at any
+  match, a duress match included, and answers a run of failures with `onLockoutTimed`, which the framework turns into a
+  permanent lockout (`Upgrading to a permanent lockout`). The owner's password unlock did not clear it: `resetLockout`
+  was refused with `` `hat` is invalid: E_HAT_WRONG_CHALLENGE ``; an `adb reboot` did. A row about the fingerprint
+  lockout counter is a `lynx` row.
+- `cmd uimode night yes` acts on user 0 also with the decoy in front; a decoy's dark mode is set on its own Dark theme page
+  (`am start --user <decoy> -a android.settings.DARK_THEME_SETTINGS`).
+- The emulator clock ran about 75 s behind the workstation's: times are compared on `adb shell date +%s%3N`.
+- `dumpsys SurfaceFlinger` names no user in a layer name; a decoy process shows as a VSync connection `owned by (pid=…,
+  uid=11xxxxx)`. A test user for the pending-events row is `pm create-user`, `locksettings set-pin --user <id>`,
+  `am start-user` (`RUNNING_LOCKED`) and `am stop-user -w -f`.
+- A decoy made without content can still carry hand-made state: contacts and a call 60 days back inserted with
+  `content insert --user <decoy>` into `content://com.android.contacts/raw_contacts`, `/data` and
+  `content://call_log/calls` give the roll-forward its input (`DUR-143` to `DUR-145`).
 
 ## Close-out of the forensic round (2026-11-24, ADR-309 and ADR-310)
 
