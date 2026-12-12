@@ -784,8 +784,12 @@ Fixes of the screens of the set-up and of the finger list, written 2026-12-11 (r
   (`frameworks/base/packages/SettingsLib/SettingsTheme/.../SettingsPreferenceGroupAdapter.kt`). The stock fingerprint page
   of this image draws its rows that way (row 161 px, icon box 120 px), so the duress finger list of the GLIF activity uses
   the same class and adapter, with a `PreferenceScreen` from `new PreferenceManager(context).createPreferenceScreen(context)`
-  (`DUR-069`, ADR-441). Not read: whether the cards show in an activity that has no `PreferenceFragmentCompat`; the first
-  emulator run of the fixed image reads it. `[assumption]`
+  (`DUR-069`, ADR-441). The first emulator run (2026-12-12) showed the limit of this: the expressive row layout takes its
+  sizes from theme attributes (`settingslib_expressive_preference_icon_frame.xml`,
+  `style="?expressivePreferenceIconFrameStyle"`), which `GlifTheme.Light` does not define, so the page stops Settings with
+  `InflateException ... You must supply a layout_width attribute`. `[measured]` `[verified-in-source]` The type check and
+  the module build passed: a changed screen is opened on the emulator before it is called done. Whether the cards show is
+  still not read.
 - `AlertDialog.Builder(this)` and `TimePickerDialog` resolve `android.R.attr.alertDialogTheme` from the activity theme;
   `GlifTheme.Light` also sets the AndroidX `alertDialogTheme` (no namespace), which is a different attribute. The picker
   of `DUR-166` gets the framework one through its `themeResId` constructor. `[verified-in-source]` (`themes_suw.xml:38-40`
@@ -794,6 +798,90 @@ Fixes of the screens of the set-up and of the finger list, written 2026-12-11 (r
   valid nationalities exists. The list of the set-up leaves out `AQ`, `BV`, `HM`, `TF`, `GS`, `UM` and `IO` (places with no
   permanent population), `DecoySetupLists.NO_NATIONALITY`: an assumption of the author, to be replaced by a list of the
   generator when it names one.
+
+## Causes of the set-up defects of the emulator round (2026-12-12)
+
+Read at `frameworks/base` `aa5efa3a5796` and Settings `05439ac152be`; fixes landed on 2026-12-12
+(`packages-apps-settings/0061` to `0064` of the decoy package).
+
+- `DUR-175`: the set-up seeds from Settings (uid 1000, user 0) through a context of the decoy user. A provider answers a
+  refused app op without an error: `bulkInsert` returns 0 (`ContentProvider.java:480-482`), `insert` returns a URI of
+  row 0 (`:452-461`), a query returns an empty cursor (`:271-282`), a delete returns 0 (`:562-564`). So the owner's
+  query that must not see a decoy message could not see anything, and calendar writes were lost. `cmd appops set` for
+  the uid changes `WRITE_SMS` only; an op that follows a runtime permission is blocked (`AppOpService.kt:255-274`) and
+  reads from the permission state (`:178-191`). Contacts work because Settings requests `READ_CONTACTS` and
+  `DefaultPermissionGrantPolicy` grants it as system fixed. Not read: what app-ops history of user 0 keeps of the
+  seeding.
+- `DUR-069`: the finger list sets the set-up wizard theme (`DuressPasswordActivity.java:23`) and its adapter inflates
+  the rows of the expressive design, whose icon frame reads `?expressivePreferenceIconFrameStyle`, set only in
+  `PreferenceTheme.SettingsLib.Expressive`.
+- `DUR-167`: `select_dialog_singlechoice_material.xml:22` and the multi-choice layout hold
+  `minHeight="?attr/listPreferredItemHeightSmall"`, which adds height to a one-line row only.
+- `DUR-174`: the decoy writes in the first chosen language, and only Dutch has a pool; with the phone in English the
+  set-up put English first, also where Dutch was chosen too.
+
+## Why three of those fixes still failed (2026-12-12, image of the second landing)
+
+Read at `frameworks/base` `4c3a7b872afd` and Settings `f1b5c8c7ef9e`. The corrections are written, not landed
+(`frameworks-base/0082`, `packages-apps-settings/0065` and `0066` of the decoy package).
+
+- `DUR-069`: the set-up wizard layout inflates in a `FallbackThemeWrapper` (`TemplateLayout.java:175`), a copy of the
+  activity theme taken when the layout is built (`ContextThemeWrapper.java:222-230`). The overlay of the two-target row is
+  put on the activity theme by the constructor of the first `TwoTargetPreference` (`TwoTargetPreference.java:128-139`),
+  after that copy (`DuressUnlockFingerActivity.java:68`, `:142`), so the rows inflate without it
+  (`settingslib_expressive_preference_two_target.xml:38`). The theme list in the `InflateException` shows it: the overlay
+  is absent. **An overlay that a preference class applies by itself has to be on the theme before a set-up wizard layout is
+  built.** The overlay's `R` is `com.android.settingslib.widget.preference.twotarget.R`, not the `R` of Settings.
+- `DUR-167`: `TextView` counts the height of a compound drawable in its desired height before the minimum height
+  (`TextView.java:11688-11718`), so the check mark of a choice row, not `minHeight`, sets the row height. `[measured]`
+  rows stay 168 px. `[assumption]` The mark is 32 dp high.
+- `DUR-176`: the minimum height of `0062` leaves the Languages dialog 48 px short of its last row. `[assumption]` The
+  dialog measures the list before the rows are padded; not read.
+- `DUR-175`: the message stores have one instance per decoy (ADR-423, `ProviderMap.java:95`) while the holder handed to a
+  client still says single-user (`ContentProviderRecord.java:96`), and with
+  `android.app.single_user_provider_cache_fix` on (read-only flag) the client caches such a provider under `USER_ALL`
+  (`ActivityThread.java:9146-9156`). A process that looked up the decoy's store then gets it for the owner too.
+  **A per-user instance of a single-user provider must lose `FLAG_SINGLE_USER` towards clients.** `[measured]` The probe
+  row lands in the decoy's `SmsProvider` and the owner's query for it is logged by that process only. Not read: the
+  phone process's own local instances.
+
+Checks of the emulator round (2026-12-12):
+
+- A count of a decoy's records takes the decoy's user id from `pm list users` in the same run and a positive control. A
+  count of `u10` while the decoy was user 11 read 0 and showed nothing.
+- `adb emu screenrecord screenshot` takes an absolute path; with a relative one the file does not land where expected.
+
+## Review remarks read (2026-12-12)
+
+`[verified-in-source]` on `frameworks/base` `b28fa7cf41ba`.
+
+- The release path of the switch stage needs no check of the task's user in SystemUI: the window manager sends only the
+  task of the home whose `mUserId` is the hold's target (`WallpaperController.decoyHomeReadyTaskId`).
+- `DecoyProfileHelper` wrote eleven failure lines of the decoy routes on a user build; `frameworks-base/0075` sends them
+  through one helper that writes on debuggable builds only.
+- `theme_customization_overlay_packages` stays on the mirror's key list: its value names colours and theme overlays.
+  `[assumption]` A user app cannot supply such an overlay, so the value names no package the owner installed.
+- `AppProfilesService` creates and removes slots with the `EvenWhenDisallowed` calls: its callers hold the
+  `signature|privileged` permission `MANAGE_APP_PROFILES` in user 0. Left as it is; whether a user restriction is to
+  stop a slot is the owner's choice.
+
+`DUR-173`: the set-up creates the decoy user before it has its second credential, and `UserController` switched to it
+like to any full user. The set-up only starts that user in the background, so `frameworks-base/0075` refuses a
+foreground switch to a decoy for which `LockPatternUtils.isSecure` is false.
+
+The emulator round of the next image set (2026-12-12, results in the matrix):
+
+- An app op whose default mode is `MODE_IGNORED` (`WRITE_SMS`) makes a provider's `bulkInsert` return 0 without an
+  exception, also for the system uid: the writer sees "messages were refused" only by counting (`DUR-175`).
+- The duress finger link is a structured state (`decoy_finger_state`); with the choosing page broken no shell command
+  makes it, so the finger rows wait for the page.
+- The data disk of this round (`userdata-next.img`) holds test credentials that are not recorded: start the next run with
+  `-wipe-data`.
+
+A type-check of `services.core` files without a build, on the laptop: `javac` of the changed files of a disposable
+repository, base commit against head, with the class path of `out-emulator` (the `services.core.unboosted` and
+`framework-minus-apex` combined jars, the module's turbine `classpath.rsp`, `core-oj`, `core-libart`) from the tree
+root, and one planted error per changed spot.
 
 ## Close-out of the forensic round (2026-11-24, ADR-309 and ADR-310)
 

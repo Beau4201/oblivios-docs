@@ -1,6 +1,6 @@
 {
  "manifest": "upstream-2026100600.xml",
- "retrieved": "2026-12-11",
+ "retrieved": "2026-12-12",
  "projects": {
   "build/make": {
    "name": "platform_build",
@@ -37,6 +37,7 @@
     }
    },
    "modified_file_headers": {
+    "apex/jobscheduler/service/java/com/android/server/job/JobStore.java": "Apache-2.0",
     "cmds/bootanimation/BootAnimation.cpp": "Apache-2.0",
     "core/api/system-current.txt": "no header",
     "core/java/android/app/ActivityManagerInternal.java": "Apache-2.0",
@@ -69,6 +70,7 @@
     "data/etc/com.android.settings.xml": "Apache-2.0",
     "data/etc/com.android.systemui.xml": "Apache-2.0",
     "data/etc/privapp-permissions-platform.xml": "Apache-2.0",
+    "graphics/java/android/graphics/GraphicsStatsService.java": "Apache-2.0",
     "libs/WindowManager/Shell/shared/src/com/android/wm/shell/shared/handles/RegionSamplingHelper.java": "Apache-2.0",
     "packages/PackageInstaller/src/com/android/packageinstaller/handheld/UninstallAlertDialogFragment.java": "Apache-2.0",
     "packages/PackageInstaller/src/com/android/packageinstaller/television/UninstallAlertFragment.java": "Apache-2.0",
@@ -121,6 +123,7 @@
     "services/core/java/com/android/server/am/AppStartInfoTracker.java": "Apache-2.0",
     "services/core/java/com/android/server/am/BroadcastController.java": "Apache-2.0",
     "services/core/java/com/android/server/am/ContentProviderHelper.java": "Apache-2.0",
+    "services/core/java/com/android/server/am/ContentProviderRecord.java": "Apache-2.0",
     "services/core/java/com/android/server/am/ProcessRecord.java": "Apache-2.0",
     "services/core/java/com/android/server/am/ProviderMap.java": "Apache-2.0",
     "services/core/java/com/android/server/am/UserController.java": "Apache-2.0",
@@ -157,6 +160,7 @@
     "services/core/java/com/android/server/pm/UserTypeFactory.java": "Apache-2.0",
     "services/core/java/com/android/server/policy/LegacyGlobalActions.java": "Apache-2.0",
     "services/core/java/com/android/server/policy/keyguard/KeyguardServiceDelegate.java": "no header",
+    "services/core/java/com/android/server/power/stats/wakeups/CpuWakeupStats.java": "Apache-2.0",
     "services/core/java/com/android/server/storage/StorageSessionController.java": "Apache-2.0",
     "services/core/java/com/android/server/vibrator/VibratorManagerService.java": "Apache-2.0",
     "services/core/java/com/android/server/wallpaper/WallpaperDataParser.java": "Apache-2.0",
@@ -509,10 +513,14 @@
    "remote": "https://github.com/GrapheneOS/",
    "files": {},
    "modified_file_headers": {
+    "jni/FuseDaemon.cpp": "Apache-2.0",
     "jni/FuseUtils.cpp": "Apache-2.0",
     "jni/FuseUtilsTest.cpp": "Apache-2.0",
+    "jni/MediaProviderWrapper.cpp": "Apache-2.0",
+    "jni/MediaProviderWrapper.h": "Apache-2.0",
     "jni/include/libfuse_jni/FuseUtils.h": "Apache-2.0",
-    "src/com/android/providers/media/MediaProvider.java": "Apache-2.0"
+    "src/com/android/providers/media/MediaProvider.java": "Apache-2.0",
+    "src/com/android/providers/media/util/UserCache.java": "Apache-2.0"
    }
   },
   "packages/services/Mms": {
