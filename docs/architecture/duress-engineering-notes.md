@@ -970,7 +970,7 @@ fail.
   `GlifRecyclerLayout` of the page does not add. The cards are 936 px wide against 984 px, the margin of the set-up
   wizard layout, as the title of the page.
 
-The corrections of both are landed on the build tree (2026-12-13), not built. Predictions for the run after their landing: `DUR-175`
+The corrections of both were landed on the build tree (2026-12-13) and were not built then. Predictions for the run after their landing: `DUR-175`
 (`packages-apps-deskclock/0003`, the manifest of `0001` again): the alarm step passes, the set-up stops at "seeding
 media failed" and the row stays `FAIL` until `DUR-178` and `DUR-179` are corrected. `DUR-069`
 (`packages-apps-settings/0067`, the stock decoration on the list): the titles are 166 px apart (161 px and a 2dp gap),
@@ -1033,7 +1033,7 @@ are the same before and after the set-up, and the decoy holds the persona's cont
   `[verified-in-source]` A user is device-locked by default (`TrustManagerService.isDeviceLockedInner`), and the start
   and unlock of a user do not refresh that state; a user switch does. So the assumption of ADR-432 that a decoy without
   a credential is not device-locked is wrong for a decoy that was never in the foreground. The correction
-  (`packages-apps-settings/0068`) has the trust service refresh the state after the start of the decoy, landed, not built.
+  (`packages-apps-settings/0068`) has the trust service refresh the state after the start of the decoy.
   A second cause gives the same failure without the Keystore line, "The seeding call arrives before the Passwords app
   has started", below.
 
@@ -1052,11 +1052,11 @@ run passed.
 
 The correction (`passwords/` of the platform repository): the call waits until a message to the main thread has run,
 which is after `Application.onCreate`. Type-checked against the built classes with a planted-error control, vendored
-into the tree on 2026-12-13 (`vendor/oblivios/passwords` `96df44d63bff`), not built.
+into the tree on 2026-12-13 (`vendor/oblivios/passwords` `96df44d63bff`).
 
 ### Heads after the second landing of 2026-12-13
 
-`[measured 2026-12-13]` The corrections of `DUR-069`, `DUR-175`, `DUR-177`, `DUR-178` and `DUR-179` are landed, not built,
+`[measured 2026-12-13]` The corrections of `DUR-069`, `DUR-175`, `DUR-177`, `DUR-178` and `DUR-179` were landed,
 with these heads on the build tree, the same in the emulator tree: `frameworks/base` `10c19e249616`, DeskClock
 `6e3914f55984`, Settings `2c283c3cf9a6`, MediaProvider `a4a7885b9fc2` (branch `freeholdos-2026110200`),
 `vendor/oblivios/passwords` `96df44d63bff` (branch `oblivios-2026100600`, applied with `git am -p2`).
@@ -1095,6 +1095,47 @@ How the probes were made, on a `userdebug` emulator only `[measured 2026-12-13]`
 - A driver whose output is piped into `head` dies when `head` closes and leaves the decoy user behind; the next set-up
   then fails with "Cannot add more users of type". `pm remove-user <id>` clears it. The data disk of these runs holds
   unrecorded test credentials: the next run starts with `-wipe-data`.
+
+### The set-up with content on the image of 2026-12-13
+
+`[measured]` The emulator image of that day, a wiped data disk, no stand-in: one set-up ran to its end and the second
+PIN at the lock screen opened the decoy (rows `DUR-175`, `DUR-177` to `DUR-179`, `DUR-183`). The decoy's counts are
+read with `adb root` and `content query --user <id>` once the decoy is unlocked; it is stopped after the set-up. The
+second PIN is entered at the lock screen with `input keyevent 223`, `keyevent 224`, `input swipe 540 1500 540 300 300`,
+`input text <PIN>` and `keyevent 66`, after which `am get-current-user` reads the decoy. A swipe that starts at y 1700
+starts on the "Next" button of the set-up pages and scrolls nothing; `input swipe 540 1400 540 400 600` scrolls them. The
+call log and SMS held no time at or after the start of the set-up. The clock app held only the two alarms it ships
+with: the set-up's delete passed the provider's permission, and no insert was seen. `[assumption]` The plan of this
+persona held no alarm, as its calendar held birthdays and holidays only; `CalendarSurface.alarms()` makes routine
+alarms from work, school and bringing a child.
+
+### The set-up leaves WRITE_SMS allowed
+
+`[measured]` Image of 2026-12-13, `appops get` of the system uid for `WRITE_SMS`: no uid mode after a boot and before
+"Set up"; `Uid mode: WRITE_SMS: allow` after the set-up and a minute later (`DUR-183`).
+
+`[verified-in-source]` `AppOpsService` answers `MODE_ALLOWED` to a check for the root and the system uid
+(`isOpAllowedForUid`, `AppOpsService.java:2977-2980`, used in `checkOperationUnchecked` at `:3103`,
+`frameworks/base@4a309cc22dc1`), whatever is stored. `DecoyAppOps.allowed` takes the mode to put back from
+`unsafeCheckOpRawNoThrow` (`DecoyAppOps.java:43`, `:67`, Settings `2b53d47e2b59`), reads `allow`, and writes it
+(`:73`). The JVM test of that code passed on a fake that returned the stored mode. The same code runs in the roll-forward of the messages
+(`packages-apps-settings/0069`, `DUR-182`). The stored mode is a trace that a phone without a set-up does not have.
+A restriction is read before the uid rule, so `require` still fails for one (`no_sms`).
+
+`[verified-in-source]` A uid mode equal to the default of the op is not stored
+(`AppIdAppOpPolicy.kt:96-118`, `putWithDefault`), and a write by the system uid is noted against the stored uid mode
+where one differs from the default (`AppOpsService.java`, `noteOperation`). The fix (`packages-apps-settings/0070`,
+written on 2026-12-13, not landed) sets `MODE_IGNORED`, the default of `WRITE_SMS`, after the writes; it also clears an
+entry that a killed run left. `[assumption]` No other code of the image stores a uid mode for this op and the system uid:
+a boot held none, and `SmsApplication` sets it for the phone uid and for packages of other uids.
+
+State on 2026-12-13: the patch is in the decoy package of `oblivios-platform`, its JVM test is in the list of
+`tools/build/test-decoy-writers.sh` (the script has not run with that list), and a copy of the patch is staged on the
+build server in `<build-root>/landing-dur183.eAeFo5/`, where `patch -p1 --dry-run` passed on the Settings head of that
+day. The landing is one command, after a cause card and the owner's yes: `git am` of that file in the Settings project of
+the build tree, then `git fetch <build server>:<Settings project> oblivios-2026110200` and
+`git merge --ff-only FETCH_HEAD` in the emulator tree. The mutants of the test ran on the server's temporary copy
+(`sed`), as the Serena guard refuses a copy of files out of a repository.
 
 ### Reads for the Phase C parts of ADR-445 (2026-12-13)
 

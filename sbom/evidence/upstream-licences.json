@@ -1,6 +1,6 @@
 {
  "manifest": "upstream-2026100600.xml",
- "retrieved": "2026-12-12",
+ "retrieved": "2026-12-13",
  "projects": {
   "build/make": {
    "name": "platform_build",
@@ -155,6 +155,7 @@
     "services/core/java/com/android/server/om/OverlayManagerService.java": "Apache-2.0",
     "services/core/java/com/android/server/om/OverlayManagerSettings.java": "Apache-2.0",
     "services/core/java/com/android/server/pm/ComputerEngine.java": "Apache-2.0",
+    "services/core/java/com/android/server/pm/InstallPackageHelper.java": "Apache-2.0",
     "services/core/java/com/android/server/pm/UserManagerService.java": "Apache-2.0",
     "services/core/java/com/android/server/pm/UserSystemPackageInstaller.java": "Apache-2.0",
     "services/core/java/com/android/server/pm/UserTypeFactory.java": "Apache-2.0",
@@ -410,6 +411,7 @@
     "android/app/src/com/android/bluetooth/btservice/AdapterNativeInterface.java": "Apache-2.0",
     "android/app/src/com/android/bluetooth/btservice/AdapterService.java": "Apache-2.0",
     "android/app/src/com/android/bluetooth/btservice/AdapterServiceBinder.java": "Apache-2.0",
+    "android/app/src/com/android/bluetooth/btservice/RemoteDevices.java": "Apache-2.0",
     "android/app/src/com/android/bluetooth/le_scan/ScanBinder.kt": "Apache-2.0",
     "android/app/src/com/android/bluetooth/le_scan/ScanController.java": "Apache-2.0",
     "android/app/tests/unit/src/com/android/bluetooth/btservice/AdapterServiceBinderTest.kt": "Apache-2.0",
