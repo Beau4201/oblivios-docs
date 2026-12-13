@@ -822,8 +822,8 @@ Read at `frameworks/base` `aa5efa3a5796` and Settings `05439ac152be`; fixes land
 
 ## Why three of those fixes still failed (2026-12-12, image of the second landing)
 
-Read at `frameworks/base` `4c3a7b872afd` and Settings `f1b5c8c7ef9e`. The corrections are written, not landed; their
-cause cards are below, "Causes of the rows of the second landing".
+Read at `frameworks/base` `4c3a7b872afd` and Settings `f1b5c8c7ef9e`. The corrections were landed and built on 2026-12-13 and are not
+run; their cause cards are below, "Causes of the rows of the second landing".
 
 - `DUR-069`: the set-up wizard layout inflates in a `FallbackThemeWrapper` (`TemplateLayout.java:175`), a copy of the
   activity theme taken when the layout is built (`ContextThemeWrapper.java:222-230`). The overlay of the two-target row is
@@ -854,8 +854,9 @@ Checks of the emulator round (2026-12-12):
 
 ### Causes of the rows of the second landing (2026-12-13)
 
-Trees: `frameworks/base` `4c3a7b872afd`, Settings `f1b5c8c7ef9e`, Launcher3 `8a1b6b468d88`. The cause-card hook reads the
-cards from the session's transcript, so the session that lands copies them into the chat as the last text of a turn.
+Trees: `frameworks/base` `4c3a7b872afd`, Settings `f1b5c8c7ef9e`, Launcher3 `8a1b6b468d88`. These are the trees the
+cards were read on; the landing and its heads are in the build notes,
+"Third landing".
 
 ```text
 Cause card DUR-069
@@ -944,7 +945,102 @@ Settings, read through a package context: `listPreferredItemHeightSmall` 48 dp, 
 - `adb logcat -s <tag>` printed nothing for the probe's lines; `adb logcat -d | grep` did.
 - Settings Java without a build: `javac` of `prebuilts/jdk/jdk21` with `-proc:none -implicit:none` and the class path of
   `out-lynx/soong/.intermediates/packages/apps/Settings/Settings-core/android_common/javac/Settings-core.jar0.classpath`;
-  the only errors are then the resource ids that the patch adds.
+  the only errors are then the resource ids that the patch adds. In `out-emulator` the file of that folder is
+  `Settings-core.jar54.classpath` (2026-12-13). The file starts with the word `-classpath`: that word is stripped before
+  the rest is passed as the value of `-classpath` (passing the file there failed with "invalid flag"). A file of a
+  disposable repository is checked on a copy of the tree's file in the scratchpad, patched from
+  `git format-patch -1`, as the file guard refuses a copy out of the repository.
+
+### Rows of the third landing on the emulator (2026-12-13)
+
+`[measured]` Emulator image of the third landing, wiped data disk, password lock; the results are in the matrix. Two rows
+fail.
+
+- `DUR-175`: the set-up runs the contacts (into the owner's store, `DUR-177`, below), call log, SMS and calendar
+  writers and stops at `AlarmWriter` with a `SecurityException` of `ClockProvider`. `[verified-in-source]` `0001` of `packages-apps-deskclock` exports the provider
+  under an `internal` permission that no package can hold, as the design of 2026-12-04 has it. `0002` (`a7578f7c`,
+  review finding F-18) set `exported="false"` again, as the activity manager lets the system into such a provider. The
+  provider checks a write a second time in its own process: `ContentProvider.enforceWritePermissionInner` admits only the
+  provider's app, an exported provider or a URI grant, with no exception for the system uid. `[assumption]` With the
+  manifest of `0001` the system passes both checks (`ActivityManager.checkComponentPermission` grants it every
+  permission); not run. The writers after the alarms are read below.
+- `DUR-069`: the finger list opens (`0066`). Its entries have the height, icon and text of the stock page but touch: the
+  6 px of the stock page come from `MarginItemDecoration` (`SettingsBasePreferenceFragment.kt:58`), which the bare
+  `GlifRecyclerLayout` of the page does not add. The cards are 936 px wide against 984 px, the margin of the set-up
+  wizard layout, as the title of the page.
+
+The corrections of both are written and not landed. Predictions for the run after their landing: `DUR-175`
+(`packages-apps-deskclock/0003`, the manifest of `0001` again): the alarm step passes, the set-up stops at "seeding
+media failed" and the row stays `FAIL` until `DUR-178` and `DUR-179` are corrected. `DUR-069`
+(`packages-apps-settings/0067`, the stock decoration on the list): the titles are 166 px apart (161 px and a 2dp gap),
+where the stock page has 167; the source of that last pixel is not read.
+
+### The set-up writes the persona's contacts into the owner's store (2026-12-13)
+
+`DUR-177`. `[measured]` Emulator image of the third landing, wiped data disk, one owner contact made before the set-up:
+afterwards the owner holds 73 contacts of the persona and not the contact made before; the row is gone from the
+database, not flagged as deleted. The decoy's `raw_contacts` is empty. It happens on a set-up that fails later, as the
+contacts writer runs first. Call log, SMS, calendar, alarms and dictionary rows are in the decoy.
+
+The chain, `[verified-in-source]` on `frameworks/base` `649b7825277b`:
+
+1. `ContactsWriter.java:38-40` deletes every raw contact and group as a sync adapter through the decoy's context, then
+   inserts the persona's (`:71`).
+2. `ContentProvider.java:165-171`: the contacts authority is in the list of authorities that a clone or app-slot profile
+   takes from its parent (`a9aaae75f6c7`, app profiles, ADR-371).
+3. `ContentProviderHelper.java:214-236`: the decoy's own contacts provider is not yet published, so the record of user 0
+   is looked up. `[measured]` The decoy's `android.process.acore` starts only afterwards, for the call log writer.
+4. `ContentProviderHelper.java:245-250`: for an authority of that list the record of user 0 is kept, also for a user that
+   shares nothing with its parent; only the change of the user id is conditional on `isMediaSharedWithParent`. The decoy
+   user type does not set it (`UserTypeFactory.java:454-461`).
+5. `ContentProvider.java:916-927`: the provider of user 0 admits a caller of another user that holds
+   `INTERACT_ACROSS_USERS`, which the system uid does; other callers are refused, as only the media authority has a
+   redirection there.
+
+So every user that shares nothing with its parent, a plain second user too, gets user 0's contacts or scoped-contacts
+provider while its own does not run, and a privileged caller in it reads and writes the owner's contacts. `[assumption]`
+The media authority takes the same path in upstream code and is not hit, as the media provider of a started user runs.
+Not read: `ContentProviderHelper.java:1134` and `:1169` beyond their conditions, and which apps of the decoy hold
+`INTERACT_ACROSS_USERS`. The recorded `lynx` image `2026111501` holds neither the redirect nor the writer (platform
+`5f1cc98`); it was not read from the phone. Proposed: keep user 0's record at link 4 only when the user shares media
+with its parent. Not written.
+
+### The writers after the alarms, read with probes (2026-12-13)
+
+`[measured]` The same image, with the clock app's APK replaced by a bind mount of one whose provider is exported
+(without the permission). Probes, not fixes: no row passes by them.
+
+- `DUR-178`: the settings, dictionary and apps writers pass; `MediaWriter` fails. `utimensat` on
+  `/proc/self/fd/<n>` of the pending picture returns `EPERM`: the media provider logs "Open with lower FS" for uid 1000,
+  and `setLastModified` with a chosen time asks for more than write access. `[assumption]` The reason is that the system
+  uid does not own the file. With the system call replaced (`strace -e inject=utimensat:syscall=getpid:retval=0`) the
+  media, Wi-Fi, history and mail steps pass. No fix is designed: ignoring the error would date every picture at the
+  time of the set-up, which tells the decoy apart.
+- `DUR-179`: the vault step fails with "the decoy vault was not made". Keystore refuses the key of the Passwords app of
+  a freshly made decoy with `DEVICE_LOCKED` (`enforcements.rs:592`); `dumpsys trust` shows `deviceLocked=1`.
+  `[verified-in-source]` A user is device-locked by default (`TrustManagerService.isDeviceLockedInner`), and the start
+  and unlock of a user do not refresh that state; a user switch does. So the assumption of ADR-432 that a decoy without
+  a credential is not device-locked is wrong for a decoy that was never in the foreground. With a decoy made before the
+  set-up and unlocked by one user switch, the whole set-up ended without an error once; an earlier run of the same kind
+  still failed at the vault step, without the Keystore line, and its cause is not read.
+
+How the probes were made, on a `userdebug` emulator only `[measured 2026-12-13]`:
+
+- **A platform app with one manifest bit changed, without a build.** Set `android:exported` in the binary
+  `AndroidManifest.xml` of a copy of its APK, `zipalign -f -p 4`, sign with `build/make/target/product/security/testkey`,
+  push it, `chcon u:object_r:system_file:s0`, `mount -o bind` over the APK under `/product/app`, then `stop; start`.
+  The mount is gone after a reboot.
+- **A system call of Settings replaced.** `strace -f -p <pid> -e trace=utimensat -e
+  inject=utimensat:syscall=getpid:retval=0`. With `inject=utimensat:retval=0` the set-up stood still, with no error;
+  the cause is not read.
+- **A decoy made before the set-up, unlocked for Keystore.** `pm create-user --user-type
+  org.oblivios.usertype.full.DECOY`, `am start-user -w`, switch to a second temporary user and back, unlock, remove the
+  temporary user; `dumpsys trust` then shows the decoy with `deviceLocked=0`.
+- **Exceptions of an app of the decoy.** `setprop persist.debug.dalvik.vm.jdwp.enabled 1`, `stop; start`,
+  `adb forward tcp:8700 jdwp:<pid>`, then `jdb` of `prebuilts/jdk/jdk21` with `catch all java.lang.Exception`.
+- A driver whose output is piped into `head` dies when `head` closes and leaves the decoy user behind; the next set-up
+  then fails with "Cannot add more users of type". `pm remove-user <id>` clears it. The data disk of these runs holds
+  unrecorded test credentials: the next run starts with `-wipe-data`.
 
 ### Reads for the Phase C parts of ADR-445 (2026-12-13)
 
