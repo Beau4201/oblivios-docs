@@ -822,8 +822,8 @@ Read at `frameworks/base` `aa5efa3a5796` and Settings `05439ac152be`; fixes land
 
 ## Why three of those fixes still failed (2026-12-12, image of the second landing)
 
-Read at `frameworks/base` `4c3a7b872afd` and Settings `f1b5c8c7ef9e`. The corrections are written, not landed
-(`frameworks-base/0082`, `packages-apps-settings/0065` and `0066` of the decoy package).
+Read at `frameworks/base` `4c3a7b872afd` and Settings `f1b5c8c7ef9e`. The corrections are written, not landed; their
+cause cards are below, "Causes of the rows of the second landing".
 
 - `DUR-069`: the set-up wizard layout inflates in a `FallbackThemeWrapper` (`TemplateLayout.java:175`), a copy of the
   activity theme taken when the layout is built (`ContextThemeWrapper.java:222-230`). The overlay of the two-target row is
@@ -834,9 +834,10 @@ Read at `frameworks/base` `4c3a7b872afd` and Settings `f1b5c8c7ef9e`. The correc
   built.** The overlay's `R` is `com.android.settingslib.widget.preference.twotarget.R`, not the `R` of Settings.
 - `DUR-167`: `TextView` counts the height of a compound drawable in its desired height before the minimum height
   (`TextView.java:11688-11718`), so the check mark of a choice row, not `minHeight`, sets the row height. `[measured]`
-  rows stay 168 px. `[assumption]` The mark is 32 dp high.
-- `DUR-176`: the minimum height of `0062` leaves the Languages dialog 48 px short of its last row. `[assumption]` The
-  dialog measures the list before the rows are padded; not read.
+  rows stay 168 px. The mark is 32 dp high (96 px at density 480, `[measured]`).
+- `DUR-176`: the list of a dialog takes its height from rows that are not attached yet (`ListView.java:1334`, `:1388`,
+  `:1451`), and the padding was put on the rows as they attach (`DecoySetupActivity.java:2155`). The last row is cut off
+  by the difference. **Spacing of a dialog row goes into the row's style or layout, never onto the attached view.**
 - `DUR-175`: the message stores have one instance per decoy (ADR-423, `ProviderMap.java:95`) while the holder handed to a
   client still says single-user (`ContentProviderRecord.java:96`), and with
   `android.app.single_user_provider_cache_fix` on (read-only flag) the client caches such a provider under `USER_ALL`
@@ -850,6 +851,114 @@ Checks of the emulator round (2026-12-12):
 - A count of a decoy's records takes the decoy's user id from `pm list users` in the same run and a positive control. A
   count of `u10` while the decoy was user 11 read 0 and showed nothing.
 - `adb emu screenrecord screenshot` takes an absolute path; with a relative one the file does not land where expected.
+
+### Causes of the rows of the second landing (2026-12-13)
+
+Trees: `frameworks/base` `4c3a7b872afd`, Settings `f1b5c8c7ef9e`, Launcher3 `8a1b6b468d88`. The cause-card hook reads the
+cards from the session's transcript, so the session that lands copies them into the chat as the last text of a turn.
+
+```text
+Cause card DUR-069
+Symptom (measured): a tap on "Choose duress finger" stops Settings, InflateException (matrix row)
+Chain, from trigger to effect:
+  1. the page sets the set-up wizard theme | DuressUnlockFingerActivity.java:64-65
+  2. and then builds the layout | DuressUnlockFingerActivity.java:68
+  3. the layout inflates in a FallbackThemeWrapper | TemplateLayout.java:175
+  4. which copies the theme at that moment | ContextThemeWrapper.java:222-230
+  5. the first row puts the overlay on the original, later | DuressUnlockFingerActivity.java:142, TwoTargetPreference.java:135-136
+  6. the row looks its attribute up in the copy and misses it | settingslib_expressive_preference_two_target.xml:22, styles_preference_expressive.xml:18-20
+Runtime selectors: ro.build.version.sdk -> 37 (layout-v36); expressive theme -> on (shown by the crash)
+Root cause: link 5: the overlay comes after the copy
+Fix: 0066 puts the overlay on right after setTheme, in DuressUnlockFingerActivity
+Prediction: DUR-069: the page opens and Settings does not stop; DUR-024, DUR-172, DUR-028, DUR-120 can run
+Not read: whether the row sizes equal the stock fingerprint page
+```
+
+```text
+Cause card DUR-175
+Symptom (measured): "Duress Unlock was not saved", seeding sms failed; the owner's query reaches the decoy's phone process
+Chain, from trigger to effect:
+  1. each decoy has a message store of its own | ProviderMap.java:95-102
+  2. the client gets it with FLAG_SINGLE_USER | ContentProviderRecord.java:95-96, ContentProviderHelper.java:651
+  3. the client keeps such a provider under USER_ALL | ActivityThread.java:9146-9153
+  4. every later lookup, also for the owner, falls back to it | ActivityThread.java:8899-8903
+Runtime selectors: aflags single_user_provider_cache_fix -> on (from the matrix row, not read again)
+Root cause: link 2: a per-user store keeps the single-user flag
+Fix: 0082 takes the flag off the message stores for a client that does not run them
+Prediction: DUR-175: the set-up ends without error, the decoy user exists, SMS and calendar entry in the decoy, nothing in the owner's store
+Not read: the MMS, draft and calendar writes after it; the local instances of the phone process
+```
+
+```text
+Cause card DUR-167
+Symptom (measured): a one-line row is 168 px, a two-line row 208 px, unequal gaps
+Chain, from trigger to effect:
+  1. padRows puts 12 dp on the attached rows | DecoySetupActivity.java:2155
+  2. the check mark (96 px) is taller than one line of text and sets the row height | TextView.java:11688-11718
+Runtime selectors: wm density -> 480; font_scale -> 1.0; listPreferredItemHeightSmall of the Settings theme -> 48dp
+Root cause: link 2: the check mark sets the height of a one-line row
+Fix: a row style on the dialog theme with 14 dp above and below, the mark counts as 20 dp; lists without a mark get a row layout of their own | DecoySetupActivity.java:950, DecoySetupActivity.java:2127
+Prediction: DUR-167: choice rows of 157 px and 220 px with equal gaps; rows without a mark 149 px and 206 px
+Not read: no link of the chain; measured in a probe app, not in Settings
+```
+
+```text
+Cause card DUR-176
+Symptom (measured): the Languages list is 288 px for rows of 2 x 168 px, the second row cut by 48 px
+Chain, from trigger to effect:
+  1. dialog.show(), then padRows | DecoySetupActivity.java:2144-2146
+  2. the list measures rows that are not attached (144 px) | ListView.java:1334, ListView.java:1388, ListView.java:1451
+  3. the padding is added at attach | DecoySetupActivity.java:2155
+  4. the list keeps the smaller height and cuts the last row | ListView.java:1451
+Runtime selectors: wm density -> 480; select_dialog_singlechoice_material measured detached: 144 px in the Settings theme
+Root cause: link 3: the spacing is not on the rows that are measured
+Fix: spacing and reading direction in the row style and row layout, the listener goes
+Prediction: DUR-176: the Languages list is 314 px, rows 2 x 157 px, nothing cut
+Not read: the height in Settings; in the probe app detached equals attached
+```
+
+```text
+Cause card DRW-014
+Symptom (measured): the Maps group reads "Maps" in es and 34 more locales, "Google Maps" in ar
+Chain, from trigger to effect:
+  1. the group title comes from app_group_maps | CategoryGroups.kt:54, CategoryGroups.kt:71
+  2. that string is translated as the name of an app | res/values/oblivios_app_drawer.xml:21
+  3. the platform has "Maps & Navigation" translated | frameworks/base/core/res/res/values/strings.xml:6230, ApplicationInfo.java:1486-1487
+Runtime selectors: none
+Root cause: link 2: the wrong source string
+Fix: title from ApplicationInfo.getCategoryTitle for CATEGORY_MAPS; app_group_maps leaves 85 files
+Prediction: DRW-014: es "Mapas y navegación", ar "الخرائط والتنقل", nl "Maps en navigatie"
+Not read: whether the longer name fits a group card; the test disk holds no maps app
+```
+
+Row heights of the probe app (`[measured 2026-12-13]`, emulator, density 480, font scale 1.0): with the row style the
+list height equals the sum of the rows for a multi-choice list (157, 220, 220 px; 597), a single-choice list (157, 157 px;
+314) and a plain list with its own layout (149, 206, 206 px; 561), and a detached row measures as an attached one. With
+`0062`, and with the earlier `0065` (rows 157 and 220 px attached, 144 px detached), the list is cut off. The theme of
+Settings, read through a package context: `listPreferredItemHeightSmall` 48 dp, `checkedTextViewStyle`
+`Widget.Material.Light.CheckedTextView`, the `btn_radio` and `btn_check` material indicators.
+
+- A probe app that uses `@*android:` private resources is linked against the device's `framework-res.apk`
+  (`out-emulator/target/product/emu64x/system/framework/framework-res.apk`), not the SDK `android.jar`: the private ids
+  differ and the marks draw wrong.
+- `adb logcat -s <tag>` printed nothing for the probe's lines; `adb logcat -d | grep` did.
+- Settings Java without a build: `javac` of `prebuilts/jdk/jdk21` with `-proc:none -implicit:none` and the class path of
+  `out-lynx/soong/.intermediates/packages/apps/Settings/Settings-core/android_common/javac/Settings-core.jar0.classpath`;
+  the only errors are then the resource ids that the patch adds.
+
+### Reads for the Phase C parts of ADR-445 (2026-12-13)
+
+`[verified-in-source]` on the build tree. No design yet.
+
+- **Bluetooth.** `AdapterServiceBinder.getBondedDevices` does not check the caller and answers from
+  `AdapterService.getBondedDevices` (`AdapterService.java:3157`); bonds belong to the adapter, not to a user. Settings
+  lists them through `CachedBluetoothDeviceManager`. SystemUI runs as user 0 also while the decoy is in front
+  (`BluetoothEventManager.java:195`, `KeyboardUI.java:315`). A device name also shows for a connected device, as an audio
+  output, on the quick settings tile and in the output switcher. Open for the owner: hide the names from the decoy,
+  disconnect the devices at the switch, or filter by the foreground user.
+- **Contact Scopes.** `GosPackageState.edit(package, userId).addFlag(GosPackageStateFlag.CONTACT_SCOPES_ENABLED)
+  .setContactScopes(...).apply()` (`GosPackageState.java:293`, `:370`); checked in `AppPermissionUtils.java:106`. Who may
+  set it is decided by `GosPackageStatePermissions`, not read. The apps writer is `packages-apps-settings/0027`.
 
 ## Review remarks read (2026-12-12)
 
