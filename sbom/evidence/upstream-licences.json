@@ -112,6 +112,7 @@
     "packages/SystemUI/src/com/android/systemui/user/data/repository/UserRepositoryImpl.kt": "Apache-2.0",
     "packages/SystemUI/tests/src/com/android/systemui/keyguard/KeyguardViewMediatorTest.java": "Apache-2.0",
     "packages/SystemUI/tests/utils/src/com/android/systemui/bouncer/domain/interactor/BouncerMessageInteractorKosmos.kt": "Apache-2.0",
+    "services/accessibility/java/com/android/server/accessibility/AbstractAccessibilityServiceConnection.java": "Apache-2.0",
     "services/backup/java/com/android/server/backup/UserBackupManagerService.java": "Apache-2.0",
     "services/companion/java/com/android/server/companion/association/AssociationRequestsProcessor.java": "Apache-2.0",
     "services/core/java/com/android/server/EventLogTags.logtags": "no header",
