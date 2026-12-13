@@ -961,15 +961,16 @@ fail.
   under an `internal` permission that no package can hold, as the design of 2026-12-04 has it. `0002` (`a7578f7c`,
   review finding F-18) set `exported="false"` again, as the activity manager lets the system into such a provider. The
   provider checks a write a second time in its own process: `ContentProvider.enforceWritePermissionInner` admits only the
-  provider's app, an exported provider or a URI grant, with no exception for the system uid. `[assumption]` With the
-  manifest of `0001` the system passes both checks (`ActivityManager.checkComponentPermission` grants it every
-  permission); not run. The writers after the alarms are read below.
+  provider's app, an exported provider or a URI grant, with no exception for the system uid. `[verified-in-source]`
+  (`649b7825277b`) With the manifest of `0001` the system passes both checks: the provider's permission check goes
+  through `PermissionManagerService.checkPermission` to `ActivityManager.checkComponentPermission`, which grants the
+  system uid every permission; not run with that manifest. The writers after the alarms are read below.
 - `DUR-069`: the finger list opens (`0066`). Its entries have the height, icon and text of the stock page but touch: the
   6 px of the stock page come from `MarginItemDecoration` (`SettingsBasePreferenceFragment.kt:58`), which the bare
   `GlifRecyclerLayout` of the page does not add. The cards are 936 px wide against 984 px, the margin of the set-up
   wizard layout, as the title of the page.
 
-The corrections of both are written and not landed. Predictions for the run after their landing: `DUR-175`
+The corrections of both are landed on the build tree (2026-12-13), not built. Predictions for the run after their landing: `DUR-175`
 (`packages-apps-deskclock/0003`, the manifest of `0001` again): the alarm step passes, the set-up stops at "seeding
 media failed" and the row stays `FAIL` until `DUR-178` and `DUR-179` are corrected. `DUR-069`
 (`packages-apps-settings/0067`, the stock decoration on the list): the titles are 166 px apart (161 px and a 2dp gap),
@@ -1002,8 +1003,15 @@ provider while its own does not run, and a privileged caller in it reads and wri
 The media authority takes the same path in upstream code and is not hit, as the media provider of a started user runs.
 Not read: `ContentProviderHelper.java:1134` and `:1169` beyond their conditions, and which apps of the decoy hold
 `INTERACT_ACROSS_USERS`. The recorded `lynx` image `2026111501` holds neither the redirect nor the writer (platform
-`5f1cc98`); it was not read from the phone. Proposed: keep user 0's record at link 4 only when the user shares media
-with its parent. Not written.
+`5f1cc98`); it was not read from the phone. The correction keeps user 0's record at link 4 only when the user shares
+media with its parent (`privacy/app-profiles` `frameworks-base/0009`, type-checked against the built classes with a
+planted-error control, landed on 2026-12-13, not built). Read for it in the same tree: the two other redirect sites of
+`ContentProviderHelper` and the one of `ComputerEngine` apply to clone and app slot profiles only
+(`usesSharedParentInfrastructure`), and an app slot has user 0 as its only parent (`UserInfo.canHaveProfile`). Not
+covered: a clone profile of another full user, which the platform allows behind the `profilesForAll` flag and a
+configuration value, still gets user 0's record. The media authority changes with it: a user that shares nothing now
+starts its own media provider where it got user 0's record before. Predictions for `DUR-177`: the contacts of user 0
+are the same before and after the set-up, and the decoy holds the persona's contacts and not the made one.
 
 ### The writers after the alarms, read with probes (2026-12-13)
 
@@ -1014,15 +1022,61 @@ with its parent. Not written.
   `/proc/self/fd/<n>` of the pending picture returns `EPERM`: the media provider logs "Open with lower FS" for uid 1000,
   and `setLastModified` with a chosen time asks for more than write access. `[assumption]` The reason is that the system
   uid does not own the file. With the system call replaced (`strace -e inject=utimensat:syscall=getpid:retval=0`) the
-  media, Wi-Fi, history and mail steps pass. No fix is designed: ignoring the error would date every picture at the
-  time of the set-up, which tells the decoy apart.
+  media, Wi-Fi, history and mail steps pass. Ignoring the error would date every picture at the time of the set-up,
+  which tells the decoy apart. The correction (`packages-apps-settings/0068`, `packages-providers-mediaprovider/0001`):
+  the set-up sends the time with the publishing update and the media provider, which owns the file, sets it before its
+  rename. `[measured 2026-12-13]` The files of the decoy on the lower file system are owned by the media provider's uid,
+  and a time set through the media store's file system reaches the file. Compiled against the built class path with a
+  planted-error control, landed on 2026-12-13, not run.
 - `DUR-179`: the vault step fails with "the decoy vault was not made". Keystore refuses the key of the Passwords app of
   a freshly made decoy with `DEVICE_LOCKED` (`enforcements.rs:592`); `dumpsys trust` shows `deviceLocked=1`.
   `[verified-in-source]` A user is device-locked by default (`TrustManagerService.isDeviceLockedInner`), and the start
   and unlock of a user do not refresh that state; a user switch does. So the assumption of ADR-432 that a decoy without
-  a credential is not device-locked is wrong for a decoy that was never in the foreground. With a decoy made before the
-  set-up and unlocked by one user switch, the whole set-up ended without an error once; an earlier run of the same kind
-  still failed at the vault step, without the Keystore line, and its cause is not read.
+  a credential is not device-locked is wrong for a decoy that was never in the foreground. The correction
+  (`packages-apps-settings/0068`) has the trust service refresh the state after the start of the decoy, landed, not built.
+  A second cause gives the same failure without the Keystore line, "The seeding call arrives before the Passwords app
+  has started", below.
+
+### The seeding call arrives before the Passwords app has started (2026-12-13)
+
+`DUR-179`, second cause. `[measured]` Emulator image of the third landing, a decoy with a refreshed trust state, the
+seeding called as the system uid by a probe: with the Passwords process of the decoy killed first the answer is
+`FAILED` without a reason 5 times of 5; with the call made 3 s after the provider was handed out, and with a running
+process, `OK` every time (5 and 3). At the call of a cold start the application's `session` and `repository` are null
+(debugger, at `DecoyVaultSeedProvider.kt:65`). `[verified-in-source]` (`649b7825277b`) `ActivityThread.handleBindApplication`
+publishes the providers (`installContentProviders`, `ActivityThread.java:8354`) before it runs `Application.onCreate`
+(`:8369`), and the call runs on a binder thread. The catch of `DecoyVaultSeedProvider.call` turns the
+`UninitializedPropertyAccessException` into the reason-less `FAILED`. The set-up hits it, as nothing else starts the
+decoy's Passwords app before the seeding; a decoy that was switched to before had a running one, which is why one probe
+run passed.
+
+The correction (`passwords/` of the platform repository): the call waits until a message to the main thread has run,
+which is after `Application.onCreate`. Type-checked against the built classes with a planted-error control, vendored
+into the tree on 2026-12-13 (`vendor/oblivios/passwords` `96df44d63bff`), not built.
+
+### Heads after the second landing of 2026-12-13
+
+`[measured 2026-12-13]` The corrections of `DUR-069`, `DUR-175`, `DUR-177`, `DUR-178` and `DUR-179` are landed, not built,
+with these heads on the build tree, the same in the emulator tree: `frameworks/base` `10c19e249616`, DeskClock
+`6e3914f55984`, Settings `2c283c3cf9a6`, MediaProvider `a4a7885b9fc2` (branch `freeholdos-2026110200`),
+`vendor/oblivios/passwords` `96df44d63bff` (branch `oblivios-2026100600`, applied with `git am -p2`).
+
+### The whole set-up with content, once, with stand-ins (2026-12-13)
+
+`[measured]` Emulator image of the third landing, a wiped data disk, one stand-in per correction that the image lacks: the clock
+provider exported by a bind mount (`DUR-175`); the decoy made before the set-up with its contacts provider already
+published (`DUR-177`); its trust state refreshed with `service call trust 5 i32 <id>` (`DUR-179`); its Passwords app
+started before the set-up (`DUR-179`); `utimensat` of Settings replaced by `strace` (`DUR-178`). The set-up ended
+without an error. The owner's stores were unchanged (no contact, call, message or event; 2 alarms, 3 pictures). The
+decoy held 189 contacts, 500 calls, 80 messages, 67 events, 4 alarms, 35 pictures and 4 dictionary words; the second
+PIN at the lock screen opened it, its vault opened with that PIN and showed the persona's logins, the owner's PIN led
+back, and the crash log stayed empty. This is no row result: the stand-ins are not the corrections. Not covered: the
+picture times, the chosen photos (the emulator's camera shape is unknown, so none is placed), a mailbox, apps on the
+decoy, and `lynx`.
+
+Two methods of that run. A probe that calls a provider as the system uid: a dex run with `su 1000 ... app_process`
+that takes the provider from `IActivityManager.getContentProviderExternal`. A test photo is never replaced under its
+old name after a photo picker has read it: the picker then serves the old size and the first 32 KiB of the old file.
 
 How the probes were made, on a `userdebug` emulator only `[measured 2026-12-13]`:
 
@@ -1044,17 +1098,20 @@ How the probes were made, on a `userdebug` emulator only `[measured 2026-12-13]`
 
 ### Reads for the Phase C parts of ADR-445 (2026-12-13)
 
-`[verified-in-source]` on the build tree. No design yet.
+`[verified-in-source]` on the build tree (`frameworks/base@10c19e249616`, `packages/modules/Bluetooth@e5b95392d881`).
+The design that follows from them: `2026-12-13-decoy-phase-c-additions-design.md`.
 
 - **Bluetooth.** `AdapterServiceBinder.getBondedDevices` does not check the caller and answers from
   `AdapterService.getBondedDevices` (`AdapterService.java:3157`); bonds belong to the adapter, not to a user. Settings
   lists them through `CachedBluetoothDeviceManager`. SystemUI runs as user 0 also while the decoy is in front
   (`BluetoothEventManager.java:195`, `KeyboardUI.java:315`). A device name also shows for a connected device, as an audio
-  output, on the quick settings tile and in the output switcher. Open for the owner: hide the names from the decoy,
-  disconnect the devices at the switch, or filter by the foreground user.
-- **Contact Scopes.** `GosPackageState.edit(package, userId).addFlag(GosPackageStateFlag.CONTACT_SCOPES_ENABLED)
-  .setContactScopes(...).apply()` (`GosPackageState.java:293`, `:370`); checked in `AppPermissionUtils.java:106`. Who may
-  set it is decided by `GosPackageStatePermissions`, not read. The apps writer is `packages-apps-settings/0027`.
+  output, on the quick settings tile and in the output switcher. The Bluetooth app itself is bound as the user in front
+  (`BluetoothManagerService.java:1508`) and restarts on a user switch, so the stack can act for a decoy (ADR-446).
+- **Contact Scopes.** Only PermissionController and system_server write the flag; Settings reads it
+  (`GosPackageStatePermissions.java:98-163`), so the set-up's `AppsWriter` cannot. It answers `READ_CONTACTS`,
+  `WRITE_CONTACTS` and `GET_ACCOUNTS` (`ContactScopes.java:142`); the server derives the declaration flags itself when a
+  state has none (`GosPackageStatePmHooks.java:208-238`). The install path is
+  `InstallPackageHelper.installExistingPackageAsUser` (ADR-448).
 
 ## Review remarks read (2026-12-12)
 

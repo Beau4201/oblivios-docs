@@ -206,7 +206,7 @@ ab0e9004300f364a2f103fdcb345f092e13854cc9cb3a2152140aca44f3e051f  oblivios-platf
 afcfa5b79211fefa97a0c34d4aa65644c6cebf5822f9248b2b3afb0737dd6380  oblivios-platform/branding/boot/tools/make_sources.py
 8fd962d13759ff3da0cd08e566e96b7c74474d0fb58aec808eed39f1b75490c1  oblivios-platform/credential/duress-unlock-decoy/HISTORY.md
 0b3a6d56977aa55417bd099a735acfd8a1cdd7983683818cff4923bb90b54df5  oblivios-platform/credential/duress-unlock-decoy/README.md
-31da263e36b6348fbc7c3f1ec8251094ee778382dc1320be877a027728bc3acd  oblivios-platform/credential/duress-unlock-decoy/SOURCE.md
+7029758842d2dead3063028c10b2f1c9d9df64924d64fa7851963295950d250e  oblivios-platform/credential/duress-unlock-decoy/SOURCE.md
 2b57614126e729bb3820d684223aa73959bf4b1a88f8f1dad6c3baa95df69565  oblivios-platform/credential/duress-unlock-decoy/patches/build-release/0001-oblivios-squash-credential_capture-enable-relocate-pe.patch
 68eb9199fcc5347b2c3e59e34b3afc4bc22becf33625b58839785db1df005e3c  oblivios-platform/credential/duress-unlock-decoy/patches/frameworks-base/0001-oblivios-the-duress-decoy-user-type-its-routing-the-.patch
 7392b8c99e957494c7a842d5a04269cc5bf26cd2bda51da4b249db02401470f7  oblivios-platform/credential/duress-unlock-decoy/patches/frameworks-base/0002-oblivios-the-duress-finger-link-the-decoy-administra.patch
@@ -363,6 +363,7 @@ cc21bd454c38781f98b8c60fb294283185b2647b31bfc3fc3f20530873e5e0a6  oblivios-platf
 bc7cb718c8c27d5ced808d2e8af14178c609e17a95b85f4adcca4133c6595cbc  oblivios-platform/credential/duress-unlock-decoy/patches/packages-apps-settings/0065-oblivios-space-the-rows-of-a-set-up-choice-dialog-th.patch
 e86870d33b2b3d8d5ab32e8c5d66ba0ef4d9f7f1c76a38174697992df9a35ca2  oblivios-platform/credential/duress-unlock-decoy/patches/packages-apps-settings/0066-oblivios-the-duress-finger-list-sets-the-row-overlay.patch
 6cec21eb5c6920374178b61e88bb5409f89e7a23e2cc64919125549aab5b936e  oblivios-platform/credential/duress-unlock-decoy/patches/packages-apps-settings/0067-oblivios-put-the-gap-between-the-rows-of-the-duress-.patch
+d0b465be7d6f1c7962d451d6a884d0fcfaf69d6c486c74013636c51d7fcf62e4  oblivios-platform/credential/duress-unlock-decoy/patches/packages-apps-settings/0068-security-date-the-decoy-s-pictures-and-unlock-its-ke.patch
 8eb66e505cde48e7809f0ef8a3ef281c05c85fefba581abc295ae85de1efe3af  oblivios-platform/credential/duress-unlock-decoy/patches/packages-modules-appsearch/0001-oblivios-the-indexer-jobs-of-a-Duress-decoy-user-are.patch
 07b9b6e1613ddd93ba15e285174fc01bf9534895adb21ce7fd123f086cbb3637  oblivios-platform/credential/duress-unlock-decoy/patches/packages-modules-wifi/0001-oblivios-a-switch-between-the-owner-and-the-Duress-d.patch
 e0ab78f3844578d124b63070014e0c8e6f9c9311f109ece098f1a629dc663fca  oblivios-platform/credential/duress-unlock-decoy/patches/packages-modules-wifi/0002-oblivios-read-the-decoy-type-with-UserManager-isUser.patch
@@ -373,6 +374,7 @@ e0ab78f3844578d124b63070014e0c8e6f9c9311f109ece098f1a629dc663fca  oblivios-platf
 b255ac44fa06afa2a3dcbf42cdba624832c571edd946b255e3366e22f0948b07  oblivios-platform/credential/duress-unlock-decoy/patches/packages-modules-wifi/0007-oblivios-log-the-unreadable-type-of-a-user-only-on-a.patch
 80daaa4f604d92b01f232b21aeaf9d506747fedd14c82bb9fa91ea21f4612173  oblivios-platform/credential/duress-unlock-decoy/patches/packages-modules-wifi/0008-oblivios-name-the-Duress-decoy-Wi-Fi-hooks-as-ADR-31.patch
 1a78f69dcde9964cdb5e98426343a2117a1f936492a89af11dc1322158182c4d  oblivios-platform/credential/duress-unlock-decoy/patches/packages-modules-wifi/0009-oblivios-ask-the-wifi-build-properties-not-android.o.patch
+e68ab67e373c6131a2a200671c100247421132e596caea6cd2c22dc843bf9d21  oblivios-platform/credential/duress-unlock-decoy/patches/packages-providers-mediaprovider/0001-oblivios-let-the-decoy-set-up-date-a-picture-as-it-p.patch
 0c152ef3dc4f41e1fb78e1ba24b5dfabd87ad910c278f0fa89a43ef3e90aab99  oblivios-platform/credential/duress-unlock-decoy/patches/packages-services-mms/0001-oblivios-keep-a-decoy-user-out-of-the-owner-s-MMS-pa.patch
 04bbb0dc7817af8b96b1a98088f3d7d7d160f6230e95b5387a1a544bbb4e45e4  oblivios-platform/credential/duress-unlock-decoy/patches/packages-services-mms/0002-oblivios-a-decoy-s-MMS-download-tells-no-owner-app-a.patch
 b6f08c7f47851608a157d8d8e2ac56e195f3659d045d9baba095df2a85f919e9  oblivios-platform/credential/duress-unlock-decoy/patches/packages-services-telecomm/0001-oblivios-the-phone-account-registrar-is-not-rewritte.patch
@@ -1011,7 +1013,7 @@ f11e242ba6446e043ee60874b4a613181266337ecea243239c17401919cca6cc  oblivios-platf
 5f17e5fa4a11de47e808b73471caa2c1e5c843db44154b3f9c5d963930b7401c  oblivios-platform/memory/zram-size/patches/vendor-adevtool/0001-memory-raise-the-zram-swap-capacity-to-100-of-RAM.patch
 73287036259a31a9395d2169496028b00be1cd85dd314d8fc92c235e1fd13774  oblivios-platform/memory/zram-size/patches/vendor-adevtool/0002-memory-exclude-the-stock-zram-size-by-key.patch
 0900e2baf0a025bd89275ac6bc6fd3caea20b39d37b2c02bddf2c052a1cbbe7f  oblivios-platform/memory/zram-size/patches/vendor-adevtool/0003-memory-give-the-vendor-zram-size-property-its-100-default.patch
-4e3d5644d9fc01d13d104338cc18beb18ccd36e07d9d0b44acaf04096d81daee  oblivios-platform/passwords/SOURCE.md
+428a5e69ababccf98a49e08d06e452182bdf7f0a0e66353790c3fc2c554759bb  oblivios-platform/passwords/SOURCE.md
 0ad6e8939fcd26bcb07ded5189c1df7e45b86c9840af7249249cb346a24e6eb8  oblivios-platform/passwords/app/Android.bp
 62c2e40efc8e430fcb4a1fe6e87ac53e21ad4803f56949e01dcde0ba1c7f45bf  oblivios-platform/passwords/app/AndroidManifest.xml
 9ca885497297e7e475a8fb1234ebddb004891d821befa43eb0ad6076061ccc3b  oblivios-platform/passwords/app/assets/logos/README.txt
@@ -1096,7 +1098,7 @@ b6f7646cf5920aec4a850d3244ed8d24da13feb5d64a55fd4a1101dca4dbf5d4  oblivios-platf
 9127a6541cbaa2d53bcd9494e5468034003ad453b8cb51a8243f10136645b5ff  oblivios-platform/passwords/app/src/main/kotlin/org/oblivios/passwords/lock/LockState.kt
 26fad4a64e7c9b4d960c15d555a52e480ffb233423f8a7bb531f1eb967cbbf48  oblivios-platform/passwords/app/src/main/kotlin/org/oblivios/passwords/lock/SessionManager.kt
 9b381f7ba2cdb61b50e7af8b13e58e9235d4c91fcf0ad120913b5c6cc31eb239  oblivios-platform/passwords/app/src/main/kotlin/org/oblivios/passwords/seed/DecoySeeder.kt
-d0edf92de23c7d80b624812c46114371fd0b7c0c642ee47be60ac4aeb73f0b7c  oblivios-platform/passwords/app/src/main/kotlin/org/oblivios/passwords/seed/DecoyVaultSeedProvider.kt
+9df902b76e1f8f61b9f1e754a4418546a9c2d82728790d87dc005e9e3b928266  oblivios-platform/passwords/app/src/main/kotlin/org/oblivios/passwords/seed/DecoyVaultSeedProvider.kt
 75bd2f8987ddaf620f12022244b160f05aa048c52163a2b36036772596aca9bb  oblivios-platform/passwords/app/src/main/kotlin/org/oblivios/passwords/ui/AppController.kt
 c9d9f9ca7a6cc920d3e6270fb2318be798c8ab5d453cd83a05eebcd40858f262  oblivios-platform/passwords/app/src/main/kotlin/org/oblivios/passwords/ui/Components.kt
 79aa1eb7efe549c00c30051ab9c958a42527d629b318b053f9ebddacd845b039  oblivios-platform/passwords/app/src/main/kotlin/org/oblivios/passwords/ui/DetailScreens.kt
@@ -1174,7 +1176,8 @@ d022e4cc06afe0427bd0bddd71dba21a055b2f075ef2fc897e236c4fafb6c19b  oblivios-platf
 bc2f0d9ac0dc92d5c03e3bbd1959cd4e7e1a659635473c6df6042f9c45654062  oblivios-platform/privacy/app-profiles/patches/frameworks-base/0006-app-profiles-clear-Compartments-policy-on-profile-de.patch
 5e7ac51c14a71228b09741907abaf94b0b6397f2095ad86fecda1d0b0e81b751  oblivios-platform/privacy/app-profiles/patches/frameworks-base/0007-app-profiles-start-slots-visible-SystemUI-in-slots-w.patch
 6cadff5ad83b77c3984af143176c95f3b04e6f874deea625c28d560597679d0e  oblivios-platform/privacy/app-profiles/patches/frameworks-base/0008-app-profiles-start-every-slot-when-the-owner-user-is.patch
-c7d30f7696f69ceeda6a15cff510e4f452260389b1d63a1e50408a5b10bab2cb  oblivios-platform/privacy/app-profiles/patches/frameworks-base/SOURCE.md
+5ed4660115e9d1f3c32394df22cfa018e272a217e0132372ad4d39a1d87cdc5b  oblivios-platform/privacy/app-profiles/patches/frameworks-base/0009-security-give-a-user-that-shares-no-media-with-its-p.patch
+6659ad018fe3ba42e4eabc816b245b7e21ea9c7b51a30c0d708f6af7563c3ef4  oblivios-platform/privacy/app-profiles/patches/frameworks-base/SOURCE.md
 ade32f26aacb971c914add663796b2d922ced8bfb086ffaf6a66877346d24651  oblivios-platform/privacy/app-profiles/patches/packages-modules-permission/0001-app-profiles-extend-PermissionController-clone-check.patch
 35b9c192bdacd02c8dee1ef78f9d986fbb17cf73ae008b7c06dd06534b2a5883  oblivios-platform/privacy/app-profiles/patches/packages-modules-permission/SOURCE.md
 4414ca01bbb9f4bca02f17bb9ec2121f7fde892eaa1d283527ecbfa9f7e196a5  oblivios-platform/privacy/app-profiles/patches/packages-providers-contactsprovider/0001-app-profiles-enforce-calling-user-ContactScopes-and-.patch
@@ -2367,14 +2370,14 @@ b90288c12b8181253026301f05c273a066c383f3e8fdbcef872aab607f7ca116  oblivios-docs/
 2e37174c0c5ead6e0ae527f32dc88b6b91d23a4abb864f74a7d9e4a33edb583c  oblivios-docs/docs/architecture/app-drawer-engineering-notes.md
 be0c23072089e4de74a7d6148b2efe48fea09855798189c3b9dfb4b1de0e5d10  oblivios-docs/docs/architecture/boot-engineering-notes.md
 180f410e13612d57172f5b7fb6a93390e8f9ebb557e1dab279dc91531154fae0  oblivios-docs/docs/architecture/datamap-engineering-notes.md
-a682afc037d0d88331eb1393a2ac3157597b5fa4fc9ad55d9fd34cc15616af35  oblivios-docs/docs/architecture/duress-engineering-notes.md
+3b40ea37e46cdeee1b04a07e5cbfb06a77aa83d4053774f3605c3e69ae45b69f  oblivios-docs/docs/architecture/duress-engineering-notes.md
 743d8016d24cb1eb3a8ff256d7a4a7b087571f6d06fe36ead610876179ce4c87  oblivios-docs/docs/architecture/duress-picture-engineering-notes.md
 31ddbfd1150f7d2441d2c54031c8ef368ea6a881086a30659690e6043debc4e8  oblivios-docs/docs/architecture/grab-detection-engineering-notes.md
 01a9202714e9cae15d28e72ebe072e7fc67e16deed2d6f145f5371ad3be241db  oblivios-docs/docs/architecture/keyboard-engineering-notes.md
 7b4b8767bcaa265dfdf16098d72b762318d6a2c6f163bdb2007078fd15598483  oblivios-docs/docs/architecture/site-engineering-notes.md
 7ccc6231768485ade77ace0b0e0c9c1ce5bad74e12815710fb556ad2f3a0f325  oblivios-docs/docs/devices/support-policy.md
 26ce6fab6d5899b83ed291d902f8eca40920b972f8140417c07c8e9721912d75  oblivios-docs/docs/documentation-standard.md
-01988def4ad7885e626a54319623f54591ce58986a20ca67a7c9169d4d915553  oblivios-docs/docs/governance/decision-log.md
+23bc0f5fc66ec1fcd4d4343656e62d2865a8acc0812404c0366fa5a4b00e4960  oblivios-docs/docs/governance/decision-log.md
 d9e5d17e2006365c90e702ca2c79d2e87c7a04607c4ff8fcfdf12b5d68a40a31  oblivios-docs/docs/guides/ai-questions.md
 6e6c4b5e24d3d8be44635b659c0d29a0575d86bbd53ef0e482f24c9392c693b4  oblivios-docs/docs/guides/ai.md
 9f1be4c27b2f7a22cf013d784580930ecdef00fafbef281faa3d67ac2e06d571  oblivios-docs/docs/guides/build.md
@@ -2408,7 +2411,7 @@ e277b801a406fa99ab450405da208f2950a665e771a5099b44420c8a855c879f  oblivios-docs/
 e53235c7ade089cd7e6fb177db77f2719efe8cd9b6910a338b47e5a9308b67a3  oblivios-docs/site/dev/src/components/Flow.astro
 3013dcef073bdbdc0ba3d58e6a9cb556d69dffc23c45d4826ff8a7db22351393  oblivios-docs/site/dev/src/components/Ph.astro
 7759595d7426968020616070c458a012462412fa7dc0553f71ade04e16d71972  oblivios-docs/site/dev/src/components/SubNav.astro
-05e2467dd740bbd0111e650d2a969a48edb27276ed07b36fef2e0a67acfba890  oblivios-docs/site/dev/src/data/changelog.json
+e6c924da245302dab4b82d414bd3e8cb17c5f7a62a11f84cc9a1dba9adab5e18  oblivios-docs/site/dev/src/data/changelog.json
 4fe0a1453b45b241e564358f9df08f0b618fc8bed5caef7712b34a82758022c0  oblivios-docs/site/dev/src/layouts/DocPage.astro
 e4c199f140b6427ab90b36c20d9eaf3576a12e405c4bd42441248c8d390a4846  oblivios-docs/site/dev/src/layouts/Page.astro
 cc0a7c267c15a8804e24e936d40705a9671804dcfb0afdd162fc39a8984efe2e  oblivios-docs/site/dev/src/lib/atom.mjs
