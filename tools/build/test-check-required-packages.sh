@@ -45,6 +45,12 @@ mkproduct() { # $1 = dir, $2 = build type, $3 = "with-harness" | "xml-only" | "n
       echo "1 /system/etc/permissions/privapp-permissions-org.oblivios.exit.xml"
       echo "1 /system/etc/default-permissions/default-permissions-org.oblivios.exit.xml"
     fi
+    if [[ "${4:-}" != "no-boot" ]]; then
+      echo "1 /product/media/bootanimation.zip"
+      echo "1 /product/media/bootanimation-dark.zip"
+      echo "1 /product/media/userspace-reboot.zip"
+      echo "1 /product/media/shutdownanimation.zip"
+    fi
     if [[ "$3" == "with-harness" ]]; then
       echo "1 /system/priv-app/AirPodsDebugHarness/AirPodsDebugHarness.apk"
     fi
@@ -66,6 +72,39 @@ mkproduct() { # $1 = dir, $2 = build type, $3 = "with-harness" | "xml-only" | "n
   if [[ "${4:-}" != "no-exit" ]]; then
     exitfiles "$1"
   fi
+  if [[ "${4:-}" != "no-boot" ]]; then
+    bootfiles "$1"
+  fi
+}
+
+bootzip() { # $1 = path, $2 = desc first line, $3 = "stored" | "deflated", $4 = "ok" | "no-part1"
+  mkdir -p "$(dirname "$1")"
+  python3 -I - "$1" "$2" "$3" "$4" <<'PY'
+import sys, zipfile
+path, hdr, mode, shape = sys.argv[1:5]
+comp = zipfile.ZIP_DEFLATED if mode == "deflated" else zipfile.ZIP_STORED
+with zipfile.ZipFile(path, "w") as z:
+    zi = zipfile.ZipInfo("desc.txt")
+    zi.compress_type = zipfile.ZIP_STORED
+    z.writestr(zi, (hdr + "\nc 1 0 part0 #000000\nf 0 60 part1 18 #000000\n").encode())
+    for name, body in [("part0/trim.txt", b"16x16+0+0\n"), ("part0/0000.png", b"\x89PNG\r\n\x1a\n")]:
+        zi = zipfile.ZipInfo(name)
+        zi.compress_type = comp if name == "part0/0000.png" else zipfile.ZIP_STORED
+        z.writestr(zi, body)
+    if shape != "no-part1":
+        for name, body in [("part1/trim.txt", b"16x16+0+0\n"), ("part1/0000.png", b"\x89PNG\r\n\x1a\n")]:
+            zi = zipfile.ZipInfo(name)
+            zi.compress_type = zipfile.ZIP_STORED
+            z.writestr(zi, body)
+PY
+}
+
+bootfiles() { # $1 = product dir: valid Ink Press stored-only archives + symlinks
+  mkdir -p "$1/product/media"
+  bootzip "$1/product/media/bootanimation.zip" "452 646 60" stored ok
+  ln -sf bootanimation.zip "$1/product/media/bootanimation-dark.zip"
+  ln -sf bootanimation.zip "$1/product/media/userspace-reboot.zip"
+  bootzip "$1/product/media/shutdownanimation.zip" "452 646 60" stored ok
 }
 
 updaterapk() { # $1 = path, $2 = the URL that the Updater's resources.arsc holds (empty: none); the gate reads that string
@@ -261,4 +300,32 @@ mkproduct "$T/xa" userdebug no-harness; head -n 1000 "$T/x1/system/etc/oblivios/
 expect "a mask list of 1000 lines passes" 0 "$T/xa"
 mkproduct "$T/xb" userdebug no-harness; rm "$T/xb/system/etc/oblivios/exit-mask-list.tsv"
 expect "a mask list that is listed and not there is refused" 1 "$T/xb"
+# ADR-450: Ink Press boot/shutdown archives and symlinks under /product/media/.
+mkproduct "$T/nb0" userdebug no-harness no-boot; expect "a product without boot animations is refused" 1 "$T/nb0"
+for n in media/bootanimation.zip media/bootanimation-dark.zip media/userspace-reboot.zip media/shutdownanimation.zip; do
+  grep -q "MISSING: $n" "$T/out" || { echo "FAIL: $n not reported missing"; cat "$T/out"; exit 1; }
+done
+for drop in bootanimation.zip bootanimation-dark.zip userspace-reboot.zip shutdownanimation.zip; do
+  mkproduct "$T/nb-$drop" userdebug no-harness
+  grep -v "/product/media/$drop" "$T/nb-$drop/installed-files.txt" > "$T/nb-$drop/x" && mv "$T/nb-$drop/x" "$T/nb-$drop/installed-files.txt"
+  expect "missing $drop is refused" 1 "$T/nb-$drop"
+  grep -q "MISSING: media/$drop" "$T/out" || { echo "FAIL: media/$drop not reported missing"; cat "$T/out"; exit 1; }
+done
+mkproduct "$T/nb-up" userdebug no-harness
+bootzip "$T/nb-up/product/media/bootanimation.zip" "433 586 60" stored ok
+expect "upstream GrapheneOS 433 586 bootanimation.zip is refused" 1 "$T/nb-up"
+grep -q "bootanimation.zip" "$T/out" || { echo "FAIL: wrong message"; cat "$T/out"; exit 1; }
+mkproduct "$T/nb-def" userdebug no-harness
+bootzip "$T/nb-def/product/media/bootanimation.zip" "452 646 60" deflated ok
+expect "deflated bootanimation.zip entry is refused" 1 "$T/nb-def"
+grep -q "ZIP_STORED" "$T/out" || { echo "FAIL: wrong message"; cat "$T/out"; exit 1; }
+mkproduct "$T/nb-sdef" userdebug no-harness
+bootzip "$T/nb-sdef/product/media/shutdownanimation.zip" "452 646 60" deflated ok
+expect "deflated shutdownanimation.zip entry is refused" 1 "$T/nb-sdef"
+mkproduct "$T/nb-np1" userdebug no-harness
+bootzip "$T/nb-np1/product/media/bootanimation.zip" "452 646 60" stored no-part1
+expect "bootanimation.zip missing part1 is refused" 1 "$T/nb-np1"
+mkproduct "$T/nb-brk" userdebug no-harness
+rm "$T/nb-brk/product/media/userspace-reboot.zip"
+expect "listed userspace-reboot.zip missing on disk is refused" 1 "$T/nb-brk"
 echo "all gate tests passed"

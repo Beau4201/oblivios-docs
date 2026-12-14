@@ -1,6 +1,6 @@
 {
  "manifest": "upstream-2026100600.xml",
- "retrieved": "2026-12-13",
+ "retrieved": "2026-12-14",
  "projects": {
   "build/make": {
    "name": "platform_build",
@@ -20,6 +20,15 @@
    "files": {},
    "modified_file_headers": {}
   },
+  "device/generic/goldfish": {
+   "name": "device_generic_goldfish",
+   "revision": "1facfe03b3519c3413a51d2ea56400bbade0b4c3",
+   "remote": "https://github.com/GrapheneOS/",
+   "files": {},
+   "modified_file_headers": {
+    "product/base_phone.mk": "Apache-2.0"
+   }
+  },
   "frameworks/base": {
    "name": "platform_frameworks_base",
    "revision": "84183aff99be5e156dc0446a6fa2d4a7150f4bc3",
@@ -38,7 +47,6 @@
    },
    "modified_file_headers": {
     "apex/jobscheduler/service/java/com/android/server/job/JobStore.java": "Apache-2.0",
-    "cmds/bootanimation/BootAnimation.cpp": "Apache-2.0",
     "core/api/system-current.txt": "no header",
     "core/java/android/app/ActivityManagerInternal.java": "Apache-2.0",
     "core/java/android/app/ActivityThread.java": "Apache-2.0",

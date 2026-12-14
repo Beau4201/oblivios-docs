@@ -2,6 +2,10 @@
   "about": "One line for every publication of the snapshot: the time of the run (UTC) and what changed. Newest first. tools/docs/sync-site.py adds a line at every publication; the first 49 are the snapshot commits of oblivios-docs before it did.",
   "entries": [
     {
+      "t": "2026-12-14T12:57:06Z",
+      "text": "Ink Press boot screen reviewed, fixed and merged; not built"
+    },
+    {
       "t": "2026-12-13T20:36:41Z",
       "text": "Tripwire Slice 1 reviewed, fixed and merged; not built"
     },

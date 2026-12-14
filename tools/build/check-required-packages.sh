@@ -33,6 +33,10 @@ REQUIRED=(
   libvault_core.so
   compartments/places.tsv
   compartments/cells.tsv
+  media/bootanimation.zip
+  media/bootanimation-dark.zip
+  media/userspace-reboot.zip
+  media/shutdownanimation.zip
 )
 
 shopt -s nullglob
@@ -181,6 +185,61 @@ if [[ -n "$UPDATER_REL" ]]; then
     elif grep -qE 'releases\.grapheneos\.org|\.invalid/' <<<"$URLS"; then
       echo "Updater.apk points at the upstream default or the placeholder, not the private OTA server: run set-updater-url.sh on the tree"; bad=1
     fi
+  fi
+fi
+# ADR-450: Ink Press boot/shutdown archives are inspected, not only named. Every entry must be ZIP_STORED
+# (BootAnimation::preloadZip rejects deflated entries), desc.txt must declare the 452x646 Ink Press canvas
+# (rejecting upstream GrapheneOS's 433x586 archive), and both part0 and part1 must be present.
+if grep -qE '/media/(bootanimation|bootanimation-dark|userspace-reboot|shutdownanimation)\.zip$' "${LISTS[@]}"; then
+  if ! python3 -I - "$PRODUCT_OUT" <<'PY'
+import os, sys, zipfile
+
+product_out = sys.argv[1]
+media_dir = os.path.join(product_out, "product", "media")
+required_files = [
+    "bootanimation.zip",
+    "bootanimation-dark.zip",
+    "userspace-reboot.zip",
+    "shutdownanimation.zip",
+]
+errors = []
+for name in required_files:
+    path = os.path.join(media_dir, name)
+    if not os.path.isfile(path):
+        errors.append(f"{name} is not in the product (product/media/{name})")
+        continue
+    try:
+        with zipfile.ZipFile(path, "r") as zf:
+            infos = zf.infolist()
+            for info in infos:
+                if info.compress_type != zipfile.ZIP_STORED:
+                    errors.append(f"{name}: entry {info.filename} is not ZIP_STORED")
+                    break
+            names = set(zf.namelist())
+            if "desc.txt" not in names:
+                errors.append(f"{name}: missing desc.txt")
+            else:
+                first = zf.read("desc.txt").decode("ascii", errors="replace").splitlines()
+                if not first or not first[0].startswith("452 646 "):
+                    got = first[0] if first else ""
+                    errors.append(f"{name}: desc.txt header {got!r} is not Ink Press 452 646")
+            if "part0/trim.txt" not in names:
+                errors.append(f"{name}: missing part0/trim.txt")
+            has_part1 = ("part1/trim.txt" in names) or any(
+                n.startswith("part1/") and n.endswith(".png") for n in names
+            )
+            if not has_part1:
+                errors.append(f"{name}: missing part1")
+    except (OSError, zipfile.BadZipFile) as exc:
+        errors.append(f"{name}: invalid zip ({exc})")
+
+if errors:
+    for err in errors:
+        print(err)
+    sys.exit(1)
+PY
+  then
+    bad=1
   fi
 fi
 [[ $bad -eq 0 ]] || exit 1
