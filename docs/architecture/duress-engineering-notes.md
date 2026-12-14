@@ -1125,16 +1125,16 @@ A restriction is read before the uid rule, so `require` still fails for one (`no
 `[verified-in-source]` A uid mode equal to the default of the op is not stored
 (`AppIdAppOpPolicy.kt:96-118`, `putWithDefault`), and a write by the system uid is noted against the stored uid mode
 where one differs from the default (`AppOpsService.java`, `noteOperation`). The fix (`packages-apps-settings/0070`,
-written on 2026-12-13, not landed) sets `MODE_IGNORED`, the default of `WRITE_SMS`, after the writes; it also clears an
+written on 2026-12-13, landed on 2026-12-14) sets `MODE_IGNORED`, the default of `WRITE_SMS`, after the writes; it also clears an
 entry that a killed run left. `[assumption]` No other code of the image stores a uid mode for this op and the system uid:
 a boot held none, and `SmsApplication` sets it for the phone uid and for packages of other uids.
 
 State on 2026-12-13: the patch is in the decoy package of `oblivios-platform`, its JVM test is in the list of
 `tools/build/test-decoy-writers.sh` (the script has not run with that list), and a copy of the patch is staged on the
 build server in `<build-root>/landing-dur183.eAeFo5/`, where `patch -p1 --dry-run` passed on the Settings head of that
-day. The landing is one command, after a cause card and the owner's yes: `git am` of that file in the Settings project of
-the build tree, then `git fetch <build server>:<Settings project> oblivios-2026110200` and
-`git merge --ff-only FETCH_HEAD` in the emulator tree. The mutants of the test ran on the server's temporary copy
+day. It was landed on 2026-12-14 in the fourth landing (build notes,
+"Fourth landing (2026-12-14)"): a dry run, `git am` in the Settings project of the build tree and a fast-forward of the
+emulator tree. No image holds it and `DUR-183` is not run on it. The mutants of the test ran on the server's temporary copy
 (`sed`), as the Serena guard refuses a copy of files out of a repository.
 
 ### Reads for the Phase C parts of ADR-445 (2026-12-13)
@@ -1460,7 +1460,7 @@ The state and the open items are in the content plan,
 Tasks 15, 15c and 15d. Platform reads and the cause of the interrupted set-up defect are there as well.
 
 - **Fetch files read-only [measured].** `ssh <host> 'tar -C <tree> -cf - <files>' | tar -x -C <scratch repo>`.
-  `check-cause-card.py` refuses `git archive` on the tree, and it refuses one command that holds both a local git
+  `check-cause-card.py` refuses one command that holds both a local git
   subcommand and the tree's path: run them as two commands. Fetch every file that will be modified and commit it as
   the base **before** editing: `strings_oblivios.xml` was committed without a base, which made a patch that adds the
   whole file; the repair was a new branch (`screen-2`), the old commit left alone.
