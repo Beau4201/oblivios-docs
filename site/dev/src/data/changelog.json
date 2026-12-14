@@ -2,6 +2,10 @@
   "about": "One line for every publication of the snapshot: the time of the run (UTC) and what changed. Newest first. tools/docs/sync-site.py adds a line at every publication; the first 49 are the snapshot commits of oblivios-docs before it did.",
   "entries": [
     {
+      "t": "2026-12-14T21:55:26Z",
+      "text": "emulator round of 2026-12-14: Tripwire and App Profiles results, module round notes"
+    },
+    {
       "t": "2026-12-14T19:18:06Z",
       "text": "branding patch landed, emulator image of 2026-12-14 built, DUR-183 passes on it"
     },

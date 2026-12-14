@@ -2,6 +2,21 @@
  "manifest": "upstream-2026100600.xml",
  "retrieved": "2026-12-14",
  "projects": {
+  "branding": {
+   "name": "branding",
+   "revision": "7149017888121bcba543f57b41e032a8c45fca62",
+   "remote": "https://github.com/GrapheneOS/",
+   "files": {
+    "LICENSE": {
+     "sha256": "7a1963740d1415901959ee142731a942ee269a04e672ec619bc2ba2ef6029bd5",
+     "size": 1053,
+     "kind": "MIT-style text"
+    }
+   },
+   "modified_file_headers": {
+    "Android.bp": "absent upstream"
+   }
+  },
   "build/make": {
    "name": "platform_build",
    "revision": "b0f697df8cc9519408ca0a404e918cd51bde0735",
