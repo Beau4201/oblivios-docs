@@ -1134,8 +1134,11 @@ State on 2026-12-13: the patch is in the decoy package of `oblivios-platform`, i
 build server in `<build-root>/landing-dur183.eAeFo5/`, where `patch -p1 --dry-run` passed on the Settings head of that
 day. It was landed on 2026-12-14 in the fourth landing (build notes,
 "Fourth landing (2026-12-14)"): a dry run, `git am` in the Settings project of the build tree and a fast-forward of the
-emulator tree. No image holds it and `DUR-183` is not run on it. The mutants of the test ran on the server's temporary copy
+emulator tree. `DUR-183` passes on the emulator image of 2026-12-14. The mutants of the test ran on the server's temporary copy
 (`sed`), as the Serena guard refuses a copy of files out of a repository.
+
+`[measured]` A stopped decoy has no provider for `content query --user 10` (`Could not find provider: sms`): count its rows as
+root with `sqlite3` on `/data/user/10/<provider package>/databases/`.
 
 ### Reads for the Phase C parts of ADR-445 (2026-12-13)
 
