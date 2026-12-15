@@ -91,6 +91,7 @@
     "core/res/res/values/config.xml": "Apache-2.0",
     "core/res/res/values/config_ext.xml": "no header",
     "core/res/res/values/strings.xml": "Apache-2.0",
+    "core/res/res/values/symbols.xml": "Apache-2.0",
     "data/etc/com.android.launcher3.xml": "Apache-2.0",
     "data/etc/com.android.settings.xml": "Apache-2.0",
     "data/etc/com.android.systemui.xml": "Apache-2.0",
@@ -223,6 +224,16 @@
     "telephony/java/android/telephony/TelephonyManager.java": "Apache-2.0"
    }
   },
+  "frameworks/libs/systemui": {
+   "name": "platform_frameworks_libs_systemui",
+   "revision": "2b48d4c9eeaf8bfaa443d8ac7d155995a4d4277f",
+   "remote": "https://github.com/GrapheneOS/",
+   "files": {},
+   "modified_file_headers": {
+    "iconloaderlib/src/com/android/launcher3/BadgeProvider.kt": "Apache-2.0",
+    "iconloaderlib/src/com/android/launcher3/icons/BitmapInfo.kt": "Apache-2.0"
+   }
+  },
   "frameworks/native": {
    "name": "platform_frameworks_native",
    "revision": "1c83ac6ae533c74ecb0486369c0d2f9e79783b3d",
@@ -281,13 +292,19 @@
    "remote": "https://github.com/GrapheneOS/",
    "files": {},
    "modified_file_headers": {
+    "AndroidManifest-common.xml": "Apache-2.0",
+    "quickstep/src/com/android/launcher3/uioverrides/QuickstepLauncher.java": "Apache-2.0",
     "src/com/android/launcher3/AbstractFloatingView.java": "Apache-2.0",
     "src/com/android/launcher3/BubbleTextView.java": "Apache-2.0",
     "src/com/android/launcher3/allapps/AllAppsGridAdapter.java": "Apache-2.0",
     "src/com/android/launcher3/allapps/AlphabeticalAppsList.java": "Apache-2.0",
     "src/com/android/launcher3/allapps/BaseAllAppsAdapter.java": "Apache-2.0",
+    "src/com/android/launcher3/graphics/IconLoader.kt": "Apache-2.0",
+    "src/com/android/launcher3/icons/IconCache.kt": "Apache-2.0",
     "src/com/android/launcher3/model/AllAppsList.java": "Apache-2.0",
     "src/com/android/launcher3/model/LoaderTask.java": "Apache-2.0",
+    "src/com/android/launcher3/model/data/ItemInfoWithIcon.java": "Apache-2.0",
+    "src/com/android/launcher3/popup/SystemShortcut.java": "no header",
     "tests/multivalentTests/src/com/android/launcher3/model/LoaderTaskTest.kt": "no header"
    }
   },
@@ -338,6 +355,7 @@
     "src/com/android/settings/password/ChooseLockPassword.java": "Apache-2.0",
     "src/com/android/settings/security/screenlock/AutoPinConfirmPreferenceController.java": "Apache-2.0",
     "src/com/android/settings/spa/app/appinfo/AppInfoSettings.kt": "Apache-2.0",
+    "src/com/android/settings/spa/app/appinfo/AppUninstallButton.kt": "Apache-2.0",
     "src/com/android/settings/users/UserSettings.java": "Apache-2.0",
     "src/com/android/settings/wifi/WifiConfigController2.java": "Apache-2.0",
     "src/com/android/settings/wifi/WifiEntryPreference.java": "Apache-2.0",

@@ -1463,8 +1463,7 @@ The state and the open items are in the content plan,
 Tasks 15, 15c and 15d. Platform reads and the cause of the interrupted set-up defect are there as well.
 
 - **Fetch files read-only [measured].** `ssh <host> 'tar -C <tree> -cf - <files>' | tar -x -C <scratch repo>`.
-  `check-cause-card.py` refuses one command that holds both a local git
-  subcommand and the tree's path: run them as two commands. Fetch every file that will be modified and commit it as
+  Fetch every file that will be modified and commit it as
   the base **before** editing: `strings_oblivios.xml` was committed without a base, which made a patch that adds the
   whole file; the repair was a new branch (`screen-2`), the old commit left alone.
 - **Dry run without touching the tree [measured].** Copy the files to a temporary directory on the build server

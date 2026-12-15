@@ -13,6 +13,7 @@ home, and a changed fact is changed in every record that states it.
 | Test or device evidence | A row in `validation-matrix.md` |
 | A verification or investigation | `docs/research/<topic>.md`: question, method, evidence, conclusion |
 | A design | `docs/superpowers/specs/<date>-<topic>-design.md` |
+| A review or an audit, and the rules for one | `docs/reviews/<date>-<topic>-<review\|audit>.md`; rules in `code-review.md` |
 | Work that is still open | `docs/superpowers/plans/`. Delete the plan when the work is done and move any residue to the status record of the area or an ADR. |
 | A device incident or audit | `docs/devices/<device>-<topic>-<incident\|audit>.md`: summary, cause, fix, evidence |
 | A build or release record | `build-log.md` |
@@ -46,6 +47,18 @@ home, and a changed fact is changed in every record that states it.
   purpose.
 - No host, account, LAN address, device serial or Bluetooth address.
 - Link with relative Markdown links. A backticked repository path must exist.
+
+## Names
+
+A name says what the thing is to a reader who was not in the session that made it (owner, 2026-12-15).
+
+- Dated records: `<date>-<topic>-<kind>.md` with `<kind>` one of `design`, `review`, `audit`, `whole-branch-review`; a plan is `<date>-<topic>.md`. Undated: `<topic>.md`, `<area>-engineering-notes.md`, `status-<area>.md`.
+- The topic is words. It holds no image or build number, ADR id, commit hash, row id or ticket number, and none of `final`, `new`, `old`, `v2`, `misc`, `notes`, `tmp`. Lower-case kebab, ASCII, no spaces.
+- A design reference page is `<topic>-<date>.html` in `docs/design/`.
+- An entry-point script starts with the verb: `check-` (reads, exits non-zero on a defect), `list-`, `run-`, `build-`, `sync-`, `publish-`, `typecheck-`. A module that other code imports is named for its role. A directory under `tools/` is named for what it does or measures, area first; `-probe` means read-only measurement of a device.
+- Code: an identifier states its role (a noun for a class, a verb for a method). No `util`, `helper`, `misc`, `data`, `info` or `manager` as the whole name or as a suffix that adds no role, no abbreviation that the platform or this repository does not already use, and no version, date, ADR id or row id inside the name. Names follow the surrounding language (Java camelCase, Rust snake_case). No Dutch.
+- Ids (`ADR-nnn`, matrix prefixes, finding ids) are never reused.
+- A rename moves the file with `git mv` and changes every reference in the same commit, the decision log and the status records included; `check-docs.py` checks the links, and the public snapshot is regenerated at the close of the session.
 
 ## Keeping records current
 
