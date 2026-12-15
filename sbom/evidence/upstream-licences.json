@@ -137,6 +137,8 @@
     "packages/SystemUI/tests/src/com/android/systemui/keyguard/KeyguardViewMediatorTest.java": "Apache-2.0",
     "packages/SystemUI/tests/utils/src/com/android/systemui/bouncer/domain/interactor/BouncerMessageInteractorKosmos.kt": "Apache-2.0",
     "services/accessibility/java/com/android/server/accessibility/AbstractAccessibilityServiceConnection.java": "Apache-2.0",
+    "services/autofill/java/com/android/server/autofill/AutofillManagerServiceImpl.java": "Apache-2.0",
+    "services/autofill/java/com/android/server/autofill/Session.java": "Apache-2.0",
     "services/backup/java/com/android/server/backup/UserBackupManagerService.java": "Apache-2.0",
     "services/companion/java/com/android/server/companion/association/AssociationRequestsProcessor.java": "Apache-2.0",
     "services/core/java/com/android/server/EventLogTags.logtags": "no header",
@@ -163,6 +165,7 @@
     "services/core/java/com/android/server/clipboard/ClipboardService.java": "Apache-2.0",
     "services/core/java/com/android/server/connectivity/NetdEventListenerService.java": "Apache-2.0",
     "services/core/java/com/android/server/display/DisplayManagerService.java": "Apache-2.0",
+    "services/core/java/com/android/server/infra/AbstractPerUserSystemService.java": "Apache-2.0",
     "services/core/java/com/android/server/inputmethod/AdditionalSubtypeUtils.java": "Apache-2.0",
     "services/core/java/com/android/server/location/geofence/GeofenceManager.java": "Apache-2.0",
     "services/core/java/com/android/server/location/gnss/GnssListenerMultiplexer.java": "Apache-2.0",
@@ -198,6 +201,7 @@
     "services/core/java/com/android/server/wm/WindowStateAnimator.java": "Apache-2.0",
     "services/core/java/com/android/server/wm/WindowToken.java": "Apache-2.0",
     "services/java/com/android/server/SystemServer.java": "Apache-2.0",
+    "services/print/java/com/android/server/print/RemotePrintSpooler.java": "Apache-2.0",
     "services/tests/servicestests/src/com/android/server/am/UserControllerTest.java": "Apache-2.0",
     "services/tests/servicestests/src/com/android/server/locksettings/FakeStorageManager.java": "Apache-2.0",
     "services/tests/servicestests/src/com/android/server/locksettings/LockSettingsServiceTests.java": "Apache-2.0",
@@ -547,6 +551,7 @@
     "jni/MediaProviderWrapper.cpp": "Apache-2.0",
     "jni/MediaProviderWrapper.h": "Apache-2.0",
     "jni/include/libfuse_jni/FuseUtils.h": "Apache-2.0",
+    "res/values/config.xml": "Apache-2.0",
     "src/com/android/providers/media/MediaProvider.java": "Apache-2.0",
     "src/com/android/providers/media/util/UserCache.java": "Apache-2.0"
    }

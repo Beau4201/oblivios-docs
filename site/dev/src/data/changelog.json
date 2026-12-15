@@ -2,6 +2,10 @@
   "about": "One line for every publication of the snapshot: the time of the run (UTC) and what changed. Newest first. tools/docs/sync-site.py adds a line at every publication; the first 49 are the snapshot commits of oblivios-docs before it did.",
   "entries": [
     {
+      "t": "2026-12-15T02:29:14Z",
+      "text": "emulator fixes DUR-184 TRP-006 PRF-010 PRF-020, ADR-452"
+    },
+    {
       "t": "2026-12-15T01:44:10Z",
       "text": "emulator fixes DUR-146 PRF-016 DUR-180, ADR-451"
     },
