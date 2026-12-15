@@ -24,7 +24,7 @@ bf661d7f8c2d15702fdc13d84990b36f7fb0939f932967a5167066b298a772cc  oblivios-platf
 a3e8a04d65f75a49f49fd80873d43adba6638632be78db2c65f9b879c25cb484  oblivios-platform/CODE_OF_CONDUCT.md
 3f1b94c11eb7370ec0865577be7befbac370cd69c372089e34eb432f1eefb7f9  oblivios-platform/CONTRIBUTING.md
 cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30  oblivios-platform/LICENSE
-025c6b95dbbc69ab44bd6f5872381103eddba26ec132c9b32b81c568970150c8  oblivios-platform/NOTICE
+1cad5d20d09bce6af6db1d6523c54cf4ff65b31da98ff660fb8e7a7dadcf86cd  oblivios-platform/NOTICE
 8a98fb495ef9f0a302b963e375ddb67bcd7c1174c85dd305c6c6b70ce8252937  oblivios-platform/README.md
 b90288c12b8181253026301f05c273a066c383f3e8fdbcef872aab607f7ca116  oblivios-platform/SECURITY.md
 4591474e9d8c86b21f94c14a24665c11b3983fa71f546eee4333a5dd65995d63  oblivios-platform/airpods/README.md
@@ -210,7 +210,7 @@ c1e31c2317d372c48d0b1ac639f0d4517858b6544aa3289cd6ec9d086221d129  oblivios-platf
 25725e9d648f1de1b5d0d6f6901071c7852939a892bff7429538f0dbc540c265  oblivios-platform/branding/boot/vendor/Android.bp
 8fd962d13759ff3da0cd08e566e96b7c74474d0fb58aec808eed39f1b75490c1  oblivios-platform/credential/duress-unlock-decoy/HISTORY.md
 0b3a6d56977aa55417bd099a735acfd8a1cdd7983683818cff4923bb90b54df5  oblivios-platform/credential/duress-unlock-decoy/README.md
-43f186cc07fd9e81ca1e0171a5a2fbdd251cc13675418a2b16b7a266e210342d  oblivios-platform/credential/duress-unlock-decoy/SOURCE.md
+2c3ca5edb89cef147f98731a55e263ee6f12ad5d63bf39433988efd3449a1157  oblivios-platform/credential/duress-unlock-decoy/SOURCE.md
 2b57614126e729bb3820d684223aa73959bf4b1a88f8f1dad6c3baa95df69565  oblivios-platform/credential/duress-unlock-decoy/patches/build-release/0001-oblivios-squash-credential_capture-enable-relocate-pe.patch
 68eb9199fcc5347b2c3e59e34b3afc4bc22becf33625b58839785db1df005e3c  oblivios-platform/credential/duress-unlock-decoy/patches/frameworks-base/0001-oblivios-the-duress-decoy-user-type-its-routing-the-.patch
 7392b8c99e957494c7a842d5a04269cc5bf26cd2bda51da4b249db02401470f7  oblivios-platform/credential/duress-unlock-decoy/patches/frameworks-base/0002-oblivios-the-duress-finger-link-the-decoy-administra.patch
@@ -295,6 +295,8 @@ d55743701ba451c4eb4e5c6323eabad18d600e2ef5a9030b2794608f58b67c39  oblivios-platf
 f7b0375b0db2e4df39b0f583c5f34eeb911283da1c9bc8de57ee42f235cd1320  oblivios-platform/credential/duress-unlock-decoy/patches/frameworks-base/0081-oblivios-the-job-store-writes-the-delay-and-the-dead.patch
 53e06073105ce586410465528a6cff0a2e51e830de4650fa834aed3f709071f9  oblivios-platform/credential/duress-unlock-decoy/patches/frameworks-base/0082-oblivios-a-client-keeps-a-message-store-for-one-user.patch
 105e20a3488bbba8f6fceb1765a71cd549d81116fc936d2da66b500f4d717682  oblivios-platform/credential/duress-unlock-decoy/patches/frameworks-base/0083-security-give-a-decoy-s-picked-apps-empty-contact-sc.patch
+50eeef3b809483722a0e0d426171cf7636f4aa3a318d4ba19dca71b07102eef5  oblivios-platform/credential/duress-unlock-decoy/patches/frameworks-base/0084-oblivios-the-restore-of-standby-buckets-persists-no-.patch
+882a34d677bcb826696aeba0f6c9f89fefba4b510430c229af980e96318eee07  oblivios-platform/credential/duress-unlock-decoy/patches/frameworks-base/0085-oblivios-the-OomAdj-passes-leave-the-freeze-of-a-qui.patch
 ea13f819d491a108c3a3eafe2568b0b1ff0b45a63e04a971288768fe6295578e  oblivios-platform/credential/duress-unlock-decoy/patches/frameworks-opt-telephony/0001-oblivios-keep-the-owner-s-messages-and-SIM-from-a-de.patch
 e75486b5c8e59dc2a4ba3ee2077a551434fb2ce83c07d6a4915f735febaa2ac3  oblivios-platform/credential/duress-unlock-decoy/patches/frameworks-opt-telephony/0002-oblivios-a-user-that-cannot-be-read-is-read-as-a-dec.patch
 8d467d7d3cbb285bd0d5d647d58c01e030d22cd779c000d349c0c3f8fad6cc7b  oblivios-platform/credential/duress-unlock-decoy/patches/packages-apps-deskclock/0001-oblivios-let-the-system-write-the-clock-s-alarms.patch
@@ -371,6 +373,7 @@ e86870d33b2b3d8d5ab32e8c5d66ba0ef4d9f7f1c76a38174697992df9a35ca2  oblivios-platf
 d0b465be7d6f1c7962d451d6a884d0fcfaf69d6c486c74013636c51d7fcf62e4  oblivios-platform/credential/duress-unlock-decoy/patches/packages-apps-settings/0068-security-date-the-decoy-s-pictures-and-unlock-its-ke.patch
 ba0fce2c528ca5777bbca60bf21eec4eb28eee6eeb1b778c140369a64bfe8505  oblivios-platform/credential/duress-unlock-decoy/patches/packages-apps-settings/0069-security-let-a-decoy-s-roll-forward-write-messages-A.patch
 0b39933ea9736508b87be69b884f83e15812e37242dce3c040281cafa34a1d60  oblivios-platform/credential/duress-unlock-decoy/patches/packages-apps-settings/0070-security-put-WRITE_SMS-back-to-its-default-after-the.patch
+8c5e1c9f19cb30657adee264220a0252e3d26a3b7a4ffb4113b00f162e4b050f  oblivios-platform/credential/duress-unlock-decoy/patches/packages-apps-settings/0071-security-keep-a-picked-app-that-has-no-versionName-i.patch
 8eb66e505cde48e7809f0ef8a3ef281c05c85fefba581abc295ae85de1efe3af  oblivios-platform/credential/duress-unlock-decoy/patches/packages-modules-appsearch/0001-oblivios-the-indexer-jobs-of-a-Duress-decoy-user-are.patch
 6ab2b6add74dc0eb0eae9f2028bcd532b63b50e71b5e9f641ea4c824b56040fc  oblivios-platform/credential/duress-unlock-decoy/patches/packages-modules-bluetooth/0001-security-show-and-connect-no-paired-device-in-a-deco.patch
 d8146a0541e3705518e02c6346a2760311459a8bd8dc320a4d30b469a141dd53  oblivios-platform/credential/duress-unlock-decoy/patches/packages-modules-bluetooth/0002-security-name-no-paired-device-in-a-decoy-s-Bluetoot.patch
@@ -2424,7 +2427,7 @@ b90288c12b8181253026301f05c273a066c383f3e8fdbcef872aab607f7ca116  oblivios-docs/
 3b1af69df0c5670388d88c527ba811f0d6708a3a6243ad8646530e121cd1d1a3  oblivios-docs/docs/architecture/site-engineering-notes.md
 7ccc6231768485ade77ace0b0e0c9c1ce5bad74e12815710fb556ad2f3a0f325  oblivios-docs/docs/devices/support-policy.md
 26ce6fab6d5899b83ed291d902f8eca40920b972f8140417c07c8e9721912d75  oblivios-docs/docs/documentation-standard.md
-60b477cb240f908dc84d275ed4a682b8085ed5d3e87e289207fcc7bcb2039020  oblivios-docs/docs/governance/decision-log.md
+df6401b922a6e9a1448943ed2a0e23410cede8075e20660854d953f9aa93a4a4  oblivios-docs/docs/governance/decision-log.md
 d9e5d17e2006365c90e702ca2c79d2e87c7a04607c4ff8fcfdf12b5d68a40a31  oblivios-docs/docs/guides/ai-questions.md
 6e6c4b5e24d3d8be44635b659c0d29a0575d86bbd53ef0e482f24c9392c693b4  oblivios-docs/docs/guides/ai.md
 9f1be4c27b2f7a22cf013d784580930ecdef00fafbef281faa3d67ac2e06d571  oblivios-docs/docs/guides/build.md
@@ -2458,7 +2461,7 @@ e277b801a406fa99ab450405da208f2950a665e771a5099b44420c8a855c879f  oblivios-docs/
 e53235c7ade089cd7e6fb177db77f2719efe8cd9b6910a338b47e5a9308b67a3  oblivios-docs/site/dev/src/components/Flow.astro
 3013dcef073bdbdc0ba3d58e6a9cb556d69dffc23c45d4826ff8a7db22351393  oblivios-docs/site/dev/src/components/Ph.astro
 7759595d7426968020616070c458a012462412fa7dc0553f71ade04e16d71972  oblivios-docs/site/dev/src/components/SubNav.astro
-17bdf5bf7f4b88c296c15a89a2ce8ce4efddc76b2eb816d24639793621a2c8fe  oblivios-docs/site/dev/src/data/changelog.json
+e383f24a6e90f8673f13f7ebc66700369f2fd243f28b6076f830bf52ad4fe7a8  oblivios-docs/site/dev/src/data/changelog.json
 4fe0a1453b45b241e564358f9df08f0b618fc8bed5caef7712b34a82758022c0  oblivios-docs/site/dev/src/layouts/DocPage.astro
 e4c199f140b6427ab90b36c20d9eaf3576a12e405c4bd42441248c8d390a4846  oblivios-docs/site/dev/src/layouts/Page.astro
 cc0a7c267c15a8804e24e936d40705a9671804dcfb0afdd162fc39a8984efe2e  oblivios-docs/site/dev/src/lib/atom.mjs

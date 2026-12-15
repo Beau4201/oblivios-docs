@@ -1,6 +1,6 @@
 {
  "manifest": "upstream-2026100600.xml",
- "retrieved": "2026-12-14",
+ "retrieved": "2026-12-15",
  "projects": {
   "branding": {
    "name": "branding",
@@ -62,6 +62,7 @@
    },
    "modified_file_headers": {
     "apex/jobscheduler/service/java/com/android/server/job/JobStore.java": "Apache-2.0",
+    "apex/jobscheduler/service/java/com/android/server/usage/AppStandbyController.java": "Apache-2.0",
     "core/api/system-current.txt": "no header",
     "core/java/android/app/ActivityManagerInternal.java": "Apache-2.0",
     "core/java/android/app/ActivityThread.java": "Apache-2.0",
@@ -205,6 +206,7 @@
     "services/tests/servicestests/src/com/android/server/pm/UserManagerServiceTest.java": "Apache-2.0",
     "services/tests/servicestests/src/com/android/server/pm/UserManagerServiceUserTypeTest.java": "Apache-2.0",
     "services/tests/servicestests/src/com/android/server/pm/UserSystemPackageInstallerTest.java": "Apache-2.0",
+    "services/tests/servicestests/src/com/android/server/usage/AppStandbyControllerTests.java": "Apache-2.0",
     "services/usage/java/com/android/server/usage/UsageStatsDatabase.java": "Apache-2.0",
     "services/usage/java/com/android/server/usage/UsageStatsIdleService.java": "Apache-2.0",
     "services/usage/java/com/android/server/usage/UsageStatsService.java": "Apache-2.0",
