@@ -737,10 +737,8 @@ the owner PIN and the two fields of the second PIN, and makes the decoy (`dumpsy
   security exception, `fffffffb` an illegal state), the second the length, then the message in UTF-16. The messages
   confirm the codes of the image: `usagestats 40` is `restoreDecoyUsage`, `usagestats 41` the sessions and `appops 63`
   the accesses.
-- The round on this image has no `image` line in `tools/docs/round-areas.tsv`, so `round-gate.py 2026112300` prints a
-  preview. Every emulator build reports `ro.build.version.incremental` `2026112300`, also the image of 2026-11-24, so a
-  line for this one makes the gate count the November results as results of this image: the emulator needs a number of
-  its own per build before the gate can judge it.
+- Every emulator build before 2026-12-15 reports `ro.build.version.incremental` `2026112300`. The `rebuilt` lines of
+  `tools/docs/round-areas.tsv` tell them apart by the date of a result.
 
 The data disk `userdata-phase-c.img` holds an empty decoy (user 10) with an owner PIN whose value was not recorded. The
 round of 2026-12-11 (the older Duress rows of the gate) ran on a fresh disk, `userdata-round-1211.img` beside it

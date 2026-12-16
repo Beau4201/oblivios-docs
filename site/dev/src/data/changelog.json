@@ -2,6 +2,10 @@
   "about": "One line for every publication of the snapshot: the time of the run (UTC) and what changed. Newest first. tools/docs/sync-site.py adds a line at every publication; the first 49 are the snapshot commits of oblivios-docs before it did.",
   "entries": [
     {
+      "t": "2026-12-16T16:19:35Z",
+      "text": "emulator rows of image 2026121501: drawer and flow rows, status corrections"
+    },
+    {
       "t": "2026-12-16T14:57:27Z",
       "text": "Private Space slice 2 patches 0003 and 0004, ADR-462, PSP rows of image 2026121501"
     },
