@@ -24,7 +24,7 @@ bf661d7f8c2d15702fdc13d84990b36f7fb0939f932967a5167066b298a772cc  oblivios-platf
 a3e8a04d65f75a49f49fd80873d43adba6638632be78db2c65f9b879c25cb484  oblivios-platform/CODE_OF_CONDUCT.md
 3f1b94c11eb7370ec0865577be7befbac370cd69c372089e34eb432f1eefb7f9  oblivios-platform/CONTRIBUTING.md
 cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30  oblivios-platform/LICENSE
-3cc02081f0a7ffceb1b8ccd0a1ba5645d55dc5bfef4dac99dcf0292f31118334  oblivios-platform/NOTICE
+a27f7740fb19e432a0f7d947f785d017035e9b277aee67ebc9f2ce06004a04e6  oblivios-platform/NOTICE
 3783bb668985476edb422c637ae064007038dac0ba57f14ab6a10fcf7f1f0352  oblivios-platform/README.md
 b90288c12b8181253026301f05c273a066c383f3e8fdbcef872aab607f7ca116  oblivios-platform/SECURITY.md
 4591474e9d8c86b21f94c14a24665c11b3983fa71f546eee4333a5dd65995d63  oblivios-platform/airpods/README.md
@@ -1204,7 +1204,9 @@ d3f56b5c4560c9e346c79e21abc934ba6dd1f92544f1f5d7d3bd6bbfa26bde89  oblivios-platf
 e172e5d5b7283073ef9d77b106f02318f5f40cb594d7fdecc13adbd44d8ab6b1  oblivios-platform/privacy/app-profiles/patches/packages-apps-settings/0001-settings-add-name-manage-delete.patch
 3354f515ab232b62ab33455965b8d0d77029e4128c9afdc8544bbb55d68bb996  oblivios-platform/privacy/app-profiles/patches/packages-apps-settings/0002-launcher-menu-starts-edit-and-delete.patch
 5622affb831f448c426c2e8c29722e0c4eac5fc1c291b12b3b9ceee8e66df299  oblivios-platform/privacy/app-profiles/patches/packages-apps-settings/0003-dutch-text-of-the-screens.patch
-713e70aeda5f9aad178d68d078b681518322553543bd44b0dc074702457df895  oblivios-platform/privacy/app-profiles/patches/packages-apps-settings/SOURCE.md
+920bca173694b31cb00ae93c2c682fbc8f3818c26aced8a32d4a8f323afc7106  oblivios-platform/privacy/app-profiles/patches/packages-apps-settings/0004-divider-at-its-default.patch
+15450761406d3369baaac9cde69f464e5cc86f5c90423563eba2fa2272779535  oblivios-platform/privacy/app-profiles/patches/packages-apps-settings/0005-expressive-switch-style-in-the-setup-theme.patch
+8675ec2cd83b856266e2284836d9cd9f569d11ff31b2b69919e30655dbf874ba  oblivios-platform/privacy/app-profiles/patches/packages-apps-settings/SOURCE.md
 ade32f26aacb971c914add663796b2d922ced8bfb086ffaf6a66877346d24651  oblivios-platform/privacy/app-profiles/patches/packages-modules-permission/0001-permission-controller-clone-checks.patch
 3387d9fa18abef0f07fd44dbb7719f17119a71a3b50aedc09b7e0f6fc71c2766  oblivios-platform/privacy/app-profiles/patches/packages-modules-permission/SOURCE.md
 4414ca01bbb9f4bca02f17bb9ec2121f7fde892eaa1d283527ecbfa9f7e196a5  oblivios-platform/privacy/app-profiles/patches/packages-providers-contactsprovider/0001-enforce-contact-scopes-block-slot-writes.patch
@@ -1366,7 +1368,7 @@ f111e6587d00535556e089693842fa8dcfb2cbc240ec833ec5c7a45408406003  oblivios-platf
 b56ac5599dc6502583b0e0803d92e0f421e03aa3c251b1eababfd7cdfae019b5  oblivios-platform/privacy/compartments-profiles/tools/typecheck-audit/typecheck-resolver-remote.sh
 52cd2804ec0a35719c84349d0015490b51246a836e9c2599ceea38aa5434a606  oblivios-platform/privacy/compartments-profiles/tools/typecheck-audit/typecheck-sensor-remote.sh
 cda60c5550196b20d4ddfe7fcd82dce87f7a674770a61dc2ef1947e5ed430157  oblivios-platform/privacy/exit/README.md
-38a6b11807efd089243809a7ee1bc4dde60e32ae07644651035ef0f8373fe7a6  oblivios-platform/privacy/exit/SOURCE.md
+a1fbc1c82aebb8e8f8eb33e03b1d5a37d48be336b0418f253d8d63106d57ec59  oblivios-platform/privacy/exit/SOURCE.md
 0f5e27d4fb5785572b2e049aee14997bb6ba13e3519bbc495f373a28b25ad658  oblivios-platform/privacy/exit/app/Android.bp
 e20d4182ea600d8dc977422d6cb59adb117925153d7025e7907c2b7ca810366d  oblivios-platform/privacy/exit/app/AndroidManifest.xml
 60f53b441d7ec364fc78d42e6fb46d18123f5a7227e6df89d3821200aa8c583b  oblivios-platform/privacy/exit/app/default-permissions-org.oblivios.exit.xml
@@ -1413,7 +1415,7 @@ ef2f3886c4c19b7618d95ee687332c2b445820b7a952ea88dda55709d172ff06  oblivios-platf
 4a478d92ce7b0c139f91c6c25058769543de931d223e4febe6b1e94b6b31941a  oblivios-platform/privacy/exit/app/res/layout/visible_activity.xml
 ded7938305b73c99df28b85f302c58313ad301f8127814afea4538bfab665287  oblivios-platform/privacy/exit/app/res/mipmap-anydpi/ic_launcher.xml
 d94c828c517fbb6e8fa4d448f549db7bdabcb92fed821dfdbb663e9a5e33bef3  oblivios-platform/privacy/exit/app/res/values/strings.xml
-13baf40986fbd64a143474b19477ae83e088a2fe8f73daf4d69edb1065465127  oblivios-platform/privacy/exit/app/res/values/themes.xml
+5a43ae37afb100a4f4073f84cef842844d463c3598d055fe5168922d0ffc8710  oblivios-platform/privacy/exit/app/res/values/themes.xml
 6b16304371238ba295b4b53669970b598bfec996e72d0a8fa5b293d2485b006d  oblivios-platform/privacy/exit/app/src/com/android/internal/compartments/CompartmentsAppPolicy.aidl
 a1bc180fbc8ed3cf8a8208db222b229714eba0c4ae63bb6f2bbaa66194a63b43  oblivios-platform/privacy/exit/app/src/com/android/internal/compartments/CompartmentsPlace.aidl
 0191ce2400e5ce3a8f5db4b95a917507053096188d0a3cd37cbeb37e47e64ed7  oblivios-platform/privacy/exit/app/src/com/android/internal/compartments/ICompartmentsPolicy.aidl
@@ -1456,7 +1458,7 @@ c4cb57f827adad4d45f7ccc47647712bca9fc1ad169f5306a65198356040194b  oblivios-platf
 1a54d56c39bb614069bedbd3b48033eea1e9460daa0ceaad28bd2745d3195395  oblivios-platform/privacy/exit/app/src/org/oblivios/exit/ProfileText.java
 151e0a1fcaee95f72868140aa63fe0cbd430f2ac088aaf3d8fe0f69721668562  oblivios-platform/privacy/exit/app/src/org/oblivios/exit/RouteApi.java
 0bc1185f39ff269f2ffb1f981e9076e443cde9cc580cc57badfbacb130b1baed  oblivios-platform/privacy/exit/app/src/org/oblivios/exit/RouteClient.java
-d492c8b17fed179840b12d05c578787b6d3229bf3349dd80aee0a7aa4d041738  oblivios-platform/privacy/exit/app/src/org/oblivios/exit/SetupPageFragment.java
+c0698459599bf9451c79a8a6f5d65f90eed0b7e3969ee0c5b52278185667b16f  oblivios-platform/privacy/exit/app/src/org/oblivios/exit/SetupPageFragment.java
 0a60a8b7a551f246bb04a56c8b1cf02195147e6399d34cb90f06773b06e756a8  oblivios-platform/privacy/exit/app/src/org/oblivios/exit/SocketConnector.java
 0199f9aa4e1572c2e52031ab7aaba660cf0eaec6e5ee611900ce2816419b9c7d  oblivios-platform/privacy/exit/app/src/org/oblivios/exit/Status.java
 86d43d885dc5a4e87edfd8b45721f3ed5508ff456a928e1e526d476a15457004  oblivios-platform/privacy/exit/app/src/org/oblivios/exit/Store.java
@@ -1492,6 +1494,8 @@ cc92550852864446d1be64c40b6d9d01eb6d0a68d8745c7d5ae2f2cb23653994  oblivios-platf
 cbccbae86196ec98bd070e7c19095e997b7192e81947757b8d5c7218feb10c66  oblivios-platform/privacy/exit/mask-company-ids.tsv
 2b8dc7016b109878ef2c9fad4c99c6a263745f1f71a5526b3f585a2495b3603c  oblivios-platform/privacy/exit/mask-denylist.txt
 aad20637acb7d8b56e087eebbc358b18e63e71ae7d2c7b669c7898d5c7b53b7b  oblivios-platform/privacy/exit/patches/build-make/0001-ship-exit-on-every-product.patch
+754dd899b580cb4bfea6c1f9c76f8c4a42156912b1c7285c559f0273d58cc4bf  oblivios-platform/privacy/exit/patches/build-make/0002-place-data-out-of-media-system.patch
+5f989e2e27e268cd7669dd95d8ff86b6425606a0456ab98700021b0de4253f38  oblivios-platform/privacy/exit/patches/device-generic-goldfish/0001-place-data-on-the-emulator-product.patch
 f711aeeb354454c03796e3fc7eafb919ef880e7d3b260a7e678586f4682f3a0a  oblivios-platform/privacy/exit/patches/packages-apps-Settings/0001-row-on-app-info-page.patch
 4a7637fbe676eae9aedd61e7e1bc777aa5562b5b8ea93785fe7d8760d26c9000  oblivios-platform/privacy/exit/patches/packages-apps-Settings/0002-row-on-network-page-found-by-search.patch
 08f1d620b182e72b2d3f9e81c2015554232bc8553c90b73767c01878d9289e09  oblivios-platform/privacy/exit/patches/packages-apps-Settings/0003-show-profile-on-info-row.patch
@@ -2486,7 +2490,7 @@ b90288c12b8181253026301f05c273a066c383f3e8fdbcef872aab607f7ca116  oblivios-docs/
 3b1af69df0c5670388d88c527ba811f0d6708a3a6243ad8646530e121cd1d1a3  oblivios-docs/docs/architecture/site-engineering-notes.md
 7ccc6231768485ade77ace0b0e0c9c1ce5bad74e12815710fb556ad2f3a0f325  oblivios-docs/docs/devices/support-policy.md
 6c875973632bb888ff10e35db6e3c43904a4870409ba0494810422e1949c8b90  oblivios-docs/docs/documentation-standard.md
-0fdc7373411230cba60115c68474903bcdd593acd43b3904c0fc746913fca9f3  oblivios-docs/docs/governance/decision-log.md
+8a399083884070e9bc53e8ffceb91e41abfd730d97f284b25f1f66c4def228aa  oblivios-docs/docs/governance/decision-log.md
 d9e5d17e2006365c90e702ca2c79d2e87c7a04607c4ff8fcfdf12b5d68a40a31  oblivios-docs/docs/guides/ai-questions.md
 6e6c4b5e24d3d8be44635b659c0d29a0575d86bbd53ef0e482f24c9392c693b4  oblivios-docs/docs/guides/ai.md
 9f1be4c27b2f7a22cf013d784580930ecdef00fafbef281faa3d67ac2e06d571  oblivios-docs/docs/guides/build.md
@@ -2520,7 +2524,7 @@ e277b801a406fa99ab450405da208f2950a665e771a5099b44420c8a855c879f  oblivios-docs/
 e53235c7ade089cd7e6fb177db77f2719efe8cd9b6910a338b47e5a9308b67a3  oblivios-docs/site/dev/src/components/Flow.astro
 3013dcef073bdbdc0ba3d58e6a9cb556d69dffc23c45d4826ff8a7db22351393  oblivios-docs/site/dev/src/components/Ph.astro
 7759595d7426968020616070c458a012462412fa7dc0553f71ade04e16d71972  oblivios-docs/site/dev/src/components/SubNav.astro
-049ab9a9bc45c8837f87e9931b0b423a5637492d8fe9033be631c9658c72c4cc  oblivios-docs/site/dev/src/data/changelog.json
+9f05b840d07bf5019f4eed3c3de8f2ed2f3178d592723ef6ad245c60c40dbbfc  oblivios-docs/site/dev/src/data/changelog.json
 4fe0a1453b45b241e564358f9df08f0b618fc8bed5caef7712b34a82758022c0  oblivios-docs/site/dev/src/layouts/DocPage.astro
 e4c199f140b6427ab90b36c20d9eaf3576a12e405c4bd42441248c8d390a4846  oblivios-docs/site/dev/src/layouts/Page.astro
 cc0a7c267c15a8804e24e936d40705a9671804dcfb0afdd162fc39a8984efe2e  oblivios-docs/site/dev/src/lib/atom.mjs
