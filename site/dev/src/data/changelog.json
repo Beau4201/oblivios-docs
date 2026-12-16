@@ -2,6 +2,14 @@
   "about": "One line for every publication of the snapshot: the time of the run (UTC) and what changed. Newest first. tools/docs/sync-site.py adds a line at every publication; the first 49 are the snapshot commits of oblivios-docs before it did.",
   "entries": [
     {
+      "t": "2026-12-16T03:45:44Z",
+      "text": "emulator round of image 2026121501: DUR, PRF, PSP results"
+    },
+    {
+      "t": "2026-12-16T03:40:57Z",
+      "text": "emulator round of image 2026121501: DUR, PRF, PSP results"
+    },
+    {
       "t": "2026-12-16T01:17:20Z",
       "text": "emulator image 2026121501, ADR-461, setup-style pages first run"
     },
