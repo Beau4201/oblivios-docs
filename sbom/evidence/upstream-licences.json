@@ -188,6 +188,8 @@
     "services/core/java/com/android/server/pm/ComputerEngine.java": "Apache-2.0",
     "services/core/java/com/android/server/pm/InstallPackageHelper.java": "Apache-2.0",
     "services/core/java/com/android/server/pm/UserManagerService.java": "Apache-2.0",
+    "services/core/java/com/android/server/pm/verify/domain/DomainVerificationLegacySettings.java": "Apache-2.0",
+    "services/core/java/com/android/server/pm/verify/domain/DomainVerificationService.java": "Apache-2.0",
     "services/core/java/com/android/server/pm/UserSystemPackageInstaller.java": "Apache-2.0",
     "services/core/java/com/android/server/pm/UserTypeFactory.java": "Apache-2.0",
     "services/core/java/com/android/server/policy/LegacyGlobalActions.java": "Apache-2.0",
