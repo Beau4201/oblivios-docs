@@ -2,6 +2,10 @@
   "about": "One line for every publication of the snapshot: the time of the run (UTC) and what changed. Newest first. tools/docs/sync-site.py adds a line at every publication; the first 49 are the snapshot commits of oblivios-docs before it did.",
   "entries": [
     {
+      "t": "2026-12-17T17:53:52Z",
+      "text": "third review of App Profiles, its fixes and the NOTICE refresh"
+    },
+    {
       "t": "2026-12-16T23:58:49Z",
       "text": "Private Space slice 4 tasks 1 to 6, NOTICE counts"
     },

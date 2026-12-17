@@ -1,6 +1,6 @@
 {
  "manifest": "upstream-2026100600.xml",
- "retrieved": "2026-12-15",
+ "retrieved": "2026-12-17",
  "projects": {
   "branding": {
    "name": "branding",
@@ -41,6 +41,7 @@
    "remote": "https://github.com/GrapheneOS/",
    "files": {},
    "modified_file_headers": {
+    "64bitonly/product/sdk_phone64_x86_64.mk": "Apache-2.0",
     "product/base_phone.mk": "Apache-2.0"
    }
   },
@@ -73,7 +74,9 @@
     "core/java/android/content/ContentProvider.java": "Apache-2.0",
     "core/java/android/content/pm/UserInfo.java": "Apache-2.0",
     "core/java/android/ext/settings/BoolSetting.java": "Apache-2.0",
+    "core/java/android/ext/settings/CrossProfileClipboardAccessSettings.java": "no header",
     "core/java/android/ext/settings/ExtSettings.java": "no header",
+    "core/java/android/ext/settings/IntSetting.java": "Apache-2.0",
     "core/java/android/net/INetdEventCallback.aidl": "Apache-2.0",
     "core/java/android/os/IUserManager.aidl": "Apache-2.0",
     "core/java/android/os/SystemProperties.java": "Apache-2.0",
@@ -81,6 +84,10 @@
     "core/java/android/os/VibratorInfo.java": "Apache-2.0",
     "core/java/android/provider/CallLog.java": "Apache-2.0",
     "core/java/android/provider/Settings.java": "Apache-2.0",
+    "core/java/android/view/AccessibilityInteractionController.java": "Apache-2.0",
+    "core/java/android/view/View.java": "Apache-2.0",
+    "core/java/android/view/ViewGroup.java": "Apache-2.0",
+    "core/java/android/widget/ToastPresenter.java": "Apache-2.0",
     "core/java/com/android/internal/app/IAppOpsService.aidl": "Apache-2.0",
     "core/java/com/android/internal/os/BatteryStatsHistory.java": "Apache-2.0",
     "core/java/com/android/internal/widget/ILockSettings.aidl": "Apache-2.0",
@@ -102,6 +109,7 @@
     "packages/PackageInstaller/src/com/android/packageinstaller/television/UninstallAlertFragment.java": "Apache-2.0",
     "packages/PackageInstaller/src/com/android/packageinstaller/v2/model/UninstallRepository.kt": "Apache-2.0",
     "packages/SettingsLib/SegmentedButtonPreference/src/com/android/settingslib/widget/SegmentedButtonPreference.kt": "Apache-2.0",
+    "packages/SettingsLib/SpaPrivileged/src/com/android/settingslib/spaprivileged/framework/common/Contexts.kt": "Apache-2.0",
     "packages/SettingsLib/src/com/android/settingslib/Utils.java": "no header",
     "packages/SettingsLib/src/com/android/settingslib/bluetooth/devicesettings/DeviceSettingContract.kt": "Apache-2.0",
     "packages/SettingsLib/src/com/android/settingslib/bluetooth/devicesettings/data/repository/DeviceSettingRepository.kt": "Apache-2.0",
@@ -130,15 +138,24 @@
     "packages/SystemUI/src/com/android/systemui/screenshot/data/repository/ProfileTypeRepositoryImpl.kt": "Apache-2.0",
     "packages/SystemUI/src/com/android/systemui/settings/UserTrackerImpl.kt": "Apache-2.0",
     "packages/SystemUI/src/com/android/systemui/statusbar/NotificationShadeDepthController.kt": "Apache-2.0",
+    "packages/SystemUI/src/com/android/systemui/statusbar/StatusBarIconView.java": "Apache-2.0",
+    "packages/SystemUI/src/com/android/systemui/statusbar/notification/collection/inflation/NotificationRowBinderImpl.java": "Apache-2.0",
     "packages/SystemUI/src/com/android/systemui/statusbar/phone/KeyguardStatusBarView.java": "Apache-2.0",
     "packages/SystemUI/src/com/android/systemui/statusbar/pipeline/wifi/data/repository/prod/WifiRepositoryImpl.kt": "Apache-2.0",
     "packages/SystemUI/src/com/android/systemui/statusbar/policy/SecurityControllerImpl.java": "Apache-2.0",
     "packages/SystemUI/src/com/android/systemui/theme/ThemeOverlayController.java": "Apache-2.0",
+    "packages/SystemUI/src/com/android/systemui/toast/ToastUI.java": "Apache-2.0",
     "packages/SystemUI/src/com/android/systemui/user/data/repository/UserIconProvider.kt": "Apache-2.0",
     "packages/SystemUI/src/com/android/systemui/user/data/repository/UserRepositoryImpl.kt": "Apache-2.0",
     "packages/SystemUI/tests/src/com/android/systemui/keyguard/KeyguardViewMediatorTest.java": "Apache-2.0",
     "packages/SystemUI/tests/utils/src/com/android/systemui/bouncer/domain/interactor/BouncerMessageInteractorKosmos.kt": "Apache-2.0",
     "services/accessibility/java/com/android/server/accessibility/AbstractAccessibilityServiceConnection.java": "Apache-2.0",
+    "services/accessibility/java/com/android/server/accessibility/AccessibilityInputFilter.java": "Apache-2.0",
+    "services/accessibility/java/com/android/server/accessibility/AccessibilityManagerService.java": "Apache-2.0",
+    "services/accessibility/java/com/android/server/accessibility/AccessibilitySecurityPolicy.java": "Apache-2.0",
+    "services/accessibility/java/com/android/server/accessibility/AccessibilityServiceConnection.java": "Apache-2.0",
+    "services/accessibility/java/com/android/server/accessibility/AccessibilityWindowManager.java": "Apache-2.0",
+    "services/accessibility/java/com/android/server/accessibility/KeyEventDispatcher.java": "Apache-2.0",
     "services/autofill/java/com/android/server/autofill/AutofillManagerServiceImpl.java": "Apache-2.0",
     "services/autofill/java/com/android/server/autofill/Session.java": "Apache-2.0",
     "services/backup/java/com/android/server/backup/UserBackupManagerService.java": "Apache-2.0",
@@ -149,9 +166,11 @@
     "services/core/java/com/android/server/TelephonyRegistry.java": "Apache-2.0",
     "services/core/java/com/android/server/accounts/AccountsDb.java": "Apache-2.0",
     "services/core/java/com/android/server/am/ActivityManagerService.java": "Apache-2.0",
+    "services/core/java/com/android/server/am/AnrHelper.java": "Apache-2.0",
     "services/core/java/com/android/server/am/AppExitInfoTracker.java": "Apache-2.0",
     "services/core/java/com/android/server/am/AppStartInfoTracker.java": "Apache-2.0",
     "services/core/java/com/android/server/am/BroadcastController.java": "Apache-2.0",
+    "services/core/java/com/android/server/am/BroadcastQueueImpl.java": "Apache-2.0",
     "services/core/java/com/android/server/am/ContentProviderHelper.java": "Apache-2.0",
     "services/core/java/com/android/server/am/ContentProviderRecord.java": "Apache-2.0",
     "services/core/java/com/android/server/am/ProcessRecord.java": "Apache-2.0",
@@ -170,6 +189,7 @@
     "services/core/java/com/android/server/display/DisplayManagerService.java": "Apache-2.0",
     "services/core/java/com/android/server/infra/AbstractPerUserSystemService.java": "Apache-2.0",
     "services/core/java/com/android/server/inputmethod/AdditionalSubtypeUtils.java": "Apache-2.0",
+    "services/core/java/com/android/server/inputmethod/InputMethodManagerService.java": "Apache-2.0",
     "services/core/java/com/android/server/location/geofence/GeofenceManager.java": "Apache-2.0",
     "services/core/java/com/android/server/location/gnss/GnssListenerMultiplexer.java": "Apache-2.0",
     "services/core/java/com/android/server/location/gnss/GnssManagerService.java": "Apache-2.0",
@@ -181,17 +201,21 @@
     "services/core/java/com/android/server/locksettings/LockSettingsStorage.java": "Apache-2.0",
     "services/core/java/com/android/server/locksettings/SoftwareRateLimiter.java": "Apache-2.0",
     "services/core/java/com/android/server/locksettings/SyntheticPasswordManager.java": "Apache-2.0",
+    "services/core/java/com/android/server/notification/ManagedServices.java": "Apache-2.0",
+    "services/core/java/com/android/server/notification/NotificationAttentionHelper.java": "Apache-2.0",
     "services/core/java/com/android/server/notification/NotificationManagerService.java": "Apache-2.0",
     "services/core/java/com/android/server/notification/ZenModeHelper.java": "Apache-2.0",
     "services/core/java/com/android/server/om/OverlayManagerService.java": "Apache-2.0",
     "services/core/java/com/android/server/om/OverlayManagerSettings.java": "Apache-2.0",
     "services/core/java/com/android/server/pm/ComputerEngine.java": "Apache-2.0",
+    "services/core/java/com/android/server/pm/DefaultCrossProfileIntentFiltersUtils.java": "Apache-2.0",
     "services/core/java/com/android/server/pm/InstallPackageHelper.java": "Apache-2.0",
+    "services/core/java/com/android/server/pm/UserJourneyLogger.java": "Apache-2.0",
     "services/core/java/com/android/server/pm/UserManagerService.java": "Apache-2.0",
-    "services/core/java/com/android/server/pm/verify/domain/DomainVerificationLegacySettings.java": "Apache-2.0",
-    "services/core/java/com/android/server/pm/verify/domain/DomainVerificationService.java": "Apache-2.0",
     "services/core/java/com/android/server/pm/UserSystemPackageInstaller.java": "Apache-2.0",
     "services/core/java/com/android/server/pm/UserTypeFactory.java": "Apache-2.0",
+    "services/core/java/com/android/server/pm/verify/domain/DomainVerificationLegacySettings.java": "Apache-2.0",
+    "services/core/java/com/android/server/pm/verify/domain/DomainVerificationService.java": "Apache-2.0",
     "services/core/java/com/android/server/policy/LegacyGlobalActions.java": "Apache-2.0",
     "services/core/java/com/android/server/policy/keyguard/KeyguardServiceDelegate.java": "no header",
     "services/core/java/com/android/server/power/stats/wakeups/CpuWakeupStats.java": "Apache-2.0",
@@ -199,9 +223,11 @@
     "services/core/java/com/android/server/vibrator/VibratorManagerService.java": "Apache-2.0",
     "services/core/java/com/android/server/wallpaper/WallpaperDataParser.java": "Apache-2.0",
     "services/core/java/com/android/server/wm/ActivityTaskManagerService.java": "Apache-2.0",
+    "services/core/java/com/android/server/wm/DragState.java": "Apache-2.0",
     "services/core/java/com/android/server/wm/RootWindowContainer.java": "Apache-2.0",
     "services/core/java/com/android/server/wm/ScreenRecordingCallbackController.java": "Apache-2.0",
     "services/core/java/com/android/server/wm/WallpaperController.java": "Apache-2.0",
+    "services/core/java/com/android/server/wm/WindowManagerInternal.java": "Apache-2.0",
     "services/core/java/com/android/server/wm/WindowManagerService.java": "Apache-2.0",
     "services/core/java/com/android/server/wm/WindowStateAnimator.java": "Apache-2.0",
     "services/core/java/com/android/server/wm/WindowToken.java": "Apache-2.0",
@@ -213,6 +239,7 @@
     "services/tests/servicestests/src/com/android/server/locksettings/LockSettingsServiceTests.java": "Apache-2.0",
     "services/tests/servicestests/src/com/android/server/locksettings/LockSettingsShellCommandTest.java": "Apache-2.0",
     "services/tests/servicestests/src/com/android/server/locksettings/SoftwareRateLimiterTest.java": "Apache-2.0",
+    "services/tests/servicestests/src/com/android/server/pm/UserJourneyLoggerTest.java": "Apache-2.0",
     "services/tests/servicestests/src/com/android/server/pm/UserManagerServiceTest.java": "Apache-2.0",
     "services/tests/servicestests/src/com/android/server/pm/UserManagerServiceUserTypeTest.java": "Apache-2.0",
     "services/tests/servicestests/src/com/android/server/pm/UserSystemPackageInstallerTest.java": "Apache-2.0",
@@ -221,6 +248,7 @@
     "services/usage/java/com/android/server/usage/UsageStatsIdleService.java": "Apache-2.0",
     "services/usage/java/com/android/server/usage/UsageStatsService.java": "Apache-2.0",
     "services/usage/java/com/android/server/usage/UserUsageStatsService.java": "Apache-2.0",
+    "telephony/common/com/android/internal/telephony/CarrierAppUtils.java": "Apache-2.0",
     "telephony/java/android/telephony/NetworkRegistrationInfo.java": "Apache-2.0",
     "telephony/java/android/telephony/ServiceState.java": "Apache-2.0",
     "telephony/java/android/telephony/TelephonyManager.java": "Apache-2.0"
@@ -344,6 +372,7 @@
     "res/values/strings_ext.xml": "no header",
     "res/xml/exploit_protection_settings.xml": "no header",
     "res/xml/network_provider_internet.xml": "Apache-2.0",
+    "res/xml/private_space_settings.xml": "Apache-2.0",
     "res/xml/safety_center_device_unlock_subpage.xml": "Apache-2.0",
     "src/com/android/settings/MainClear.java": "Apache-2.0",
     "src/com/android/settings/Utils.java": "Apache-2.0",
@@ -472,6 +501,7 @@
     "framework/java/android/bluetooth/BluetoothDevice.java": "Apache-2.0",
     "system/btif/src/bluetooth.cc": "Apache-2.0",
     "system/device/Android.bp": "Apache-2.0",
+    "system/gd/hal/snoop_logger.cc": "Apache-2.0",
     "system/include/hardware/bluetooth.h": "Apache-2.0",
     "system/stack/include/hcidefs.h": "Apache-2.0",
     "system/stack/l2cap/l2c_fcr.cc": "Apache-2.0",
@@ -507,7 +537,9 @@
    "modified_file_headers": {
     "Android.bp": "Apache-2.0",
     "res_cache.cpp": "no header",
-    "res_send.cpp": "no header"
+    "res_send.cpp": "no header",
+    "resolv_cache.h": "no header",
+    "tests/resolv_cache_unit_test.cpp": "Apache-2.0"
    }
   },
   "packages/modules/Permission": {
@@ -550,12 +582,25 @@
     "service/java/com/android/server/wifi/util/WifiPermissionsUtil.java": "Apache-2.0"
    }
   },
+  "packages/providers/CalendarProvider": {
+   "name": "platform/packages/providers/CalendarProvider",
+   "revision": "5c74ede4c4573d0843968f067f58fcecac3c4f0d",
+   "remote": "https://android.googlesource.com",
+   "files": {},
+   "modified_file_headers": {
+    "AndroidManifest.xml": "Apache-2.0"
+   }
+  },
   "packages/providers/ContactsProvider": {
    "name": "platform_packages_providers_ContactsProvider",
    "revision": "7b2672db7d5e4e1f0e446f44ad3438cf900bd1d6",
    "remote": "https://github.com/GrapheneOS/",
    "files": {},
    "modified_file_headers": {
+    "Android.bp": "Apache-2.0",
+    "AndroidManifest.xml": "no header",
+    "src/com/android/providers/contacts/CallComposerLocationProvider.java": "Apache-2.0",
+    "src/com/android/providers/contacts/CallLogProvider.java": "Apache-2.0",
     "src/com/android/providers/contacts/ContactScopesUiHelper.java": "no header",
     "src/com/android/providers/contacts/ContactsProvider2.java": "Apache-2.0",
     "src/com/android/providers/contacts/ScopedContactsProvider.java": "no header",
@@ -577,6 +622,15 @@
     "res/values/config.xml": "Apache-2.0",
     "src/com/android/providers/media/MediaProvider.java": "Apache-2.0",
     "src/com/android/providers/media/util/UserCache.java": "Apache-2.0"
+   }
+  },
+  "packages/providers/TelephonyProvider": {
+   "name": "platform_packages_providers_TelephonyProvider",
+   "revision": "9e138f68c3ad16451ce404d80117fe594ca3bcf4",
+   "remote": "https://github.com/GrapheneOS/",
+   "files": {},
+   "modified_file_headers": {
+    "AndroidManifest.xml": "Apache-2.0"
    }
   },
   "packages/services/Mms": {
@@ -666,6 +720,7 @@
    "remote": "https://github.com/GrapheneOS/",
    "files": {},
    "modified_file_headers": {
+    "KeyUtil.cpp": "Apache-2.0",
     "model/EmulatedVolume.cpp": "Apache-2.0",
     "model/EmulatedVolume.h": "Apache-2.0"
    }
