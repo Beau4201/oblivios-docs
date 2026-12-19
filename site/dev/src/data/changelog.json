@@ -2,6 +2,10 @@
   "about": "One line for every publication of the snapshot: the time of the run (UTC) and what changed. Newest first. tools/docs/sync-site.py adds a line at every publication; the first 49 are the snapshot commits of oblivios-docs before it did.",
   "entries": [
     {
+      "t": "2026-12-19T06:42:39Z",
+      "text": "Exit app pages as Settings pages written, DUR-101 cause card"
+    },
+    {
       "t": "2026-12-18T19:55:32Z",
       "text": "Private Space rows on emulator image 2026121801, owner rule against PARTIAL, device-rules notes"
     },
