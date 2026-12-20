@@ -1635,7 +1635,7 @@ ce3915ed5d05a9b5206a15af22b079e7d76baf8026a2e1abb3f67a273b456598  oblivios-platf
 c8005bcc978bf031c13dc460d4cb1af2d2a491360239b51a795b6539b30b655d  oblivios-platform/privacy/linkability/test/run-settings-test.sh
 b5c32e338aff869175a1754176b95d16c4ae897d87f3294abd73463afd088b8f  oblivios-platform/privacy/linkability/test/run-vibrator-test.sh
 8f9f5430ff85355e1eb655dea37c441898c280c4eab9fa850cd1a72b8b7d6f3f  oblivios-platform/privacy/private-space/README.md
-be4ea6b85e2068e0bf55db333783008a0be253f40bbf2cd7f39f6e89a915fa29  oblivios-platform/privacy/private-space/SOURCE.md
+09af210e5b80d8000ec4b868c9cb2b1a51e1c5953da0c50809bc7cda0e2890b9  oblivios-platform/privacy/private-space/SOURCE.md
 bd013508eadb8a13ff26b685b4186841ff2c7f5bec1ae62fff4bb201aba81ff9  oblivios-platform/privacy/private-space/patches/frameworks-base/0001-close-accounts-ce-database-on-user-stop.patch
 280d756482312a8e4760bcc3686e95295c8c61c6ab89d1d986a2a1855d69588d  oblivios-platform/privacy/private-space/patches/frameworks-base/0002-end-session-on-lock-by-default.patch
 38bfb7e888f2bf5dab18a30ed5082c00fcc5888f0a75b07f0a8425d9890a3a1d  oblivios-platform/privacy/private-space/patches/frameworks-base/0003-prune-legacy-domain-verification-on-removal.patch
@@ -1675,6 +1675,10 @@ b0d600941f0a7a34f8c1fc3a94fcb101a246893f7d5326c143cd75231eded77e  oblivios-platf
 e402bf94e97f4e4c69a8132b75c43c7ad196260decfb3f7796f7e8049cf4f400  oblivios-platform/privacy/private-space/patches/frameworks-base/0037-hide-the-withheld-tree-check-from-the-public-API.patch
 f484d3997d94556c045e64114c433711f588dc0008e4659868077293da318e03  oblivios-platform/privacy/private-space/patches/frameworks-base/0038-keep-a-private-space-listener-in-its-space.patch
 baf5026a1782c1eee8812362eac2e541425baaf1a0eef809f7d8be9cf83572f3  oblivios-platform/privacy/private-space/patches/frameworks-base/0039-stop-strictmode-reporting-a-locked-user-removal.patch
+ef3f109de57052c7d78ec43d11e98b6962fffe76e235de8b596d1f256c84d267  oblivios-platform/privacy/private-space/patches/frameworks-base/0040-tell-a-service-overlay-by-its-entry-point.patch
+716eebbe02bda0d647124ceda28d1ff7974189d1a72e9d757f3888ece2db1d64  oblivios-platform/privacy/private-space/patches/frameworks-base/0041-hide-a-private-space-in-the-profile-permission.patch
+8de791adea5352a3396e1dd5353d19b8ba7856cc6e3b405b32589e57ab72c8d4  oblivios-platform/privacy/private-space/patches/frameworks-base/0042-skip-withheld-views-in-a-focus-search.patch
+bbd0aa0ec227afaf954279deb1b7bde81602d3163539e69db9cfaa5778a6bd80  oblivios-platform/privacy/private-space/patches/frameworks-base/0043-owner-of-a-window-from-the-window-manager.patch
 4687a20ea0519d4ae7dadd767aa3859dafc38f803d3944d81596af7a15c49196  oblivios-platform/privacy/private-space/patches/packages-apps-Settings/0001-clarify-separate-lock-setup-copy.patch
 e9cbe4a03e96c8c6309c51014eae69cb8d3b404e2c811d9df280fc1d1e84c0fb  oblivios-platform/privacy/private-space/patches/packages-apps-Settings/0002-add-private-space-calls-and-sms-switch.patch
 e0a352bc7060e8fb6b01af7b9eb7b7139dff2d58388f88730b388a7ad62f508f  oblivios-platform/privacy/private-space/patches/packages-apps-Settings/0003-add-private-space-accessibility-switch.patch
@@ -1697,6 +1701,7 @@ ba01b33dedc13fbdb7dbcd8013f31f9e24c5102330f4fae39d6e7f544254f73c  oblivios-platf
 3120b97c20eb35ca6abca489b9b4a7b032eec5260293f2b022f9249c91b0811c  oblivios-platform/privacy/private-space/test/run-a11y-gate.sh
 08f74679b0dacfd742a3597670e6fb57dbc1d247f21a598815598813416d35f0  oblivios-platform/privacy/private-space/test/run-a11y-input-wiring.sh
 0a148eb0e9aead497c3d7d20e3f8edbd4e800c7889f4489bbeb970ea68888fff  oblivios-platform/privacy/private-space/test/run-a11y-wiring.sh
+d53cdfca1dfc37b50d082395c931318ea755f14c230099c0e8a9a85e7c9ee8cb  oblivios-platform/privacy/private-space/test/run-audit-2-wiring.sh
 f4ddd3e7267b739825c0055a7ff0db9b3753eacdfba7a9ade50a1f1002984f0f  oblivios-platform/privacy/private-space/test/run-audit-blockers.sh
 bba9e6b2047ff28582f6fcc3092a97a64935103e8be4217a4772768e51e73788  oblivios-platform/privacy/private-space/test/run-audit-fixes.sh
 827d2a1e81761f90ff383f19151c89690d80f81c40fcfbf260d1a713c861662f  oblivios-platform/privacy/private-space/test/run-clipboard-default.sh
@@ -2724,7 +2729,7 @@ e277b801a406fa99ab450405da208f2950a665e771a5099b44420c8a855c879f  oblivios-docs/
 e53235c7ade089cd7e6fb177db77f2719efe8cd9b6910a338b47e5a9308b67a3  oblivios-docs/site/dev/src/components/Flow.astro
 3013dcef073bdbdc0ba3d58e6a9cb556d69dffc23c45d4826ff8a7db22351393  oblivios-docs/site/dev/src/components/Ph.astro
 7759595d7426968020616070c458a012462412fa7dc0553f71ade04e16d71972  oblivios-docs/site/dev/src/components/SubNav.astro
-f7ab46e5071dc48c8318f028a01e2b566e50564566ae4984a7b3b087f74400da  oblivios-docs/site/dev/src/data/changelog.json
+612f4075798e878f49a0bb6567a7fc9f961d234e429b9b926254c16443c7121b  oblivios-docs/site/dev/src/data/changelog.json
 4fe0a1453b45b241e564358f9df08f0b618fc8bed5caef7712b34a82758022c0  oblivios-docs/site/dev/src/layouts/DocPage.astro
 e4c199f140b6427ab90b36c20d9eaf3576a12e405c4bd42441248c8d390a4846  oblivios-docs/site/dev/src/layouts/Page.astro
 cc0a7c267c15a8804e24e936d40705a9671804dcfb0afdd162fc39a8984efe2e  oblivios-docs/site/dev/src/lib/atom.mjs
