@@ -2,6 +2,10 @@
   "about": "One line for every publication of the snapshot: the time of the run (UTC) and what changed. Newest first. tools/docs/sync-site.py adds a line at every publication; the first 49 are the snapshot commits of oblivios-docs before it did.",
   "entries": [
     {
+      "t": "2026-12-20T06:44:31Z",
+      "text": "fix control measurement (ADR-487, ADR-488), Private Space audit merged"
+    },
+    {
       "t": "2026-12-20T06:15:20Z",
       "text": "PSP-014, PSP-006 and DUR-101 fixes landed, session close"
     },
