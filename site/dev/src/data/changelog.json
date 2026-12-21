@@ -2,6 +2,10 @@
   "about": "One line for every publication of the snapshot: the time of the run (UTC) and what changed. Newest first. tools/docs/sync-site.py adds a line at every publication; the first 49 are the snapshot commits of oblivios-docs before it did.",
   "entries": [
     {
+      "t": "2026-12-21T03:35:51Z",
+      "text": "self-check rebuilt, record of the Private Space fix round control test (ADR-492)"
+    },
+    {
       "t": "2026-12-20T18:29:04Z",
       "text": "gate sweep read, PS-REV-65 to PS-REV-69, ADR-491 evidence"
     },
