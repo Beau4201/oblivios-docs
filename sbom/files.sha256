@@ -24,7 +24,7 @@ bf661d7f8c2d15702fdc13d84990b36f7fb0939f932967a5167066b298a772cc  oblivios-platf
 a3e8a04d65f75a49f49fd80873d43adba6638632be78db2c65f9b879c25cb484  oblivios-platform/CODE_OF_CONDUCT.md
 3f1b94c11eb7370ec0865577be7befbac370cd69c372089e34eb432f1eefb7f9  oblivios-platform/CONTRIBUTING.md
 cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30  oblivios-platform/LICENSE
-7f6f7367b27846666677ea2494a716b457d1266908508fb3b5dbdf5acdd6259a  oblivios-platform/NOTICE
+371ab13429b822804f98f306f1a272f3fd2889df00d501c4e70524f31bf44ce0  oblivios-platform/NOTICE
 3783bb668985476edb422c637ae064007038dac0ba57f14ab6a10fcf7f1f0352  oblivios-platform/README.md
 b90288c12b8181253026301f05c273a066c383f3e8fdbcef872aab607f7ca116  oblivios-platform/SECURITY.md
 4591474e9d8c86b21f94c14a24665c11b3983fa71f546eee4333a5dd65995d63  oblivios-platform/airpods/README.md
@@ -210,7 +210,7 @@ c1e31c2317d372c48d0b1ac639f0d4517858b6544aa3289cd6ec9d086221d129  oblivios-platf
 25725e9d648f1de1b5d0d6f6901071c7852939a892bff7429538f0dbc540c265  oblivios-platform/branding/boot/vendor/Android.bp
 8fd962d13759ff3da0cd08e566e96b7c74474d0fb58aec808eed39f1b75490c1  oblivios-platform/credential/duress-unlock-decoy/HISTORY.md
 0b3a6d56977aa55417bd099a735acfd8a1cdd7983683818cff4923bb90b54df5  oblivios-platform/credential/duress-unlock-decoy/README.md
-3536ba5b2c8236f22e25136086d2fcd1ea34c7c6cbfd6b4fedea582dfda7425e  oblivios-platform/credential/duress-unlock-decoy/SOURCE.md
+994dc1956faa567fc159aa081c97083105271ce06c33e877c9bf0fba4bb5f3af  oblivios-platform/credential/duress-unlock-decoy/SOURCE.md
 2b57614126e729bb3820d684223aa73959bf4b1a88f8f1dad6c3baa95df69565  oblivios-platform/credential/duress-unlock-decoy/patches/build-release/0001-squash-credential-capture-history.patch
 68eb9199fcc5347b2c3e59e34b3afc4bc22becf33625b58839785db1df005e3c  oblivios-platform/credential/duress-unlock-decoy/patches/frameworks-base/0001-decoy-user-type-and-routing.patch
 7392b8c99e957494c7a842d5a04269cc5bf26cd2bda51da4b249db02401470f7  oblivios-platform/credential/duress-unlock-decoy/patches/frameworks-base/0002-duress-finger-link-and-decoy-admin.patch
@@ -301,6 +301,9 @@ ef6eb93b3508586e34cfb09bae3f0639df3148d9ec563594bce56a11cfc6b5b6  oblivios-platf
 d3626475aec3aef44cec50dcc57d9841365cee1f44ccd88ab5fb800bf4d1783a  oblivios-platform/credential/duress-unlock-decoy/patches/frameworks-base/0087-no-zen-etag-at-user-switch.patch
 f6396dfa0d9760a4f2f9e5b6be2d3401802abf2a5b62b8b69c055d88e5ad834a  oblivios-platform/credential/duress-unlock-decoy/patches/frameworks-base/0088-storage-service-not-frozen.patch
 3252879d3eccf517c8d4768e38f90161dda681366d9d1043c4fc0df337dbe90c  oblivios-platform/credential/duress-unlock-decoy/patches/frameworks-base/0089-no-unchanged-zen-mode-write.patch
+d212de54fd2276a868cefedc5f1a0681ae59b6320fa563724b347c568eff5ff0  oblivios-platform/credential/duress-unlock-decoy/patches/frameworks-base/0090-pass-callback-in-return-route-tests.patch
+1d59ff9dab09389c8612fafaddc1ea8ed8526aad29fa04786fd89204c1f00e00  oblivios-platform/credential/duress-unlock-decoy/patches/frameworks-base/0091-test-set-up-the-services-that-duress-calls.patch
+1672a659fa158da1b2f0eeb14335ed7ef4b50ecc98eb16e1c82f2fc2f323ff64  oblivios-platform/credential/duress-unlock-decoy/patches/frameworks-base/0092-job-store-offset-per-store.patch
 ea13f819d491a108c3a3eafe2568b0b1ff0b45a63e04a971288768fe6295578e  oblivios-platform/credential/duress-unlock-decoy/patches/frameworks-opt-telephony/0001-keep-owner-messages-and-sim-from-decoy.patch
 e75486b5c8e59dc2a4ba3ee2077a551434fb2ce83c07d6a4915f735febaa2ac3  oblivios-platform/credential/duress-unlock-decoy/patches/frameworks-opt-telephony/0002-unreadable-user-is-decoy-for-messages.patch
 8d467d7d3cbb285bd0d5d647d58c01e030d22cd779c000d349c0c3f8fad6cc7b  oblivios-platform/credential/duress-unlock-decoy/patches/packages-apps-deskclock/0001-let-system-write-clock-alarms.patch
@@ -1215,7 +1218,10 @@ c44888726c38a276e43690b7245aa9920de7a239b484d476f2b4540a6eb7b2b4  oblivios-platf
 b455208dd2abd7d88ffd3cc73f4a3c3a906a97bf255492ca1f148c77e16dffb0  oblivios-platform/privacy/app-profiles/patches/frameworks-base/0024-no-settings-component-in-a-slot.patch
 44b26acc0fc8dac87840b173ca0888abda80005239c37b6725239ad36a10a5d8  oblivios-platform/privacy/app-profiles/patches/frameworks-base/0025-slot-notification-pages-open-in-the-owner.patch
 f9b2024560b86e4c3defc35f90be83347dcdf546ee352570165d0d2eb24c62d2  oblivios-platform/privacy/app-profiles/patches/frameworks-base/0026-slot-autofill-lookup-runs-as-system.patch
-6f9700a95896ed1cfec4bdd2526048e27a617663deb34b7b6ff2c5ca09266211  oblivios-platform/privacy/app-profiles/patches/frameworks-base/SOURCE.md
+f8d9b0e67ffa8d68e9cf7481ec5ee145e4f80554dc1cbf493fc0859e2a0f5cc9  oblivios-platform/privacy/app-profiles/patches/frameworks-base/0027-test-sync-the-controller-test.patch
+4154445247cf37fe99277ce50e5e88e179272930ecce4e2a3b629f3627b610fd  oblivios-platform/privacy/app-profiles/patches/frameworks-base/0028-test-allow-settings-in-an-app-slot.patch
+ed5d3352ad7655cab382a4cf313257a5b0b151314ad5e596185bdb6c83510576  oblivios-platform/privacy/app-profiles/patches/frameworks-base/0029-test-give-the-app-slot-test-its-package-states.patch
+cdef1f32ef3519e4f9326656c33e6b578df3a295b29c9f65bcd2ed3fb947261c  oblivios-platform/privacy/app-profiles/patches/frameworks-base/SOURCE.md
 72eacc9712aff821b2b748798711325cf8ca24c56a75416624113b4d15284870  oblivios-platform/privacy/app-profiles/patches/frameworks-libs-systemui/0001-profile-badge-in-icon-loader.patch
 3d9494dda4d74d6a8c1490f22bea888abca59d11d5fc14478e4e3f6a58373ca1  oblivios-platform/privacy/app-profiles/patches/frameworks-libs-systemui/0002-harden-badge-provider-bounds-and-cache.patch
 325000b96f10182d36a387e99229dbc0981132a1a1550978fa55208997c742d8  oblivios-platform/privacy/app-profiles/patches/frameworks-libs-systemui/SOURCE.md
@@ -1635,7 +1641,7 @@ ce3915ed5d05a9b5206a15af22b079e7d76baf8026a2e1abb3f67a273b456598  oblivios-platf
 c8005bcc978bf031c13dc460d4cb1af2d2a491360239b51a795b6539b30b655d  oblivios-platform/privacy/linkability/test/run-settings-test.sh
 b5c32e338aff869175a1754176b95d16c4ae897d87f3294abd73463afd088b8f  oblivios-platform/privacy/linkability/test/run-vibrator-test.sh
 8f9f5430ff85355e1eb655dea37c441898c280c4eab9fa850cd1a72b8b7d6f3f  oblivios-platform/privacy/private-space/README.md
-b101fccc60a551b1197161d29bc81f79a23740d1365ab4ee185bbe0a40c576cd  oblivios-platform/privacy/private-space/SOURCE.md
+9a21f399958c588e9daf85b3f330c1d0e360067f213bf0205e1c85d219e263e6  oblivios-platform/privacy/private-space/SOURCE.md
 bd013508eadb8a13ff26b685b4186841ff2c7f5bec1ae62fff4bb201aba81ff9  oblivios-platform/privacy/private-space/patches/frameworks-base/0001-close-accounts-ce-database-on-user-stop.patch
 280d756482312a8e4760bcc3686e95295c8c61c6ab89d1d986a2a1855d69588d  oblivios-platform/privacy/private-space/patches/frameworks-base/0002-end-session-on-lock-by-default.patch
 38bfb7e888f2bf5dab18a30ed5082c00fcc5888f0a75b07f0a8425d9890a3a1d  oblivios-platform/privacy/private-space/patches/frameworks-base/0003-prune-legacy-domain-verification-on-removal.patch
@@ -1680,6 +1686,12 @@ ef3f109de57052c7d78ec43d11e98b6962fffe76e235de8b596d1f256c84d267  oblivios-platf
 8de791adea5352a3396e1dd5353d19b8ba7856cc6e3b405b32589e57ab72c8d4  oblivios-platform/privacy/private-space/patches/frameworks-base/0042-skip-withheld-views-in-a-focus-search.patch
 bbd0aa0ec227afaf954279deb1b7bde81602d3163539e69db9cfaa5778a6bd80  oblivios-platform/privacy/private-space/patches/frameworks-base/0043-owner-of-a-window-from-the-window-manager.patch
 618448c3ceda320cf938a370ed222dbcd30e5d9adcc21e81480a4209e7d389fb  oblivios-platform/privacy/private-space/patches/frameworks-base/0044-detach-the-overlays-of-a-closed-space.patch
+951e49d483bc3835454de5327df8d3e382105bdf25eac6e232c6837342c7222d  oblivios-platform/privacy/private-space/patches/frameworks-base/0057-test-know-the-Private-Space-gates.patch
+183cf7f0cc23a0a85c01dbf660e8598278a2e140070d1fd97a114abb30dc2c99  oblivios-platform/privacy/private-space/patches/frameworks-base/0058-test-stub-the-blocked-users-in-the-window-manager-te.patch
+0f8b4a5c16573ed17640eaa4848f3a48667a196d828a7ffc971a8ee67a1ef9b8  oblivios-platform/privacy/private-space/patches/frameworks-base/0059-permission-calls-hide-the-profile.patch
+282c16e99d1f993b6b6c2654836712219ea82e37b3159308d61bcd1e1d5a4933  oblivios-platform/privacy/private-space/patches/frameworks-base/0060-refuse-a-null-app-function-callback.patch
+98c81365dc9b0202aece0a54b776f291cdeae6797db49e70b46a56fd4ba5b124  oblivios-platform/privacy/private-space/patches/frameworks-base/0061-launcher-calls-hide-the-profile.patch
+8dceab97b347ea696cd6088c59845d1f41c1209f0dd112b473bcaf4e070eda21  oblivios-platform/privacy/private-space/patches/frameworks-base/0062-ask-for-the-other-user-first.patch
 4687a20ea0519d4ae7dadd767aa3859dafc38f803d3944d81596af7a15c49196  oblivios-platform/privacy/private-space/patches/packages-apps-Settings/0001-clarify-separate-lock-setup-copy.patch
 e9cbe4a03e96c8c6309c51014eae69cb8d3b404e2c811d9df280fc1d1e84c0fb  oblivios-platform/privacy/private-space/patches/packages-apps-Settings/0002-add-private-space-calls-and-sms-switch.patch
 e0a352bc7060e8fb6b01af7b9eb7b7139dff2d58388f88730b388a7ad62f508f  oblivios-platform/privacy/private-space/patches/packages-apps-Settings/0003-add-private-space-accessibility-switch.patch
@@ -2696,10 +2708,10 @@ b90288c12b8181253026301f05c273a066c383f3e8fdbcef872aab607f7ca116  oblivios-docs/
 395f0f19f51bf71b888ef376a38d723eb5d82a0b03a70610bc09bb214955db2b  oblivios-docs/docs/architecture/site-engineering-notes.md
 7ccc6231768485ade77ace0b0e0c9c1ce5bad74e12815710fb556ad2f3a0f325  oblivios-docs/docs/devices/support-policy.md
 4f375b61a4d349fcaaa4aec9a003e8e3a8f61bbd44b0048f24739650ba45753a  oblivios-docs/docs/documentation-standard.md
-6c429f14dfd6cb930ffa99fa271afdfa8b997620cb9e1323f8a1a134aef1a00e  oblivios-docs/docs/governance/decision-log.md
+66c5405775fa22d04d949a4602600dc85de5659f4073d1054069308acbe13d0b  oblivios-docs/docs/governance/decision-log.md
 d9e5d17e2006365c90e702ca2c79d2e87c7a04607c4ff8fcfdf12b5d68a40a31  oblivios-docs/docs/guides/ai-questions.md
 6e6c4b5e24d3d8be44635b659c0d29a0575d86bbd53ef0e482f24c9392c693b4  oblivios-docs/docs/guides/ai.md
-9f1be4c27b2f7a22cf013d784580930ecdef00fafbef281faa3d67ac2e06d571  oblivios-docs/docs/guides/build.md
+45e1214548ac2d08ff6b402ab16fb643da5b562d66d8a1fc7e4a307278ab893e  oblivios-docs/docs/guides/build.md
 1b4e4fdaa858d25f205d94a41723905cf92bde686fe245d591fa56f1e85c183b  oblivios-docs/docs/guides/start.md
 0a5565c79e7e56ddf2e5c220f28b285e06e7f316e18e9982deb9d13b9e807fe0  oblivios-docs/docs/modules/airpods-core.md
 15801dfa04581ec3f52954d6b330cb4e5c6064531c6e272149067ccb29f3628f  oblivios-docs/docs/modules/exit-daemon.md
@@ -2730,7 +2742,7 @@ e277b801a406fa99ab450405da208f2950a665e771a5099b44420c8a855c879f  oblivios-docs/
 e53235c7ade089cd7e6fb177db77f2719efe8cd9b6910a338b47e5a9308b67a3  oblivios-docs/site/dev/src/components/Flow.astro
 3013dcef073bdbdc0ba3d58e6a9cb556d69dffc23c45d4826ff8a7db22351393  oblivios-docs/site/dev/src/components/Ph.astro
 7759595d7426968020616070c458a012462412fa7dc0553f71ade04e16d71972  oblivios-docs/site/dev/src/components/SubNav.astro
-436686c0d9e4d71690eea98a883c4cf472250564c9888f89025a9ddbf95e8293  oblivios-docs/site/dev/src/data/changelog.json
+02ecaba8468d8cd3dd4d5a42bab721b96f3bc7401819010f97f78afbbf0a3b70  oblivios-docs/site/dev/src/data/changelog.json
 4fe0a1453b45b241e564358f9df08f0b618fc8bed5caef7712b34a82758022c0  oblivios-docs/site/dev/src/layouts/DocPage.astro
 e4c199f140b6427ab90b36c20d9eaf3576a12e405c4bd42441248c8d390a4846  oblivios-docs/site/dev/src/layouts/Page.astro
 cc0a7c267c15a8804e24e936d40705a9671804dcfb0afdd162fc39a8984efe2e  oblivios-docs/site/dev/src/lib/atom.mjs

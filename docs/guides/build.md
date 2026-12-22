@@ -354,6 +354,22 @@ $EMU/emulator -no-window -no-audio -no-boot-anim -no-snapshot -no-metrics -writa
 
 The first start printed `Boot completed in 24517 ms`, the second `12935 ms`. `adb devices` listed `emulator-5554 device`, `ro.build.type` was `userdebug` with `test-keys`, `getenforce` said `Enforcing`, the launcher held the focus and logcat held no `FATAL EXCEPTION`. The emulator reported `androidboot.verifiedbootstate=orange`: this is a test-key image, so nothing here tests signing or verified boot. Stop the emulator with `adb emu kill` and read that its process is gone, because a forgotten one keeps burning CPU.
 
+Platform tests run on this emulator: `tools/emulator/build-test-module.sh FrameworksServicesTests` builds the module
+(17 minutes with the image built, 2026-12-22; a further build after a change of test files is shorter), and
+`tools/emulator/run-test-classes.sh <class list> <result directory>` boots an emulator with an empty data partition of
+its own and runs the classes (the whole set of 40 that our patches touch, verified 2026-12-22).
+
+The attack walk of the Private Space (`tools/round-probe/walk.py`, usage in the file) runs on an emulator started with
+`run-emulator.sh -read-only` that has a test PIN and a space. It needs the two probes built
+(`tools/world-probe/build.sh`; `tools/round-probe/build.sh` with `TREE` and `PROBE_OUT=out-emulator`).
+
+The kept data of the emulator has no screen lock and no Private Space (read 2026-12-22); on a `-read-only` copy
+`adb shell locksettings set-pin <test PIN>` and `adb shell pm create-user --profileOf 0 --user-type
+android.os.usertype.profile.PRIVATE <name>` make both, and `state.sh` of the world probe reads the PIN from a file. A
+second emulator of the same image starts only with `-read-only` while another runs (`Another emulator instance is
+running`), so the walk takes `-port` of its own. A module build after a change of test files took 2 minutes and one
+run of `JobStoreTest` 160 s (2026-12-22).
+
 Last verified: 2026-11-24 (the build, a headless boot and a boot with a window, run on a laptop). Not tried: a boot from a second build, and any measure of a person using the window.
 
 ## Make it yours
