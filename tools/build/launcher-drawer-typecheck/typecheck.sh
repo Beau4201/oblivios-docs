@@ -24,6 +24,7 @@ for d in external/dagger2 external/javax_inject external/kotlinx.coroutines exte
 done
 for j in $(find $I/frameworks/libs/systemui -maxdepth 4 -path "*android_common/javac/*.jar" 2>/dev/null | head -30); do CP=$CP:$j; done
 CP=$CP:$I/frameworks/base/framework-minus-apex/android_common/combined/framework.jar
+CP=$CP:$I/external/guava/guava/android_common/turbine-combined/guava.jar
 CP=$CP:$I/frameworks/base/framework-minus-apex/android_common/repackaged-jarjar/javac-47/framework.jar
 for j in $(find $I/frameworks/base -maxdepth 4 -name "*multiuser*flags*lib*.jar" 2>/dev/null | head -3); do CP=$CP:$j; done
 for j in $(find $I/prebuilts/sdk/current/androidx -path "*/android_common_apex10000_p/*" \( -name "*.jar" \) \( -path "*local-combined*" -o -path "*/aar/classes.jar" \) 2>/dev/null); do CP=$CP:$j; done
@@ -39,6 +40,9 @@ $J/java -cp $K/kotlin-compiler.jar:$K/kotlin-stdlib.jar:$K/kotlin-reflect.jar:$K
 KT_EXIT=${PIPESTATUS[0]}
 $J/javac -proc:none -Xmaxerrs 1000 -d $W/out/java -cp "$W/out/kt:$CP" $S/AbstractFloatingView.java \
   $S/allapps/BaseAllAppsAdapter.java $S/allapps/AlphabeticalAppsList.java $S/allapps/AllAppsGridAdapter.java \
+  $S/util/ApiWrapper.java $S/model/data/PrivateSpaceInstallAppButtonInfo.java \
+  $S/allapps/search/DefaultAppSearchAlgorithm.java \
+  $P/packages/apps/Launcher3/dagger/src/com/android/launcher3/dagger/*.java $P/external/jsr330/src/javax/inject/*.java \
   > $JV_LOG 2>&1
 # The jars of the tree do not hold the framework flag class of one existing import in
 # AlphabeticalAppsList (android.multiuser.Flags), so its errors are expected; any other error counts.

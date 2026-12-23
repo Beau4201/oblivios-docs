@@ -25,5 +25,8 @@ public final class R {
         public static final int topic_category_social = 3; public static final int topic_category_news = 4;
         public static final int topic_category_maps = 5; public static final int topic_category_productivity = 6;
         public static final int topic_category_accessibility = 7; public static final int topic_category_other = 8; public static final int app_group_system = 9;
+        public static final int app_group_games = 10; public static final int app_group_social = 11;
+        public static final int app_group_news = 12; public static final int app_group_productivity = 13;
+        public static final int app_group_accessibility = 14; public static final int app_group_other = 15;
     }
 }
