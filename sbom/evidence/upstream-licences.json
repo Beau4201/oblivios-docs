@@ -63,6 +63,7 @@
    },
    "modified_file_headers": {
     "apex/jobscheduler/service/java/com/android/server/job/JobStore.java": "Apache-2.0",
+    "apex/jobscheduler/service/java/com/android/server/job/controllers/ContentObserverController.java": "Apache-2.0",
     "apex/jobscheduler/service/java/com/android/server/usage/AppStandbyController.java": "Apache-2.0",
     "core/api/system-current.txt": "no header",
     "core/java/android/app/ActivityManagerInternal.java": "Apache-2.0",
@@ -206,6 +207,7 @@
     "services/core/java/com/android/server/clipboard/ClipboardAccess.java": "no header",
     "services/core/java/com/android/server/clipboard/ClipboardService.java": "Apache-2.0",
     "services/core/java/com/android/server/connectivity/NetdEventListenerService.java": "Apache-2.0",
+    "services/core/java/com/android/server/content/ContentService.java": "Apache-2.0",
     "services/core/java/com/android/server/display/DisplayManagerService.java": "Apache-2.0",
     "services/core/java/com/android/server/infra/AbstractPerUserSystemService.java": "Apache-2.0",
     "services/core/java/com/android/server/inputmethod/AdditionalSubtypeUtils.java": "Apache-2.0",
@@ -331,7 +333,8 @@
    },
    "modified_file_headers": {
     "services/sensorservice/SensorDirectConnection.cpp": "Apache-2.0",
-    "services/sensorservice/SensorEventConnection.cpp": "Apache-2.0"
+    "services/sensorservice/SensorEventConnection.cpp": "Apache-2.0",
+    "services/sensorservice/SensorService.cpp": "Apache-2.0"
    }
   },
   "frameworks/opt/telephony": {

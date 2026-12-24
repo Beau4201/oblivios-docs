@@ -2,6 +2,10 @@
   "about": "One line for every publication of the snapshot: the time of the run (UTC) and what changed. Newest first. tools/docs/sync-site.py adds a line at every publication; the first 49 are the snapshot commits of oblivios-docs before it did.",
   "entries": [
     {
+      "t": "2026-12-24T21:35:28Z",
+      "text": "Compartments fix round merged and on the emulator tree, NOTICE counts and licence evidence"
+    },
+    {
       "t": "2026-12-24T19:08:52Z",
       "text": "licence evidence fetched again, NOTICE counts corrected, search index budget 3600 KB"
     },
