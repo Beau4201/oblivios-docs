@@ -1,8 +1,10 @@
 #!/bin/bash
 # SPDX-License-Identifier: Apache-2.0
 # Type-check of the app drawer change against the tree's compiled Launcher3 classes. Not a build.
-# usage: typecheck.sh <work dir that holds src/com/android/launcher3>; R.java (a shim of the resource ids)
-# sits next to this script. Run it on the build server.
+# usage: typecheck.sh <work dir that holds src/com/android/launcher3>; a taskbar file under
+# quickstep/src/com/android/launcher3/taskbar of the work dir is compiled with it, and so is a
+# quickstep SystemApiWrapper.kt, with ApiWrapper.java. R.java (a shim of the
+# resource ids) sits next to this script. Run it on the build server.
 set -u
 HERE=$(cd "$(dirname "$0")" && pwd)
 W=${1:?work dir}
@@ -29,19 +31,25 @@ CP=$CP:$I/frameworks/base/framework-minus-apex/android_common/repackaged-jarjar/
 for j in $(find $I/frameworks/base -maxdepth 4 -name "*multiuser*flags*lib*.jar" 2>/dev/null | head -3); do CP=$CP:$j; done
 for j in $(find $I/prebuilts/sdk/current/androidx -path "*/android_common_apex10000_p/*" \( -name "*.jar" \) \( -path "*local-combined*" -o -path "*/aar/classes.jar" \) 2>/dev/null); do CP=$CP:$j; done
 for j in $(find $I/frameworks/libs/systemui/iconloaderlib -path "*android_common/*" -name "*.jar" \( -path "*javac/*" -o -path "*kotlin/*" \) 2>/dev/null); do CP=$CP:$j; done
+for j in $(find $I/frameworks/base/packages/SystemUI/shared $I/frameworks/base/libs/WindowManager/Shell/shared -name "*.jar" \( -path "*android_common/javac/*" -o -path "*android_common/kotlin/*" \) 2>/dev/null); do CP=$CP:$j; done
+# a taskbar file takes hidden annotations of the framework, which the SDK jar above it lacks
+if [ -d $W/quickstep ]; then CP=$I/frameworks/base/framework-minus-apex/android_common/combined/framework.jar:$CP; fi
 S=$W/src/com/android/launcher3
 rm -rf $W/out && mkdir -p $W/out/kt $W/out/java
 KT_LOG=$W/out/kotlin.log
 JV_LOG=$W/out/javac.log
 $J/java -cp $K/kotlin-compiler.jar:$K/kotlin-stdlib.jar:$K/kotlin-reflect.jar:$K/trove4j.jar:$K/annotations-13.0.jar \
   org.jetbrains.kotlin.cli.jvm.K2JVMCompiler -no-stdlib -no-reflect -jvm-target 17 -cp "$CP" -d $W/out/kt \
-  $S/allapps/category/*.kt $HERE/R.java $S/AbstractFloatingView.java $S/allapps/BaseAllAppsAdapter.java 2>&1 \
+  $S/allapps/category/*.kt $HERE/R.java $S/AbstractFloatingView.java $S/allapps/BaseAllAppsAdapter.java \
+  $(f=$W/quickstep/src/com/android/launcher3/uioverrides/SystemApiWrapper.kt; [ -f $f ] && echo $f $S/util/ApiWrapper.java) 2>&1 \
   | grep -v "^warning:" > $KT_LOG
 KT_EXIT=${PIPESTATUS[0]}
 $J/javac -proc:none -Xmaxerrs 1000 -d $W/out/java -cp "$W/out/kt:$CP" $S/AbstractFloatingView.java \
   $S/allapps/BaseAllAppsAdapter.java $S/allapps/AlphabeticalAppsList.java $S/allapps/AllAppsGridAdapter.java \
   $S/util/ApiWrapper.java $S/model/data/PrivateSpaceInstallAppButtonInfo.java \
   $S/allapps/search/DefaultAppSearchAlgorithm.java \
+  $S/allapps/search/AppsSearchContainerLayout.java \
+  $(ls $W/quickstep/src/com/android/launcher3/taskbar/*.java 2>/dev/null) \
   $P/packages/apps/Launcher3/dagger/src/com/android/launcher3/dagger/*.java $P/external/jsr330/src/javax/inject/*.java \
   > $JV_LOG 2>&1
 # The jars of the tree do not hold the framework flag class of one existing import in

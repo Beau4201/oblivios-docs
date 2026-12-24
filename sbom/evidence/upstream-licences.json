@@ -1,6 +1,6 @@
 {
  "manifest": "upstream-2026100600.xml",
- "retrieved": "2026-12-23",
+ "retrieved": "2026-12-24",
  "projects": {
   "branding": {
    "name": "branding",
@@ -113,6 +113,7 @@
     "libs/WindowManager/Shell/src/com/android/wm/shell/bubbles/BubbleFlyoutView.java": "Apache-2.0",
     "libs/WindowManager/Shell/src/com/android/wm/shell/bubbles/BubbleOverflowContainerView.java": "Apache-2.0",
     "libs/WindowManager/Shell/src/com/android/wm/shell/bubbles/BubbleStackView.java": "Apache-2.0",
+    "packages/ExternalStorageProvider/src/com/android/externalstorage/ExternalStorageProvider.java": "Apache-2.0",
     "packages/PackageInstaller/src/com/android/packageinstaller/handheld/UninstallAlertDialogFragment.java": "Apache-2.0",
     "packages/PackageInstaller/src/com/android/packageinstaller/television/UninstallAlertFragment.java": "Apache-2.0",
     "packages/PackageInstaller/src/com/android/packageinstaller/v2/model/UninstallRepository.kt": "Apache-2.0",
@@ -208,6 +209,7 @@
     "services/core/java/com/android/server/display/DisplayManagerService.java": "Apache-2.0",
     "services/core/java/com/android/server/infra/AbstractPerUserSystemService.java": "Apache-2.0",
     "services/core/java/com/android/server/inputmethod/AdditionalSubtypeUtils.java": "Apache-2.0",
+    "services/core/java/com/android/server/inputmethod/ClientState.java": "Apache-2.0",
     "services/core/java/com/android/server/inputmethod/InputMethodManagerService.java": "Apache-2.0",
     "services/core/java/com/android/server/locales/LocaleManagerService.java": "Apache-2.0",
     "services/core/java/com/android/server/location/geofence/GeofenceManager.java": "Apache-2.0",
@@ -370,6 +372,7 @@
    "files": {},
    "modified_file_headers": {
     "AndroidManifest-common.xml": "Apache-2.0",
+    "quickstep/src/com/android/launcher3/taskbar/KeyboardQuickSwitchController.java": "Apache-2.0",
     "quickstep/src/com/android/launcher3/taskbar/KeyboardQuickSwitchTaskView.java": "Apache-2.0",
     "quickstep/src/com/android/launcher3/taskbar/TaskbarView.java": "Apache-2.0",
     "quickstep/src/com/android/launcher3/uioverrides/QuickstepLauncher.java": "Apache-2.0",
@@ -383,6 +386,8 @@
     "src/com/android/launcher3/allapps/AlphabeticalAppsList.java": "Apache-2.0",
     "src/com/android/launcher3/allapps/BaseAllAppsAdapter.java": "Apache-2.0",
     "src/com/android/launcher3/allapps/PrivateProfileManager.java": "Apache-2.0",
+    "src/com/android/launcher3/allapps/search/AppsSearchContainerLayout.java": "Apache-2.0",
+    "src/com/android/launcher3/allapps/search/DefaultAppSearchAlgorithm.java": "Apache-2.0",
     "src/com/android/launcher3/apppairs/AppPairIcon.kt": "Apache-2.0",
     "src/com/android/launcher3/graphics/IconLoader.kt": "Apache-2.0",
     "src/com/android/launcher3/icons/IconCache.kt": "Apache-2.0",
@@ -425,6 +430,7 @@
    "modified_file_headers": {
     "Android.bp": "Apache-2.0",
     "AndroidManifest.xml": "no header",
+    "res/drawable/ic_app_profile_phone.xml": "absent upstream",
     "res/values/strings.xml": "Apache-2.0",
     "res/values/strings_ext.xml": "no header",
     "res/xml/apps.xml": "Apache-2.0",
@@ -552,11 +558,13 @@
     "android/app/aidl/android/bluetooth/IBluetooth.aidl": "Apache-2.0",
     "android/app/jni/com_android_bluetooth_btservice_AdapterService.cpp": "Apache-2.0",
     "android/app/res/values/strings.xml": "Apache-2.0",
+    "android/app/src/com/android/bluetooth/a2dp/A2dpService.java": "Apache-2.0",
     "android/app/src/com/android/bluetooth/btservice/ActiveDeviceManager.java": "Apache-2.0",
     "android/app/src/com/android/bluetooth/btservice/AdapterNativeInterface.java": "Apache-2.0",
     "android/app/src/com/android/bluetooth/btservice/AdapterService.java": "Apache-2.0",
     "android/app/src/com/android/bluetooth/btservice/AdapterServiceBinder.java": "Apache-2.0",
     "android/app/src/com/android/bluetooth/btservice/RemoteDevices.java": "Apache-2.0",
+    "android/app/src/com/android/bluetooth/hfp/HeadsetService.java": "Apache-2.0",
     "android/app/src/com/android/bluetooth/le_scan/ScanBinder.kt": "Apache-2.0",
     "android/app/src/com/android/bluetooth/le_scan/ScanController.java": "Apache-2.0",
     "android/app/tests/unit/src/com/android/bluetooth/btservice/AdapterServiceBinderTest.kt": "Apache-2.0",
@@ -689,7 +697,9 @@
     "jni/MediaProviderWrapper.h": "Apache-2.0",
     "jni/include/libfuse_jni/FuseUtils.h": "Apache-2.0",
     "res/values/config.xml": "Apache-2.0",
+    "src/com/android/providers/media/MediaDocumentsProvider.java": "Apache-2.0",
     "src/com/android/providers/media/MediaProvider.java": "Apache-2.0",
+    "src/com/android/providers/media/photopicker/data/ExternalDbFacade.java": "Apache-2.0",
     "src/com/android/providers/media/util/UserCache.java": "Apache-2.0"
    }
   },
