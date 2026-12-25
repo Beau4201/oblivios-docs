@@ -462,8 +462,8 @@ so the numbers are `DUR-019` evidence with that caveat). Design and plan: `2026-
   (`cmd overlay dump --user N <overlay>`) and `dumpsys wallpaper` printed `isColorExtracted=false` for both, so whether the decoy's
   palette ever differs from the owner's is not shown yet.
 - **Module build and push, instead of an image (the owner's yes to `adb disable-verity` and module pushes, 2026-11-14).**
-  `tools/build/modbuild-lynx.sh` builds `services` and `SystemUI` in 14 minutes (400
-  steps) with the environment of the image script, detached with `nohup ... & disown`. The outputs are
+  `build-modules.sh duress services SystemUI` (`tools/build/build-modules.sh`) builds
+  both in 14 minutes (400 steps) with the environment of the image script, detached with `setsid`. The outputs are
   `out-lynx/target/product/lynx/system/framework/services.jar` and `oat/arm64/services.{art,odex,vdex}` (and the SystemUI apk with its
   `oat`). On the phone: `adb root`, `adb disable-verity` (prints `enabling overlayfs` and `Reboot the device`), `adb reboot`, `adb root`,
   `adb remount` (`Remount succeeded`), `adb push` of the jar to `/system/framework/` and of the three `oat` files to
