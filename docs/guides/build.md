@@ -539,7 +539,7 @@ Each entry is a symptom, then the cause, then the fix. All come from real incide
 | `check_current_api` fails at 99% | A rename changed the sort order of an API listing | Swap the lines in `core/api/system-current.txt`; `DISABLE_STUB_VALIDATION` is not a fix |
 | `git am` fails on `frameworks/base` | One hunk's context moved | Run it again with `-C1` |
 | `git am` stops with `unable to auto-detect email address` | The machine has no usable identity (the build host did not need one, so this was not reproduced there) | Set `GIT_COMMITTER_NAME` and `GIT_COMMITTER_EMAIL` for that one command |
-| Soong analysis eats all memory and swap | A cold tree is analysed again after new source files | Nothing else on the host; a guard that stops the build above a swap limit beats polling |
+| Soong analysis eats all memory and swap | A cold tree is analysed again after new source files | Nothing else on the host; a guard that stops the build above a swap limit beats polling; `GOGC=40` and fewer jobs (`JOBS=5` on a 15 GB laptop) before `build-emulator.sh`; a stopped build goes on from its finished steps |
 | Disk full in the middle of a build | Output directories are very large | A disk watchdog, started detached on the remote side as its own command, so a dropped link does not orphan it |
 | `rm` of extracted vendor files: `Permission denied` | The tool preserved read-only modes | `chmod -R u+w` first, then remove; no `sudo` |
 | `avbtool` fails with `ML-DSA is not supported` | The encrypted vault is not open | Open it and check the mount first |

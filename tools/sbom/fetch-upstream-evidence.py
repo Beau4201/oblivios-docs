@@ -3,6 +3,9 @@
 """Fetch the licence evidence of the upstream inputs of the SBOM (ADR-244).
 
     fetch-upstream-evidence.py MANIFEST_XML PLATFORM_DIR OUT_DIR   write upstream-licences.json and maven.json
+    fetch-upstream-evidence.py --tree AOSP MANIFEST_XML PLATFORM_DIR OUT_DIR
+                        write upstream-licences.json only, from the blobs of the checkout AOSP at the pinned
+                        revisions, with no network; a revision the checkout lacks stops the run
     fetch-upstream-evidence.py --self-test                         run the built-in check
 
 upstream-licences.json: for every upstream project that a patch of PLATFORM_DIR modifies, the licence files at the
@@ -15,7 +18,9 @@ import base64
 import datetime
 import hashlib
 import json
+import os
 import re
+import subprocess
 import sys
 import time
 import urllib.error
@@ -110,27 +115,43 @@ def raw_url(project, name):
     return f"{project['fetch'].rstrip('/')}/{project['name']}/+/{project['revision']}/{name}?format=TEXT", True
 
 
-def upstream(manifest_xml, platform, out):
+def from_tree(repo, revision, name):
+    """The blob of name at revision of the checkout repo, or None when that revision has no such file."""
+    def git(*args):
+        return subprocess.run(["git", "-C", str(repo), *args], capture_output=True, check=True,
+                              env=dict(os.environ, GIT_NO_LAZY_FETCH="1")).stdout
+    entry = git("ls-tree", revision, "--", name).split()
+    return git("cat-file", "blob", entry[2].decode()) if entry else None
+
+
+def upstream(manifest_xml, platform, out, tree=None):
     projects = common.manifest_projects(manifest_xml)
     patched = common.patched_projects(platform, projects)
     today = datetime.date.today().isoformat()
     result = {}
     for path in patched:
         p = projects[path]
+
+        def read(name, head=False):
+            url, b64 = raw_url(p, name)
+            if not tree:
+                data = get(url, b64, head)
+                time.sleep(DELAY / 2 if head else DELAY)
+                return data
+            data = from_tree(Path(tree) / path, p["revision"], name)
+            # the network read cuts a GitHub file at 4 KiB and reads a Gitiles file whole
+            return data[:4096] if data is not None and head and not b64 else data
+
         files = {}
         for name in CANDIDATES:
-            url, b64 = raw_url(p, name)
-            data = get(url, b64)
+            data = read(name)
             if data is not None:
                 files[name] = {"sha256": hashlib.sha256(data).hexdigest(), "size": len(data), "kind": classify(data)}
-            time.sleep(DELAY)
         headers = {}
         renamed = rename_sources(platform, patched[path])
         for name in modified_files(platform, patched[path]):
-            url, b64 = raw_url(p, renamed.get(name, name))
-            data = get(url, b64, head=True)
+            data = read(renamed.get(name, name), head=True)
             headers[name] = "absent upstream" if data is None else header_kind(data)
-            time.sleep(DELAY / 2)
         result[path] = {"name": p["name"], "revision": p["revision"], "remote": p["fetch"], "files": files,
                         "modified_file_headers": headers}
         print(f"  {path}: {', '.join(files) or 'no licence file'}; {len(headers)} modified files read", flush=True)
@@ -190,6 +211,17 @@ def self_test():
     assert raw_url(p, "NOTICE") == ("https://raw.githubusercontent.com/GrapheneOS/platform_x/abc/NOTICE", False)
     p = {"fetch": "https://android.googlesource.com", "name": "platform/x", "revision": "abc"}
     assert raw_url(p, "NOTICE")[1] is True
+    with tempfile.TemporaryDirectory() as d:
+        subprocess.run(["git", "init", "-q", d], check=True)
+        (Path(d) / "NOTICE").write_bytes(b"x\n")
+        subprocess.run(["git", "-C", d, "add", "NOTICE"], check=True)
+        rev = subprocess.run(["git", "-C", d, "write-tree"], check=True, capture_output=True, text=True).stdout.strip()
+        assert from_tree(d, rev, "NOTICE") == b"x\n" and from_tree(d, rev, "LICENSE") is None
+        try:
+            from_tree(d, "0" * 40, "NOTICE")
+            raise AssertionError("a missing revision must stop the run")
+        except subprocess.CalledProcessError:
+            pass
     print("self-test: OK")
 
 
@@ -201,5 +233,9 @@ if __name__ == "__main__":
         out.mkdir(parents=True, exist_ok=True)
         upstream(sys.argv[1], sys.argv[2], out)
         maven(out)
+    elif len(sys.argv) == 6 and sys.argv[1] == "--tree":
+        out = Path(sys.argv[5])
+        out.mkdir(parents=True, exist_ok=True)
+        upstream(sys.argv[3], sys.argv[4], out, tree=sys.argv[2])
     else:
         sys.exit(__doc__)
