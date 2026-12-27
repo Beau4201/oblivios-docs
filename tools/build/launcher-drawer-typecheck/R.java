@@ -28,5 +28,6 @@ public final class R {
         public static final int app_group_games = 10; public static final int app_group_social = 11;
         public static final int app_group_news = 12; public static final int app_group_productivity = 13;
         public static final int app_group_accessibility = 14; public static final int app_group_other = 15;
+        public static final int set_default_home_app = 16; public static final int derived_app_name = 17;
     }
 }

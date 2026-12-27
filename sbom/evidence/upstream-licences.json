@@ -2,6 +2,27 @@
  "manifest": "upstream-2026100600.xml",
  "retrieved": "2026-12-27",
  "projects": {
+  "art": {
+   "name": "platform_art",
+   "revision": "6a459adafb78451393b2bfb45e805934df2a3d6b",
+   "remote": "https://github.com/GrapheneOS/",
+   "files": {
+    "NOTICE": {
+     "sha256": "613c3a67424d8f9f32da434d1b98a610f98a7df6c2350c3429d9da975f0405fd",
+     "size": 10695,
+     "kind": "Apache License 2.0 text"
+    },
+    "MODULE_LICENSE_APACHE2": {
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "size": 0,
+     "kind": "empty marker file"
+    }
+   },
+   "modified_file_headers": {
+    "libartservice/service/java/com/android/server/art/DexUseManagerLocal.java": "Apache-2.0",
+    "libartservice/service/javatests/com/android/server/art/DexUseManagerTest.java": "Apache-2.0"
+   }
+  },
   "branding": {
    "name": "branding",
    "revision": "7149017888121bcba543f57b41e032a8c45fca62",
@@ -212,7 +233,12 @@
     "services/core/java/com/android/server/am/psc/OomAdjuster.java": "Apache-2.0",
     "services/core/java/com/android/server/am/psc/ProcessRecordInternal.java": "Apache-2.0",
     "services/core/java/com/android/server/app/GameManagerService.java": "Apache-2.0",
+    "services/core/java/com/android/server/appop/AppOpHistoryDbHelper.java": "Apache-2.0",
+    "services/core/java/com/android/server/appop/AppOpHistoryHelper.java": "Apache-2.0",
+    "services/core/java/com/android/server/appop/AppOpHistoryTable.java": "Apache-2.0",
     "services/core/java/com/android/server/appop/AppOpsService.java": "Apache-2.0",
+    "services/core/java/com/android/server/appop/HistoricalRegistry.java": "Apache-2.0",
+    "services/core/java/com/android/server/appop/HistoricalRegistryInterface.java": "Apache-2.0",
     "services/core/java/com/android/server/biometrics/sensors/AuthenticationClient.java": "Apache-2.0",
     "services/core/java/com/android/server/biometrics/sensors/fingerprint/FingerprintUtils.java": "Apache-2.0",
     "services/core/java/com/android/server/biometrics/sensors/fingerprint/aidl/FingerprintAuthenticationClient.java": "Apache-2.0",
@@ -256,6 +282,7 @@
     "services/core/java/com/android/server/pm/LauncherAppsService.java": "Apache-2.0",
     "services/core/java/com/android/server/pm/PackageArchiver.java": "Apache-2.0",
     "services/core/java/com/android/server/pm/PackageInstallerSession.java": "Apache-2.0",
+    "services/core/java/com/android/server/pm/PackageManagerNative.java": "Apache-2.0",
     "services/core/java/com/android/server/pm/PackageManagerService.java": "Apache-2.0",
     "services/core/java/com/android/server/pm/PackageMetrics.java": "Apache-2.0",
     "services/core/java/com/android/server/pm/ResolveIntentHelper.java": "Apache-2.0",
@@ -292,6 +319,7 @@
     "services/java/com/android/server/SystemServer.java": "Apache-2.0",
     "services/permission/java/com/android/server/permission/access/permission/PermissionService.kt": "Apache-2.0",
     "services/print/java/com/android/server/print/RemotePrintSpooler.java": "Apache-2.0",
+    "services/tests/PackageManagerServiceTests/server/src/com/android/server/pm/CrossProfileAppsServiceImplTest.java": "no header",
     "services/tests/appfunctions/src/com/android/server/appfunctions/AppFunctionManagerServiceImplTest.kt": "Apache-2.0",
     "services/tests/servicestests/src/com/android/server/accessibility/AbstractAccessibilityServiceConnectionTest.java": "Apache-2.0",
     "services/tests/servicestests/src/com/android/server/accessibility/AccessibilityInputFilterTest.java": "Apache-2.0",
@@ -299,10 +327,12 @@
     "services/tests/servicestests/src/com/android/server/accessibility/AccessibilityWindowManagerTest.java": "Apache-2.0",
     "services/tests/servicestests/src/com/android/server/accounts/AccountsDbTest.java": "Apache-2.0",
     "services/tests/servicestests/src/com/android/server/am/UserControllerTest.java": "Apache-2.0",
+    "services/tests/servicestests/src/com/android/server/appop/AppOpHistoryHelperTest.java": "Apache-2.0",
     "services/tests/servicestests/src/com/android/server/locksettings/FakeStorageManager.java": "Apache-2.0",
     "services/tests/servicestests/src/com/android/server/locksettings/LockSettingsServiceTests.java": "Apache-2.0",
     "services/tests/servicestests/src/com/android/server/locksettings/LockSettingsShellCommandTest.java": "Apache-2.0",
     "services/tests/servicestests/src/com/android/server/locksettings/SoftwareRateLimiterTest.java": "Apache-2.0",
+    "services/tests/servicestests/src/com/android/server/pm/CrossProfileAppsServiceImplTest.java": "no header",
     "services/tests/servicestests/src/com/android/server/pm/UserJourneyLoggerTest.java": "Apache-2.0",
     "services/tests/servicestests/src/com/android/server/pm/UserManagerServiceTest.java": "Apache-2.0",
     "services/tests/servicestests/src/com/android/server/pm/UserManagerServiceUserTypeTest.java": "Apache-2.0",
@@ -420,6 +450,7 @@
     "src/com/android/launcher3/model/data/PrivateSpaceInstallAppButtonInfo.java": "Apache-2.0",
     "src/com/android/launcher3/popup/SystemShortcut.java": "no header",
     "src/com/android/launcher3/util/ApiWrapper.java": "Apache-2.0",
+    "tests/multivalentTests/src/com/android/launcher3/allapps/AlphabeticalAppsListTest.java": "Apache-2.0",
     "tests/multivalentTests/src/com/android/launcher3/model/LoaderTaskTest.kt": "no header"
    }
   },
