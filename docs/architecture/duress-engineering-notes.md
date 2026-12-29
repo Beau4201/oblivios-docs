@@ -669,7 +669,7 @@ so that the `userdata-qemu.img` of earlier rounds stays). A phone attached by US
 1. `adb root`; `locksettings set-pin <test PIN>`; `adb shell am start -n com.android.settings/.security.DuressUnlockMainActivity`
    (not exported, so as root); confirm the PIN, tap "Set up Duress Unlock".
 2. The emulator's SIM reads `us` with locale `en-US`, so `DecoySetupAnswers.hasContent` is false: the page holds only
-   "Next" and the decoy is empty (ADR-413). `adb shell setprop gsm.sim.operator.iso-country nl`, `am force-stop
+   "Next" and the decoy is empty (ADR-413; the country row of ADR-546 is in no image). `adb shell setprop gsm.sim.operator.iso-country nl`, `am force-stop
    com.android.settings` and starting the page again shows the questions.
 3. The set-up pages are secure windows: `screencap` is black, the status bar too. Read them with `uiautomator dump` and
    tap the bounds it gives; the host-side screenshot of the emulator shows them (`adb -s emulator-5554 emu screenrecord

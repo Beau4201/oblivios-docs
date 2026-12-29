@@ -88,25 +88,26 @@ def header_kind(data):
     return "no header"
 
 
+def patch_texts(platform, patches):
+    return [(Path(platform) / p).read_text(encoding="utf-8", errors="replace") for p in patches]
+
+
 def modified_files(platform, patches):
     """Upstream files that a project's patches change (modified or deleted, not created by a patch)."""
+    texts = patch_texts(platform, patches)
     mod, new = set(), set()
-    for p in patches:
-        m, n, g = common.patch_effects((Path(platform) / p).read_text(encoding="utf-8", errors="replace"))
+    for text in texts:
+        m, n, g = common.patch_effects(text)
         mod |= m | g
         new |= n
-    return sorted(mod - new)
+    ren = common.renames(texts)
+    return sorted(name for name in mod - new if ren.get(name) not in new)  # a renamed file of our own is not upstream's
 
 
 def rename_sources(platform, patches):
     """{new path: path at the pinned revision} for every file that a patch renames: the file exists upstream under its
     old name, so that is where its licence header is read."""
-    ren = {}
-    for p in patches:
-        text = (Path(platform) / p).read_text(encoding="utf-8", errors="replace")
-        for old, new in re.findall(r"(?m)^rename from (\S+)\nrename to (\S+)$", text):
-            ren[new] = ren.get(old, old)
-    return ren
+    return common.renames(patch_texts(platform, patches))
 
 
 def raw_url(project, name):
@@ -207,6 +208,10 @@ def self_test():
         (Path(d) / "a.patch").write_text("diff --git a/A.java b/A.kt\nsimilarity index 51%\nrename from A.java\nrename to A.kt\n")
         (Path(d) / "b.patch").write_text("diff --git a/A.kt b/B.kt\nrename from A.kt\nrename to B.kt\n")
         assert rename_sources(d, ["a.patch", "b.patch"]) == {"A.kt": "A.java", "B.kt": "A.java"}
+        (Path(d) / "c.patch").write_text("diff --git a/O.xml b/O.xml\nnew file mode 100644\n")
+        (Path(d) / "d.patch").write_text("diff --git a/O.xml b/P.xml\nrename from O.xml\nrename to P.xml\n")
+        assert modified_files(d, ["c.patch", "d.patch"]) == []
+        assert modified_files(d, ["a.patch", "b.patch"]) == ["A.kt", "B.kt"]
     p = {"fetch": "https://github.com/GrapheneOS/", "name": "platform_x", "revision": "abc"}
     assert raw_url(p, "NOTICE") == ("https://raw.githubusercontent.com/GrapheneOS/platform_x/abc/NOTICE", False)
     p = {"fetch": "https://android.googlesource.com", "name": "platform/x", "revision": "abc"}

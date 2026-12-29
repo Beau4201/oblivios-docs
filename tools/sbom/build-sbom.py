@@ -359,7 +359,8 @@ def build(root, docs, evidence):
             mod |= m
             new |= n
             gone |= g
-        modified = sorted((mod | gone) - new)
+        ren = common.renames(plat.text(pf) for pf in patches)
+        modified = sorted(n for n in (mod | gone) - new if ren.get(n) not in new)  # as modified_files of the evidence
         heads = ev["modified_file_headers"]
         kinds = {}
         for k in heads.values():

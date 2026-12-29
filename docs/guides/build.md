@@ -400,7 +400,10 @@ You also need a server for the update files. The server of the project is not pu
 2. Check for conflicts first: per project, `git merge-tree --write-tree --name-only <old branch> <new revision>` merges the whole branch at once and lists the conflicting files.
 3. Apply your packages in author-date order on the new revision in a detached work tree and compare `HEAD^{tree}` with what the merge produced. A project that differs or does not apply is resolved in a disposable repository, the package patch is refreshed, and you check again.
 4. Create the new branch only for projects that pass. A branch that exists is never touched.
+
 5. Generate the vendor modules again, and compare them with a copy of the old ones. The adevtool pin and, when a name changed, the sort order of the API listings are the two things that break next.
+
+Since 2026-12-28 the project moves the patches in scratch repositories before the sync, and the landing script takes the tree recorded there; only a project without such a record is compared with the merge of step 3 `[verified-in-source: rebase-scratch.py, rebase-branches.sh]`.
 
 I ran the form of step 2 in a scratch clone of two projects, with an older upstream tag standing in for the new revision, because the new tag was already merged:
 

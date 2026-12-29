@@ -300,3 +300,34 @@ size budget; the labels are those of that record.
 - **Own error.** The steps for the owner at the phone came after a status report and the next-step box and were not seen; the owner asked what to do (rule in `owner-working-rules.md`, "Acting and asking").
 - **Left behind.** `/data/local/tmp/srtest.mp4` (0 bytes, a hand test of `screenrecord`) on the phone; `<build-root>/scratch/dexchk302.wJF9` (the dex dump) on the build server.
 - **State left (2026-11-23).** Phone: `lynx` `2026111501` with the `services` files of `64d5500760c3`, the `SystemUI` files of `16e2102e12f0` and the image's `Launcher3QuickStep`, in the decoy session (user 12) after duress F, grab detection mode 2, recorder stopped, protolog groups off; files in `/data/local/tmp/s18` and `flight18`. Build server: `frameworks/base` at `16e2102e12f0`, clean, no build running. Workstation: the pushed files in `modbuild-2026111501-16e2102e12f0`; rollback: the `SystemUI` files in `modbuild-2026111501-64d5500760c3/sysui` and its launcher in `l3`.
+
+## The scene container lock screen (read on 2026-12-28 for ADR-551)
+
+Read in SystemUI and `build/release` of GrapheneOS `2026121600`; nothing here is measured. The work is in the
+plan.
+
+- **Flags `[verified-in-source]`.** The release configuration is `cp4a`, which inherits `cp3a`; the old base used `cp2a`. On:
+  `scene_container`, `wakefulness_events_shared_flow` and `end_going_away_transition_on_lockscreen_shown` (`cp3a`),
+  `transition_to_bouncer_while_switching_users` (`cp4a`). `move_keyguard_going_away` has a value in `trunk_staging` only,
+  and the flag of the shell transition for the going-away in no configuration, so `keyguardGoingAway` and
+  `setLockScreenShown` are the calls that count.
+- **Timing `[verified-in-source]`.** The pad leaves in 500 ms (`FromBouncerToGoneTransition.kt`); the surface behind becomes
+  visible when the progress passes `TO_GONE_SURFACE_BEHIND_VISIBLE_THRESHOLD` (0.1), and from the lock screen as soon as the
+  device is entered. The going-away therefore starts early in the pad flight, not after it, so the stage has to have drawn
+  its first frame before its flag may be sent.
+- **The scenes do reach `handleStartKeyguardExitAnimation` `[verified-in-source]`.** The window manager starts its animation,
+  and `ExitTransition.startAnimation` calls it when `onKeyguardGoingAwayRemoteAnimationStart` returns true. Upstream returns
+  false once the device is entered. An exit that the server holds longer than the 500 ms comes after that: the mediator then
+  keeps `mShowing`, home and recents stay disabled, and the next lock runs neither `handleShow` nor the preload of the stage.
+  Commit `460fc2323` rested on the opposite claim and was repaired by `8083441c4`.
+- **Locks `[verified-in-source]`.** Sleep, the elapsed delay, lockdown and `tryLockNow` all end in `LockImmediately` of
+  `DeviceUnlockedInteractor.onLockEvent`. `handleShow` runs only when the keyguard was not showing, so it is no place to end
+  something at every lock. `tryLockNow(overrideTrustState = false)` returns before that point for a trusted device.
+- **Lockdown `[verified-in-source]`.** `requireStrongAuth(..., USER_ALL)` marks the users that `LockSettingsStrongAuth` already
+  knows, and only `userPresent` of a user clears the mark. That call clears every requirement of the user, also those of
+  secure lock device mode, so it is not made for a user in that mode.
+- **The finger `[verified-in-source]`.** A match for `USER_NULL` reaches neither `KeyguardUpdateMonitor` nor
+  `BiometricUnlockController`. What the latter does for an ordinary finger is therefore missing: the wake, the unlock mode
+  (`biometricUnlockState`, read by the choice of the scene transition and by the light reveal) and the focus of the shade.
+  `aodToGoneTransition` fades the lock screen in place; `lockscreenToGoneTransition` also moves its upper part and the
+  notifications up.

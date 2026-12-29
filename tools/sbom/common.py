@@ -5,9 +5,8 @@ import subprocess
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-# The tag whose revisions the patches apply to. provenance/2026110200.md: 2026100600 stays the baseline of the
-# running candidates until an image on 2026110200 has booted.
-BASELINE = "2026100600"
+# The tag whose revisions the patches apply to, which is not the tag of a built image (ADR-559).
+BASELINE = "2026121600"
 
 # The test classpath of both Java modules (services/NOTICE, "Third-party dependencies"): group, artifact, version.
 GRADLE_TEST_ARTIFACTS = [
@@ -90,6 +89,15 @@ def patched_projects(platform, projects):
                 raise ValueError(f"patch directory {d} of {f} names no manifest project")
             out.setdefault(keys[d], []).append(f)
     return {k: sorted(v) for k, v in sorted(out.items())}
+
+
+def renames(texts):
+    """{new path: first old path} of the renames in the patch texts of one project, given in series order."""
+    ren = {}
+    for text in texts:
+        for old, new in re.findall(r"(?m)^rename from (\S+)\nrename to (\S+)$", text):
+            ren[new] = ren.get(old, old)
+    return ren
 
 
 def patch_effects(text):
