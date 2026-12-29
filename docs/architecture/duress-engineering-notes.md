@@ -497,7 +497,8 @@ so the numbers are `DUR-019` evidence with that caveat). Design and plan: `2026-
   `-rw-rw---- u12_a163`, `privapp_data_file`, and system_server runs with `CapEff 0000001a06887c20` (no `CAP_DAC_OVERRIDE`), although
   `system_server.te` allows `app_data_file_type:file { getattr read write append map }`: SELinux allows it, DAC does not. A Boolean in a
   provider's `MatrixCursor` (`is_default` of `shape_options`) reaches the caller as the string "true"; `getInt` of it is 0. Every call
-  of system_server into the provider logs `Outgoing transactions from this process must be FLAG_ONEWAY` with a stack: a warning, the
+  of system_server into the provider can log `Outgoing transactions from this process must be FLAG_ONEWAY` with a stack (once per
+  interface, `BinderProxy.transact`; on a user build too, so it is a trace of the decoy, `REB-171`): a warning, the
   call is processed (`GridCustomizationsProvider: query: path=/icon_themed` followed in the decoy's launcher process).
 - **The theme colours of the decoy (measured 2026-11-15).** `theme_customization_overlay_packages` and `wallpaper_info.xml` (8127 bytes,
   with colour values) are equal for both users, and yet the accent overlay of the decoy is the default blue: `ThemeOverlayController`
@@ -657,8 +658,17 @@ through series 13, the design of ADR-296 and the automated security review of se
   dump`. The view tree does not tell the check icon of the finger list from the finger icon.
 - **Seen in passing [measured].** At a duress unlock `DecoyLauncherLook.readBoolean` (from `applyOwnerLookToDecoy`) logs
   `Outgoing transactions from this process must be FLAG_ONEWAY` with a stack: a blocking provider query from
-  `system_server`, a warning, not a crash; not changed. A refused duress finger no longer reports a success on the emulator tree, but
+  `system_server`, a warning, not a crash, and a trace of the decoy in the log (`REB-171`, open). A refused duress finger no longer reports a success on the emulator tree, but
   it still leaves the sensor deaf until the re-arm of the close-out section is built (`DUR-104`).
+### What the log of a duress unlock holds beside an ordinary one (2026-12-29)
+
+`[measured]` emulator `2026122601` (`userdebug`, before the move). Compare two logcat captures by tag and text, numbers
+taken out, not a list of methods: the lists of `REB-133` and `REB-153` missed traces (`REB-163`).
+
+- Only in a duress switch: lines of debuggable builds, two lines of the lock screen without the scene container, the
+  `SwitchStage` lines (`REB-172`) and the Binder warning (`REB-171`). `dumpsys user` names the decoy type (`REB-168`).
+- On `2026121600` the scene container is on, so the unlock runs through `DeviceUnlockedInteractor`: not measured.
+
 ### The decoy set-up with content on the emulator (2026-12-10)
 
 `[measured]` on the emulator image of the whole tree, started as

@@ -141,9 +141,11 @@
     "graphics/java/android/graphics/GraphicsStatsService.java": "Apache-2.0",
     "libs/WindowManager/Shell/bubbles/src/com/android/wm/shell/bubbles/BadgedImageView.java": "Apache-2.0",
     "libs/WindowManager/Shell/bubbles/src/com/android/wm/shell/bubbles/Bubble.java": "Apache-2.0",
+    "libs/WindowManager/Shell/bubbles/src/com/android/wm/shell/bubbles/BubbleExpandedView.java": "Apache-2.0",
     "libs/WindowManager/Shell/bubbles/src/com/android/wm/shell/bubbles/BubbleFlyoutView.java": "Apache-2.0",
     "libs/WindowManager/Shell/bubbles/src/com/android/wm/shell/bubbles/BubbleOverflowContainerView.java": "Apache-2.0",
     "libs/WindowManager/Shell/bubbles/src/com/android/wm/shell/bubbles/BubbleStackView.java": "Apache-2.0",
+    "libs/WindowManager/Shell/bubbles/src/com/android/wm/shell/bubbles/bar/BubbleBarExpandedView.java": "Apache-2.0",
     "libs/WindowManager/Shell/shared/src/com/android/wm/shell/shared/handles/RegionSamplingHelper.java": "Apache-2.0",
     "packages/ExternalStorageProvider/src/com/android/externalstorage/ExternalStorageProvider.java": "Apache-2.0",
     "packages/PackageInstaller/AndroidManifest.xml": "no header",
@@ -189,6 +191,7 @@
     "packages/SystemUI/multivalentTests/src/com/android/systemui/user/data/repository/UserRepositoryImplTest.kt": "Apache-2.0",
     "packages/SystemUI/res-keyguard/values/strings.xml": "Apache-2.0",
     "packages/SystemUI/src/com/android/keyguard/KeyguardSecurityContainerController.java": "Apache-2.0",
+    "packages/SystemUI/src/com/android/keyguard/KeyguardUpdateMonitor.java": "Apache-2.0",
     "packages/SystemUI/src/com/android/systemui/authentication/data/repository/AuthenticationRepository.kt": "Apache-2.0",
     "packages/SystemUI/src/com/android/systemui/authentication/domain/interactor/AuthenticationInteractor.kt": "Apache-2.0",
     "packages/SystemUI/src/com/android/systemui/authentication/shared/model/AuthenticationResultModel.kt": "Apache-2.0",
@@ -311,6 +314,7 @@
     "services/core/java/com/android/server/location/gnss/GnssListenerMultiplexer.java": "Apache-2.0",
     "services/core/java/com/android/server/location/gnss/GnssManagerService.java": "Apache-2.0",
     "services/core/java/com/android/server/location/provider/LocationProviderManager.java": "Apache-2.0",
+    "services/core/java/com/android/server/locksettings/BiometricSecondFactorAuthTokens.java": "no header",
     "services/core/java/com/android/server/locksettings/DuressPasswordHelper.java": "no header",
     "services/core/java/com/android/server/locksettings/LockSettingsInternal.java": "Apache-2.0",
     "services/core/java/com/android/server/locksettings/LockSettingsService.java": "Apache-2.0",
@@ -492,6 +496,7 @@
     "quickstep/src/com/android/launcher3/taskbar/KeyboardQuickSwitchTaskView.java": "Apache-2.0",
     "quickstep/src/com/android/launcher3/taskbar/TaskbarPopupController.java": "Apache-2.0",
     "quickstep/src/com/android/launcher3/taskbar/TaskbarView.java": "Apache-2.0",
+    "quickstep/src/com/android/launcher3/taskbar/customization/containers/TaskbarRecentsAppsIconContainer.kt": "Apache-2.0",
     "quickstep/src/com/android/launcher3/uioverrides/QuickstepLauncher.java": "Apache-2.0",
     "quickstep/src/com/android/launcher3/uioverrides/SystemApiWrapper.kt": "Apache-2.0",
     "quickstep/src/com/android/quickstep/TaskIconCache.kt": "Apache-2.0",
@@ -573,6 +578,7 @@
     "src/com/android/settings/applications/appops/AppOpsState.java": "Apache-2.0",
     "src/com/android/settings/applications/intentpicker/AppLaunchApiScreen.kt": "Apache-2.0",
     "src/com/android/settings/applications/specialaccess/deviceadmin/DeviceAdminAdd.java": "Apache-2.0",
+    "src/com/android/settings/biometrics/fingerprint/BiometricSecondFactorPinSettings.java": "no header",
     "src/com/android/settings/bluetooth/BluetoothDetailsConfigurableFragment.kt": "Apache-2.0",
     "src/com/android/settings/core/SubSettingLauncher.java": "Apache-2.0",
     "src/com/android/settings/dashboard/profileselector/ProfileSelectDialog.java": "Apache-2.0",
@@ -608,6 +614,7 @@
     "src/com/android/settings/users/UserSettings.java": "Apache-2.0",
     "src/com/android/settings/wifi/WifiUtils.java": "Apache-2.0",
     "tests/robotests/src/com/android/settings/applications/appinfo/AppInfoDashboardFragmentTest.java": "Apache-2.0",
+    "tests/robotests/src/com/android/settings/biometrics/fingerprint/BiometricSecondFactorPinSettingsTest.java": "no header",
     "tests/unit/src/com/android/settings/privatespace/PrivateSpaceFooterPreferenceControllerTest.java": "Apache-2.0"
    }
   },
@@ -925,6 +932,7 @@
    "files": {},
    "modified_file_headers": {
     "src/com/android/mms/service/DownloadRequest.java": "Apache-2.0",
+    "src/com/android/mms/service/MmsService.java": "Apache-2.0",
     "src/com/android/mms/service/SendRequest.java": "Apache-2.0"
    }
   },
