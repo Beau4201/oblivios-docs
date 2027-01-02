@@ -6,7 +6,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 # The tag whose revisions the patches apply to, which is not the tag of a built image (ADR-559).
-BASELINE = "2026121600"
+BASELINE = "2026122600"
 
 # The test classpath of both Java modules (services/NOTICE, "Third-party dependencies"): group, artifact, version.
 GRADLE_TEST_ARTIFACTS = [

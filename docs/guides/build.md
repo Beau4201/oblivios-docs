@@ -176,21 +176,21 @@ ObliviOS is not a fork of the source tree. It is a set of patch packages, and a 
 
 **How a package looks.** Each package of [oblivios-platform](https://github.com/Beau4201/oblivios-platform) has a `README.md`, a `SOURCE.md` that says which base it applies to and what each patch does, and `patches/<project>/NNNN-*.patch` files, one folder per upstream project, named after its path with `/` replaced by `-` (`frameworks-base`, `packages-apps-settings`). The package README tells you what it does and where it stands.
 
-**The order matters, and it is not per package.** Several packages patch the same project. The method that rebuilt the build branch and was checked against it takes, for one project, the patches of all packages together, sorts them by their author date and applies them in that order. So you do this once per project, not once per package. `[verified-in-source: the check script of the build host, and engineering notes of the build]`
+**The order matters, and it is not per package.** Several packages patch the same project. For one project you apply the patches of all packages together, in the order of [`patch-order.txt`](https://github.com/Beau4201/oblivios-platform/blob/main/patch-order.txt), so you do this once per project, not once per package. The same file has one `# tree <project> <hash>` line per project: after the patches, `git rev-parse 'HEAD^{tree}'` has to give that hash. The emulator patches of `privacy/exit` (`build-make`, `device-generic-goldfish`) are not part of a phone build and not part of the tree. `[verified-in-source: export-patches.py and rebase-branches.sh of the foundation repository]`
 
-**The method, per project.** `git worktree add` makes a scratch copy of the project at the pinned revision, so the synced project stays as it is, and `git am` applies the patches in that copy. This is the form I ran on the projects of the last chapter, straight after their sync, where `HEAD` is the pinned revision:
+**The method, per project.** `git worktree add` makes a scratch copy of the project at the pinned revision, so the synced project stays as it is, and `git am` applies the patches in that copy. This is the form I ran on the projects of the last chapter, straight after their sync, where `HEAD` is the pinned revision (the measurement below is from before `patch-order.txt`, with the patches in author-date order):
 
 Verified on 2026-11-20:
 
 ```
 git -C <project> worktree add --detach <scratch>/wt HEAD
-git -C <scratch>/wt am <the patches of that project, oldest author date first>
+git -C <scratch>/wt am <the patches of that project, in the order of patch-order.txt>
 git -C <scratch>/wt rev-parse 'HEAD^{tree}'
 ```
 
 `git am` applied plain in `build/release` (1 patch), `system/sepolicy` (18 patches) and `packages/apps/Settings` (19 patches), and the tree it made is the tree of the branch that the images of the build host are built from. `packages/apps/Updater` (1 patch) applied too, and its tree differs from the branch only by the update address, which is intended: the published patch holds a placeholder (see [Make it yours](build.md#make-it-yours)). In `frameworks/base` (68 patches) plain `git am` stopped on one patch, as it does on the build host, and `git am -C1` applied all 68: one hunk needs its context reduced. If `git am` stops, run `git am --abort` and run it again with `-C1` from a clean copy.
 
-`git am` did not ask for a committer identity on the build host, which has none configured. Some machines refuse without one, with `unable to auto-detect email address`; if yours does, set `GIT_COMMITTER_NAME` and `GIT_COMMITTER_EMAIL` in the environment for that command, not in a configuration file. The patch files themselves are never edited; if one does not apply, you fix it by landing a new commit and exporting again ([CONTRIBUTING](https://github.com/Beau4201/oblivios-platform/blob/main/CONTRIBUTING.md)).
+`git am` did not ask for a committer identity on the build host, which has none configured. Some machines refuse without one, with `unable to auto-detect email address`; if yours does, set `GIT_COMMITTER_NAME` and `GIT_COMMITTER_EMAIL` in the environment for that command, not in a configuration file. The patch files themselves are never edited: they are written from patch branches, and a fix is a new commit on the branch, exported again ([CONTRIBUTING](https://github.com/Beau4201/oblivios-platform/blob/main/CONTRIBUTING.md)).
 
 **What the check found.** On 2026-11-20 the published patches were applied in that way, project by project, and the tree was compared with the branch the images are built from. `git am` applied in every project tried, `frameworks/base` only with `-C1`. The tree equals the build branch in some projects and differs in others, `frameworks/base` among them even with `-C1`; which ones is listed in the [notes on the build guide](../architecture/site-engineering-notes.md). That list is what is missing from the published source. Until the packages are exported again, a build from them is not my image `[measured: 2026-11-20, fresh sync in a scratch directory, git am and tree comparison]`.
 
@@ -388,22 +388,21 @@ You also need a server for the update files. The server of the project is not pu
 
 **Your own patch package.** The rules are in [CONTRIBUTING](https://github.com/Beau4201/oblivios-platform/blob/main/CONTRIBUTING.md); these steps add what the project learned the hard way.
 
-1. Author the change in a disposable local repository that holds only the touched upstream files. Keep the branch named `baseline` at its root commit and work on a different branch, or `git format-patch` exports nothing.
-2. Land it on your build branch with `git am`, not with an edit in the tree, and never while a build runs.
-3. Export it again with `git format-patch` from the landed history. `git am` makes a different commit hash than your disposable repository did, so the hash you cite is the one you read back on the real branch.
+1. Keep your changes on one git branch per upstream project, named after the tag (`oblivios-<tag>`), in your own source tree. One commit is one patch file, named by a trailer `Patch-File: <package>/<NNNN-short-summary>`. A repair of a change is `git commit --fixup=<commit>` with its own trailer.
+2. Write the patch files with `tools/build/export-patches.py <tag>` of the project. It folds the repairs, writes `patch-order.txt` with the expected tree of each project, and refuses what would lose a patch or a message.
+3. Land the new commits on your build branch with `git format-patch` and `git am`, not with an edit in the tree, and never while a build runs.
 4. Write the `SOURCE.md`: the base, one row per patch with what it does and why it differs from upstream, how you checked it and what you did not check.
-5. Prove the package: apply it onto a fresh checkout of the base and compare the tree with your branch. An empty difference is the proof; a patch you cannot reproduce is not a package.
+5. Prove the package: apply it onto a fresh checkout of the base and compare the tree with the tree line. An empty difference is the proof; a patch you cannot reproduce is not a package.
 
 **Move to a newer upstream tag.** Do it in the order the project did, and do not touch the tree before step 3 `[verified-in-source: the rebase script of the build host and engineering notes of the build]`.
 
 1. Sync the new tag next to your branch. Every project is on a detached HEAD at the new revision.
 2. Check for conflicts first: per project, `git merge-tree --write-tree --name-only <old branch> <new revision>` merges the whole branch at once and lists the conflicting files.
-3. Apply your packages in author-date order on the new revision in a detached work tree and compare `HEAD^{tree}` with what the merge produced. A project that differs or does not apply is resolved in a disposable repository, the package patch is refreshed, and you check again.
-4. Create the new branch only for projects that pass. A branch that exists is never touched.
-
+3. Move the branch of each project onto the new revision as a new branch `oblivios-<new tag>` (`git rebase --onto <new tag> <old tag>`, with `rerere` on). The old branch is not changed. Export the patch files again.
+4. Apply them with `git am` on the new revision in a detached work tree and compare `HEAD^{tree}` with the tree line. Create the branch on your build tree only for projects that pass. A branch that exists is never touched.
 5. Generate the vendor modules again, and compare them with a copy of the old ones. The adevtool pin and, when a name changed, the sort order of the API listings are the two things that break next.
 
-Since 2026-12-28 the project moves the patches in scratch repositories before the sync, and the landing script takes the tree recorded there; only a project without such a record is compared with the merge of step 3 `[verified-in-source: rebase-scratch.py, rebase-branches.sh]`.
+Since 2027-01-02 the patch layer lives on these branches; the move to a new tag in this form has not been run yet `[assumption]`.
 
 I ran the form of step 2 in a scratch clone of two projects, with an older upstream tag standing in for the new revision, because the new tag was already merged:
 

@@ -1,10 +1,10 @@
 {
- "manifest": "upstream-2026121600.xml",
- "retrieved": "2026-12-29",
+ "manifest": "upstream-2026122600.xml",
+ "retrieved": "2026-12-31",
  "projects": {
   "art": {
    "name": "platform_art",
-   "revision": "1d09eb2d22919ace5e7cd717b265cfe100ace422",
+   "revision": "bf2e4eaed160deaa3092862ad34a1307df076e8d",
    "remote": "https://github.com/GrapheneOS/",
    "files": {
     "NOTICE": {
@@ -25,7 +25,7 @@
   },
   "branding": {
    "name": "branding",
-   "revision": "c0115f61f1fec0ae4d0a7a7b45d08845c0b8ad8e",
+   "revision": "58d13abcdd7d00bf6b919a53c74991b9c667c357",
    "remote": "https://github.com/GrapheneOS/",
    "files": {
     "LICENSE": {
@@ -40,7 +40,7 @@
   },
   "build/make": {
    "name": "platform_build",
-   "revision": "34ce5fabd674dbc3d9523ce8cd506df76ee23750",
+   "revision": "b8c4bd1fde9faddc07d1512863457729af188184",
    "remote": "https://github.com/GrapheneOS/",
    "files": {},
    "modified_file_headers": {
@@ -51,7 +51,7 @@
   },
   "build/release": {
    "name": "platform_build_release",
-   "revision": "e34069c528753cb75cf3dd6a86003b9f6215a15e",
+   "revision": "6b8b3af3e27f7c262e0cde64ae8f760a6c310f8c",
    "remote": "https://github.com/GrapheneOS/",
    "files": {},
    "modified_file_headers": {
@@ -71,7 +71,7 @@
   },
   "frameworks/base": {
    "name": "platform_frameworks_base",
-   "revision": "7bd69b2386513c122654246ce47ee84a3b73f0c0",
+   "revision": "ae5d4a1ede2aba811e2dafb77df9f39bf0d702f6",
    "remote": "https://github.com/GrapheneOS/",
    "files": {
     "NOTICE": {
@@ -223,6 +223,8 @@
     "packages/SystemUI/src/com/android/systemui/privacy/PrivacyDialogDelegateV2.kt": "Apache-2.0",
     "packages/SystemUI/src/com/android/systemui/qs/FgsManagerController.kt": "Apache-2.0",
     "packages/SystemUI/src/com/android/systemui/qs/tiles/QuickAccessWalletTile.java": "Apache-2.0",
+    "packages/SystemUI/src/com/android/systemui/scene/domain/interactor/SceneInteractor.kt": "no header",
+    "packages/SystemUI/src/com/android/systemui/scene/domain/interactor/SceneInteractorImpl.kt": "Apache-2.0",
     "packages/SystemUI/src/com/android/systemui/scene/domain/startable/KeyguardStateCallbackStartable.kt": "Apache-2.0",
     "packages/SystemUI/src/com/android/systemui/screenshot/data/repository/ProfileTypeRepositoryImpl.kt": "Apache-2.0",
     "packages/SystemUI/src/com/android/systemui/settings/UserTrackerImpl.kt": "Apache-2.0",
@@ -271,7 +273,9 @@
     "services/core/java/com/android/server/StorageManagerService.java": "Apache-2.0",
     "services/core/java/com/android/server/TelephonyRegistry.java": "Apache-2.0",
     "services/core/java/com/android/server/accounts/AccountsDb.java": "Apache-2.0",
+    "services/core/java/com/android/server/am/ActiveServices.java": "Apache-2.0",
     "services/core/java/com/android/server/am/ActivityManagerService.java": "Apache-2.0",
+    "services/core/java/com/android/server/am/ActivityManagerShellCommand.java": "Apache-2.0",
     "services/core/java/com/android/server/am/ActivityManagerStructured.java": "Apache-2.0",
     "services/core/java/com/android/server/am/AnrHelper.java": "Apache-2.0",
     "services/core/java/com/android/server/am/AppExitInfoTracker.java": "Apache-2.0",
@@ -279,16 +283,22 @@
     "services/core/java/com/android/server/am/BroadcastController.java": "Apache-2.0",
     "services/core/java/com/android/server/am/BroadcastQueueImpl.java": "Apache-2.0",
     "services/core/java/com/android/server/am/BroadcastSkipPolicy.java": "Apache-2.0",
+    "services/core/java/com/android/server/am/CachedAppOptimizer.java": "Apache-2.0",
     "services/core/java/com/android/server/am/ContentProviderHelper.java": "Apache-2.0",
     "services/core/java/com/android/server/am/ContentProviderRecord.java": "Apache-2.0",
+    "services/core/java/com/android/server/am/ProcessCachedOptimizerRecord.java": "Apache-2.0",
+    "services/core/java/com/android/server/am/ProcessErrorStateRecord.java": "Apache-2.0",
     "services/core/java/com/android/server/am/ProcessRecord.java": "Apache-2.0",
+    "services/core/java/com/android/server/am/ProcessStateDataSource.java": "Apache-2.0",
     "services/core/java/com/android/server/am/ProviderMap.java": "Apache-2.0",
     "services/core/java/com/android/server/am/StackTracesDumpHelper.java": "Apache-2.0",
     "services/core/java/com/android/server/am/UserController.java": "Apache-2.0",
     "services/core/java/com/android/server/am/UserState.java": "Apache-2.0",
+    "services/core/java/com/android/server/am/compaction/SingleCompactionStats.java": "Apache-2.0",
     "services/core/java/com/android/server/am/psc/OomAdjuster.java": "Apache-2.0",
     "services/core/java/com/android/server/am/psc/ProcessRecordInternal.java": "Apache-2.0",
     "services/core/java/com/android/server/app/GameManagerService.java": "Apache-2.0",
+    "services/core/java/com/android/server/apphibernation/AppHibernationService.java": "Apache-2.0",
     "services/core/java/com/android/server/appop/AppOpHistoryDbHelper.java": "Apache-2.0",
     "services/core/java/com/android/server/appop/AppOpHistoryHelper.java": "Apache-2.0",
     "services/core/java/com/android/server/appop/AppOpHistoryTable.java": "Apache-2.0",
@@ -335,23 +345,35 @@
     "services/core/java/com/android/server/om/OverlayManagerService.java": "Apache-2.0",
     "services/core/java/com/android/server/om/OverlayManagerSettings.java": "Apache-2.0",
     "services/core/java/com/android/server/os/NativeTombstoneManager.java": "Apache-2.0",
+    "services/core/java/com/android/server/pm/AppLockPackageHelper.java": "Apache-2.0",
+    "services/core/java/com/android/server/pm/AppsFilterImpl.java": "Apache-2.0",
+    "services/core/java/com/android/server/pm/BroadcastHelper.java": "Apache-2.0",
     "services/core/java/com/android/server/pm/ComputerEngine.java": "Apache-2.0",
     "services/core/java/com/android/server/pm/CrossProfileAppsServiceImpl.java": "Apache-2.0",
     "services/core/java/com/android/server/pm/DefaultCrossProfileIntentFiltersUtils.java": "Apache-2.0",
     "services/core/java/com/android/server/pm/DeletePackageHelper.java": "Apache-2.0",
+    "services/core/java/com/android/server/pm/DexOptHelper.java": "Apache-2.0",
     "services/core/java/com/android/server/pm/InstallPackageHelper.java": "Apache-2.0",
     "services/core/java/com/android/server/pm/LauncherAppsService.java": "Apache-2.0",
+    "services/core/java/com/android/server/pm/MovePackageHelper.java": "Apache-2.0",
     "services/core/java/com/android/server/pm/PackageArchiver.java": "Apache-2.0",
     "services/core/java/com/android/server/pm/PackageInstallerSession.java": "Apache-2.0",
     "services/core/java/com/android/server/pm/PackageManagerNative.java": "Apache-2.0",
     "services/core/java/com/android/server/pm/PackageManagerService.java": "Apache-2.0",
+    "services/core/java/com/android/server/pm/PackageManagerServiceUtils.java": "Apache-2.0",
     "services/core/java/com/android/server/pm/PackageMetrics.java": "Apache-2.0",
+    "services/core/java/com/android/server/pm/ProcessLoggingHandler.java": "Apache-2.0",
+    "services/core/java/com/android/server/pm/RegisteredAppStoreController.java": "Apache-2.0",
     "services/core/java/com/android/server/pm/ResolveIntentHelper.java": "Apache-2.0",
+    "services/core/java/com/android/server/pm/SaferIntentUtils.java": "Apache-2.0",
+    "services/core/java/com/android/server/pm/SessionMetrics.java": "Apache-2.0",
     "services/core/java/com/android/server/pm/UserJourneyLogger.java": "Apache-2.0",
     "services/core/java/com/android/server/pm/UserManagerInternal.java": "Apache-2.0",
     "services/core/java/com/android/server/pm/UserManagerService.java": "Apache-2.0",
+    "services/core/java/com/android/server/pm/UserManagerServiceShellCommand.java": "Apache-2.0",
     "services/core/java/com/android/server/pm/UserSystemPackageInstaller.java": "Apache-2.0",
     "services/core/java/com/android/server/pm/UserTypeFactory.java": "Apache-2.0",
+    "services/core/java/com/android/server/pm/permission/OneTimePermissionUserManager.java": "Apache-2.0",
     "services/core/java/com/android/server/pm/permission/PermissionManagerService.java": "Apache-2.0",
     "services/core/java/com/android/server/pm/verify/domain/DomainVerificationLegacySettings.java": "Apache-2.0",
     "services/core/java/com/android/server/pm/verify/domain/DomainVerificationService.java": "Apache-2.0",
@@ -362,6 +384,7 @@
     "services/core/java/com/android/server/power/stats/wakeups/CpuWakeupStats.java": "Apache-2.0",
     "services/core/java/com/android/server/privatecompute/PccSandboxManagerServiceImpl.java": "Apache-2.0",
     "services/core/java/com/android/server/slice/SliceManagerService.java": "Apache-2.0",
+    "services/core/java/com/android/server/stats/pull/StatsPullAtomService.java": "Apache-2.0",
     "services/core/java/com/android/server/storage/StorageSessionController.java": "Apache-2.0",
     "services/core/java/com/android/server/trust/TrustManagerService.java": "Apache-2.0",
     "services/core/java/com/android/server/vibrator/VibratorManagerService.java": "Apache-2.0",
@@ -431,7 +454,7 @@
   },
   "frameworks/native": {
    "name": "platform_frameworks_native",
-   "revision": "29ef5bb0d8a1f4448e844c8b4940764d53138d66",
+   "revision": "7c59d3601fb8edc8308e4debeea29b2038a261d1",
    "remote": "https://github.com/GrapheneOS/",
    "files": {
     "NOTICE": {
@@ -453,7 +476,7 @@
   },
   "frameworks/opt/telephony": {
    "name": "platform_frameworks_opt_telephony",
-   "revision": "3ca6e32e10e46014819e0dd60cb703accd69462c",
+   "revision": "45c0b0e6ab49a881c309f264bb1c1ba764fbd434",
    "remote": "https://github.com/GrapheneOS/",
    "files": {},
    "modified_file_headers": {
@@ -546,7 +569,7 @@
   },
   "packages/apps/Settings": {
    "name": "platform_packages_apps_Settings",
-   "revision": "6dbab284ea1c3794985050f798b09195f0cdc10e",
+   "revision": "fd89bb24ce57eac7dceb74f2bf2a9b9f8deefdc7",
    "remote": "https://github.com/GrapheneOS/",
    "files": {
     "NOTICE": {
@@ -620,7 +643,7 @@
   },
   "packages/apps/Updater": {
    "name": "platform_packages_apps_Updater",
-   "revision": "bfe6ad3f57b7bc4271244b2ab6069698b5975748",
+   "revision": "f86bb4582e505a1b6be576ca3f15dc12d5776683",
    "remote": "https://github.com/GrapheneOS/",
    "files": {
     "LICENSE": {
@@ -694,7 +717,7 @@
   },
   "packages/modules/Bluetooth": {
    "name": "platform_packages_modules_Bluetooth",
-   "revision": "5d63092a4ef9d163932a751f055192b1bf355272",
+   "revision": "e549519bdfe7bb014b02c6e1020cd3d7bd47e279",
    "remote": "https://github.com/GrapheneOS/",
    "files": {
     "NOTICE": {
@@ -723,7 +746,10 @@
     "android/app/src/com/android/bluetooth/le_scan/ScanBinder.kt": "Apache-2.0",
     "android/app/src/com/android/bluetooth/le_scan/ScanController.kt": "Apache-2.0",
     "android/app/src/com/android/bluetooth/le_scan/ScannerApp.kt": "Apache-2.0",
+    "android/app/src/com/android/bluetooth/tbs/TbsGatt.java": "Apache-2.0",
+    "android/app/src/com/android/bluetooth/tbs/TbsGeneric.java": "Apache-2.0",
     "android/app/tests/unit/src/com/android/bluetooth/btservice/AdapterServiceBinderTest.kt": "Apache-2.0",
+    "android/app/tests/unit/src/com/android/bluetooth/tbs/TbsGattTest.java": "Apache-2.0",
     "framework/api/system-current.txt": "no header",
     "framework/java/android/bluetooth/BluetoothDevice.java": "Apache-2.0",
     "service/src/BluetoothService.kt": "Apache-2.0",
@@ -773,7 +799,7 @@
   },
   "packages/modules/Permission": {
    "name": "platform_packages_modules_Permission",
-   "revision": "6b91ec8bcdad342da6d3501a99e5f53cf6d2a11b",
+   "revision": "1f4324fcb842b9b93d071e9116c133b0474f7a21",
    "remote": "https://github.com/GrapheneOS/",
    "files": {},
    "modified_file_headers": {
@@ -825,6 +851,17 @@
     "PermissionController/src/com/android/permissioncontroller/user/data/repository/v31/UserRepository.kt": "Apache-2.0"
    }
   },
+  "packages/modules/StatsD": {
+   "name": "platform_packages_modules_StatsD",
+   "revision": "f0f5008cd9d9f49a90b4b1e7f983ce74b48d041e",
+   "remote": "https://github.com/GrapheneOS/",
+   "files": {},
+   "modified_file_headers": {
+    "statsd/src/StatsService.cpp": "Apache-2.0",
+    "statsd/src/StatsService.h": "Apache-2.0",
+    "statsd/tests/StatsService_test.cpp": "Apache-2.0"
+   }
+  },
   "packages/modules/Uwb": {
    "name": "platform_packages_modules_Uwb",
    "revision": "11334e5115ffaf3987b0896af040b4005439fefe",
@@ -842,7 +879,7 @@
   },
   "packages/modules/Wifi": {
    "name": "platform_packages_modules_Wifi",
-   "revision": "1ba286ca9c4dcdb4a41fd6d34d1ea5becef18212",
+   "revision": "6e88f2a2b5bd7e820fd775bc68bda29b042a7a52",
    "remote": "https://github.com/GrapheneOS/",
    "files": {},
    "modified_file_headers": {
@@ -891,7 +928,7 @@
   },
   "packages/providers/MediaProvider": {
    "name": "platform_packages_providers_MediaProvider",
-   "revision": "4779cd0deabd45f3fd66569b727c02b084e49cbd",
+   "revision": "61eb10af778e851ff6ca7ffb0b26a54ef6c19dc3",
    "remote": "https://github.com/GrapheneOS/",
    "files": {},
    "modified_file_headers": {
@@ -952,7 +989,7 @@
   },
   "packages/services/Telephony": {
    "name": "platform_packages_services_Telephony",
-   "revision": "039db87cd169164c447c20c6b5221648f5dce732",
+   "revision": "56965d8b0a2248623884111f7991dffd88d2c9f6",
    "remote": "https://github.com/GrapheneOS/",
    "files": {},
    "modified_file_headers": {
@@ -961,7 +998,7 @@
   },
   "system/core": {
    "name": "platform_system_core",
-   "revision": "d60ff1510b60750246f34d384f7bf184a3fcb34f",
+   "revision": "7fafe794694d93bc77c3fb82eea52e3ecbb98ddc",
    "remote": "https://github.com/GrapheneOS/",
    "files": {
     "MODULE_LICENSE_APACHE2": {
@@ -1002,7 +1039,7 @@
   },
   "system/sepolicy": {
    "name": "platform_system_sepolicy",
-   "revision": "cbd0df5c9304f88e470d264a57fd6383edb13fea",
+   "revision": "50f8fa1f9bb67ad35a94b5310ed7f89f5369ffd1",
    "remote": "https://github.com/GrapheneOS/",
    "files": {
     "NOTICE": {
@@ -1046,7 +1083,7 @@
   },
   "vendor/adevtool": {
    "name": "adevtool",
-   "revision": "5ca02eea130cf43eb0f62e92a60b53ef47e82f88",
+   "revision": "cc158375c02c3744c96c0828cd8252051bbf90c4",
    "remote": "https://github.com/GrapheneOS/",
    "files": {
     "LICENSE": {
