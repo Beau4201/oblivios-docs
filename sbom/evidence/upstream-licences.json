@@ -1,6 +1,6 @@
 {
  "manifest": "upstream-2026122600.xml",
- "retrieved": "2026-12-31",
+ "retrieved": "2027-01-02",
  "projects": {
   "art": {
    "name": "platform_art",
@@ -134,6 +134,7 @@
     "core/res/res/values/config_ext.xml": "no header",
     "core/res/res/values/strings.xml": "Apache-2.0",
     "core/res/res/values/symbols.xml": "Apache-2.0",
+    "core/tests/vibrator/src/android/os/VibratorInfoTest.java": "Apache-2.0",
     "data/etc/com.android.launcher3.xml": "Apache-2.0",
     "data/etc/com.android.settings.xml": "Apache-2.0",
     "data/etc/com.android.systemui.xml": "Apache-2.0",
@@ -146,7 +147,6 @@
     "libs/WindowManager/Shell/bubbles/src/com/android/wm/shell/bubbles/BubbleOverflowContainerView.java": "Apache-2.0",
     "libs/WindowManager/Shell/bubbles/src/com/android/wm/shell/bubbles/BubbleStackView.java": "Apache-2.0",
     "libs/WindowManager/Shell/bubbles/src/com/android/wm/shell/bubbles/bar/BubbleBarExpandedView.java": "Apache-2.0",
-    "libs/WindowManager/Shell/shared/src/com/android/wm/shell/shared/handles/RegionSamplingHelper.java": "Apache-2.0",
     "packages/ExternalStorageProvider/src/com/android/externalstorage/ExternalStorageProvider.java": "Apache-2.0",
     "packages/PackageInstaller/AndroidManifest.xml": "no header",
     "packages/PackageInstaller/src/com/android/packageinstaller/handheld/UninstallAlertDialogFragment.java": "Apache-2.0",
@@ -192,6 +192,7 @@
     "packages/SystemUI/res-keyguard/values/strings.xml": "Apache-2.0",
     "packages/SystemUI/src/com/android/keyguard/KeyguardSecurityContainerController.java": "Apache-2.0",
     "packages/SystemUI/src/com/android/keyguard/KeyguardUpdateMonitor.java": "Apache-2.0",
+    "packages/SystemUI/src/com/android/keyguard/KeyguardUpdateMonitorCallback.java": "Apache-2.0",
     "packages/SystemUI/src/com/android/systemui/authentication/data/repository/AuthenticationRepository.kt": "Apache-2.0",
     "packages/SystemUI/src/com/android/systemui/authentication/domain/interactor/AuthenticationInteractor.kt": "Apache-2.0",
     "packages/SystemUI/src/com/android/systemui/authentication/shared/model/AuthenticationResultModel.kt": "Apache-2.0",
@@ -199,6 +200,7 @@
     "packages/SystemUI/src/com/android/systemui/bouncer/shared/model/BouncerMessageStrings.kt": "Apache-2.0",
     "packages/SystemUI/src/com/android/systemui/deviceentry/DeviceEntryUserPresentStartable.kt": "Apache-2.0",
     "packages/SystemUI/src/com/android/systemui/deviceentry/domain/interactor/BiometricSecondFactorInteractor.kt": "no header",
+    "packages/SystemUI/src/com/android/systemui/deviceentry/domain/interactor/DeviceEntryHapticsInteractor.kt": "Apache-2.0",
     "packages/SystemUI/src/com/android/systemui/deviceentry/domain/interactor/DeviceEntryInteractor.kt": "Apache-2.0",
     "packages/SystemUI/src/com/android/systemui/deviceentry/domain/interactor/DeviceUnlockedInteractor.kt": "Apache-2.0",
     "packages/SystemUI/src/com/android/systemui/globalactions/GlobalActionsDialogLite.java": "Apache-2.0",
@@ -343,6 +345,7 @@
     "services/core/java/com/android/server/notification/NotificationManagerService.java": "Apache-2.0",
     "services/core/java/com/android/server/notification/SnoozeHelper.java": "Apache-2.0",
     "services/core/java/com/android/server/om/OverlayManagerService.java": "Apache-2.0",
+    "services/core/java/com/android/server/om/OverlayManagerServiceImpl.java": "Apache-2.0",
     "services/core/java/com/android/server/om/OverlayManagerSettings.java": "Apache-2.0",
     "services/core/java/com/android/server/os/NativeTombstoneManager.java": "Apache-2.0",
     "services/core/java/com/android/server/pm/AppLockPackageHelper.java": "Apache-2.0",
@@ -353,6 +356,8 @@
     "services/core/java/com/android/server/pm/DefaultCrossProfileIntentFiltersUtils.java": "Apache-2.0",
     "services/core/java/com/android/server/pm/DeletePackageHelper.java": "Apache-2.0",
     "services/core/java/com/android/server/pm/DexOptHelper.java": "Apache-2.0",
+    "services/core/java/com/android/server/pm/GosPackageStatePermissions.java": "no header",
+    "services/core/java/com/android/server/pm/GosPackageStatePmHooks.java": "no header",
     "services/core/java/com/android/server/pm/InstallPackageHelper.java": "Apache-2.0",
     "services/core/java/com/android/server/pm/LauncherAppsService.java": "Apache-2.0",
     "services/core/java/com/android/server/pm/MovePackageHelper.java": "Apache-2.0",
@@ -383,7 +388,6 @@
     "services/core/java/com/android/server/policy/keyguard/KeyguardServiceDelegate.java": "no header",
     "services/core/java/com/android/server/power/stats/wakeups/CpuWakeupStats.java": "Apache-2.0",
     "services/core/java/com/android/server/privatecompute/PccSandboxManagerServiceImpl.java": "Apache-2.0",
-    "services/core/java/com/android/server/slice/SliceManagerService.java": "Apache-2.0",
     "services/core/java/com/android/server/stats/pull/StatsPullAtomService.java": "Apache-2.0",
     "services/core/java/com/android/server/storage/StorageSessionController.java": "Apache-2.0",
     "services/core/java/com/android/server/trust/TrustManagerService.java": "Apache-2.0",
@@ -424,6 +428,7 @@
     "services/tests/servicestests/src/com/android/server/locksettings/SoftwareRateLimiterTest.java": "Apache-2.0",
     "services/tests/servicestests/src/com/android/server/locksettings/SyntheticPasswordTests.java": "Apache-2.0",
     "services/tests/servicestests/src/com/android/server/locksettings/WeaverBasedSyntheticPasswordTests.java": "no header",
+    "services/tests/servicestests/src/com/android/server/om/OverlayManagerServiceImplTests.java": "Apache-2.0",
     "services/tests/servicestests/src/com/android/server/pm/CrossProfileAppsServiceImplTest.java": "no header",
     "services/tests/servicestests/src/com/android/server/pm/UserJourneyLoggerTest.java": "Apache-2.0",
     "services/tests/servicestests/src/com/android/server/pm/UserManagerServiceTest.java": "Apache-2.0",
@@ -1035,6 +1040,26 @@
     "logd/SimpleLogBuffer.h": "Apache-2.0",
     "logd/binder/android/os/ILogd.aidl": "Apache-2.0",
     "logd/main.cpp": "Apache-2.0"
+   }
+  },
+  "system/security": {
+   "name": "platform/system/security",
+   "revision": "6823d078a9fcd51c373209b48dd45247451a5172",
+   "remote": "https://android.googlesource.com",
+   "files": {
+    "NOTICE": {
+     "sha256": "6d2c578839b5e13d388bb63a00b1459c1bdd3c1af06dd605346661ddf80f2ec7",
+     "size": 10695,
+     "kind": "Apache License 2.0 text"
+    },
+    "MODULE_LICENSE_APACHE2": {
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "size": 0,
+     "kind": "empty marker file"
+    }
+   },
+   "modified_file_headers": {
+    "keystore2/src/authorization.rs": "Apache-2.0"
    }
   },
   "system/sepolicy": {

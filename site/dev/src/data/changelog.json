@@ -2,6 +2,10 @@
   "about": "One line for every publication of the snapshot: the time of the run (UTC) and what changed. Newest first. tools/docs/sync-site.py adds a line at every publication; the first 49 are the snapshot commits of oblivios-docs before it did.",
   "entries": [
     {
+      "t": "2027-01-02T20:01:12Z",
+      "text": "wipe PIN refusals, second reading open"
+    },
+    {
       "t": "2027-01-02T05:12:49Z",
       "text": "lynx round fixes recorded, search index budget 4000 KB"
     },
